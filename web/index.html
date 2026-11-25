@@ -3952,6 +3952,8 @@ html.fm-quiz-active .mv-scan-dock { display: none; }
   margin: 6px auto 0 auto !important;
   margin-bottom: 0 !important;
   flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 80 !important;
 }
 
 .mogly-btn-primary {
@@ -3972,6 +3974,8 @@ html.fm-quiz-active .mv-scan-dock { display: none; }
   box-shadow: none !important;
   transition: transform 0.15s ease, filter 0.15s ease !important;
   -webkit-tap-highlight-color: transparent !important;
+  position: relative !important;
+  z-index: 81 !important;
 }
 
 .mogly-btn-primary:active {
@@ -4004,6 +4008,8 @@ html.fm-quiz-active .mv-scan-dock { display: none; }
   box-shadow: none !important;
   transition: background 0.2s ease, transform 0.12s ease !important;
   -webkit-tap-highlight-color: transparent !important;
+  position: relative !important;
+  z-index: 81 !important;
 }
 
 .mogly-btn-secondary:active {
@@ -18573,6 +18579,17 @@ window.syncTDEEChoiceUI = function() {
         `;
       }
     }
+
+    const fab = document.getElementById("moglyAssistantFabContainer");
+    if (fab) {
+      if (isCam || isScan) {
+        fab.style.pointerEvents = "none";
+        fab.style.opacity = "0.2";
+      } else {
+        fab.style.pointerEvents = "auto";
+        fab.style.opacity = "1";
+      }
+    }
   };
 
   // Helper: converts any image URL or file to base64 DataURL reliably
@@ -20344,14 +20361,27 @@ window.syncTDEEChoiceUI = function() {
   }
   function mvCloseOverlay(keepAudio) {
     const ov = mvEl("mvOverlay");
-    if (ov) ov.classList.remove("active");
+    if (ov) {
+      ov.classList.remove("active");
+      ov.style.pointerEvents = "none";
+      ov.style.visibility = "hidden";
+    }
+    if (_pendingPremiumAction && _pendingPremiumAction.__isVoice) {
+      _pendingPremiumAction = null;
+    }
     if (!keepAudio) mvCancelTurn(); else { mvStopMic(); mvSetState("idle"); }
   }
 
   window.openMoglyVoiceSheet = async function(_premiumChecked, forceBrief) {
+    const video = document.getElementById("moglyInlineVideo");
+    if (video && video.style.display !== "none" && video.srcObject) {
+      return;
+    }
     mvHaptic("light");
     if (!_premiumChecked) {
-      const ok = await ensurePremiumForAction(() => window.openMoglyVoiceSheet(true, forceBrief), mvT("gateTitle"), mvT("gateText"));
+      const voiceAction = () => window.openMoglyVoiceSheet(true, forceBrief);
+      voiceAction.__isVoice = true;
+      const ok = await ensurePremiumForAction(voiceAction, mvT("gateTitle"), mvT("gateText"));
       if (!ok) return;
     }
     if (forceBrief) window.__moglyForceBrief = true;
@@ -20460,6 +20490,8 @@ window.syncTDEEChoiceUI = function() {
   function mvOpenOverlay(guest) {
     const ov = mvEl("mvOverlay");
     if (!ov) return false;
+    ov.style.pointerEvents = "";
+    ov.style.visibility = "";
     mvCancelTurn();
     mvGuest = !!guest;
     mvEnsureCtx();
