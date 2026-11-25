@@ -6248,25 +6248,25 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
       <button type="button" class="ipw-plan-v4 selected" data-internal-plan="yearly" onclick="selectInternalPlan('yearly')">
         <span class="ipw-best-v4">SAVE 75%</span>
         <span class="ipw-radio-v4"></span>
-        <span class="ipw-plan-copy-v4"><b>1 Year Access</b><small>Billed annually · <span data-price-yearly-weekly>$0.58</span> / wk</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="yearly">$29.99</b><small>/ year</small></span>
+        <span class="ipw-plan-copy-v4"><b>1 Year Access</b><small>Billed annually · <span data-price-yearly-weekly>$0.77</span> / wk</small></span>
+        <span class="ipw-price-v4"><b data-price-plan="yearly">$39.99</b><small>/ year</small></span>
       </button>
 
       <button type="button" class="ipw-plan-v4" data-internal-plan="weekly" onclick="selectInternalPlan('weekly')">
         <span class="ipw-radio-v4"></span>
         <span class="ipw-plan-copy-v4"><b>1 Week Access</b><small>Billed weekly · cancel anytime</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="weekly">$4.99</b><small>/ week</small></span>
+        <span class="ipw-price-v4"><b data-price-plan="weekly">$6.99</b><small>/ week</small></span>
       </button>
 
       <button type="button" class="ipw-plan-v4" data-internal-plan="monthly" onclick="selectInternalPlan('monthly')">
         <span class="ipw-radio-v4"></span>
         <span class="ipw-plan-copy-v4"><b>1 Month Access</b><small>Flexible monthly plan</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="monthly">$14.99</b><small>/ month</small></span>
+        <span class="ipw-price-v4"><b data-price-plan="monthly">$12.99</b><small>/ month</small></span>
       </button>
     </div>
 
     <button class="mogly-pw-cta" id="internalPaywallCta" onclick="purchaseInternalSelectedPlan()">
-      <span>Claim 75% Off · $29.99/yr</span>
+      <span>Claim 75% Off · $39.99/yr</span>
       <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
     </button>
     <button class="ipw-restore-v4" onclick="restoreApplePurchases()">Restore purchases</button>
@@ -17857,12 +17857,49 @@ window.downloadResultCard = async function() {
 // renderStoreKitPrices() is also called every time the paywall screen opens so prices
 // are always current (e.g. after a locale / currency change between sessions).
 (function schedulePrices() {
+  function applyCachedPrices() {
+    try {
+      var raw = localStorage.getItem("facemax_cached_prices_v2");
+      if (!raw) return;
+      var cached = JSON.parse(raw);
+      if (!cached || typeof cached !== "object") return;
+      document.querySelectorAll("[data-price-plan]").forEach(function(el) {
+        var plan = el.getAttribute("data-price-plan");
+        if (cached[plan] && cached[plan] !== "…") el.textContent = cached[plan];
+      });
+      if (cached.yearly && cached.yearly !== "…") {
+        var yearlyHelper = document.querySelector("[data-price-yearly-monthly]");
+        var yearlyRow = document.querySelector("[data-price-yearly-row]");
+        var yearlyNum = (cached.yearlyPrice != null && !isNaN(cached.yearlyPrice))
+          ? cached.yearlyPrice
+          : parseFloat(cached.yearly.replace(/[^0-9.]/g, ""));
+        if (!isNaN(yearlyNum) && yearlyNum > 0) {
+          var perMonth = yearlyNum / 12;
+          var sym = cached.yearly.replace(/[\d.,\s\u00a0]/g, "").trim() || "$";
+          if (yearlyHelper) yearlyHelper.textContent = sym + perMonth.toFixed(2);
+          if (yearlyRow) yearlyRow.hidden = false;
+        }
+        var yearlyWeekly = document.querySelector("[data-price-yearly-weekly]");
+        if (yearlyWeekly && yearlyNum > 0) {
+          var perWk = (yearlyNum / 52).toFixed(2);
+          var sym2 = cached.yearly.replace(/[\d.,\s\u00a0]/g, "").trim() || "$";
+          yearlyWeekly.textContent = sym2 + perWk;
+        }
+      }
+      if (typeof window.syncInternalPaywallCta === "function") window.syncInternalPaywallCta();
+    } catch (e) {}
+  }
+  applyCachedPrices();
+
   async function renderPrices() {
     try {
       const prices = (window.facemax && typeof window.facemax.loadPrices === "function")
         ? await window.facemax.loadPrices(typeof currentUserId === "function" ? currentUserId() : null)
         : { weekly: "…", monthly: "…", yearly: "…" };
       var hasReal = Object.values(prices).some(function(v) { return v !== "…"; });
+      if (hasReal) {
+        try { localStorage.setItem("facemax_cached_prices_v2", JSON.stringify(prices)); } catch (e) {}
+      }
       document.querySelectorAll("[data-price-plan]").forEach(function(el) {
         var plan = el.getAttribute("data-price-plan");
         if (prices[plan] && prices[plan] !== "…") el.textContent = prices[plan];
