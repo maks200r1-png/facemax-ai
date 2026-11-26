@@ -2074,7 +2074,7 @@ function trimPcmSilence(pcm, rate = 24000) {
 
 // Collects the base64 audio deltas of an OpenRouter chat-completions SSE
 // stream (choices[0].delta.audio.data) into one PCM byte array.
-async function readSseAudio(res, timeoutMs = 15000) {
+async function readSseAudio(res, timeoutMs = 28000) {
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   const chunks = [];
@@ -2125,7 +2125,10 @@ async function readSseAudio(res, timeoutMs = 15000) {
   const readLoop = async () => {
     while (!doneStreaming) {
       const { done, value } = await reader.read();
-      if (done) break;
+      if (done) {
+        doneStreaming = true;
+        break;
+      }
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split("\n");
       buffer = lines.pop();
@@ -2144,7 +2147,7 @@ async function readSseAudio(res, timeoutMs = 15000) {
     await Promise.race([readLoop(), timer]);
   } catch (e) {
     try { reader.cancel(); } catch {}
-    if (total === 0) throw e;
+    if (!doneStreaming || total === 0) throw e;
   } finally {
     if (timerId !== null) clearTimeout(timerId);
   }
@@ -2192,13 +2195,13 @@ async function voiceSpeak(env, text, lang, gender) {
           { role: "user", content: input },
         ],
       }),
-    }, 16000);
+    }, 32000);
     if (!res.ok || !res.body) {
       const errText = await res.text().catch(() => "");
       console.error("[voiceSpeak] upstream HTTP error:", res.status, errText);
       return { ok: false, status: res.status || 502, reason: "tts_unavailable" };
     }
-    const pcm = await readSseAudio(res, 14000);
+    const pcm = await readSseAudio(res, 28000);
     if (pcm.length < 800) {
       console.error("[voiceSpeak] PCM too short:", pcm.length);
       return { ok: false, status: 502, reason: "tts_unavailable" };
@@ -2578,11 +2581,13 @@ function buildVoicePrompt({ lang, fn, userText, history, ctx, exercise, gender }
     ? `- Direct, chic, inspiring and razor-sharp on facial aesthetics, like an elite aesthetician and model coach talking to one person. First person, no filler, no generic wellness talk.
 - Strictly NO masculine slang: NEVER say "bro", "man", "dude", or "brother". Use warm, sophisticated address (like "darling", "babe", or direct personal phrasing).
 - Use looksmaxxing terms naturally (softmaxxing, hardmaxxing, mewing, debloat, canthal tilt, hunter eyes, cheekbone contour) and explain them in a few words when it helps.
-- Plain sentences only. No markdown, lists, headings, asterisks, emojis, URLs or stage directions.`
+- Plain sentences only. No markdown, lists, headings, asterisks, emojis, URLs or stage directions.
+- Complete thoughts: ALWAYS complete every single thought and sentence with full clarity. Never trail off with an ellipsis (...) and never leave an open-ended sign-off (e.g. avoid trailing phrases like "Remember..."). Every sentence must conclude with a definitive period, exclamation mark, or question mark.`
     : `- Direct, confident and honest, like an experienced looksmaxxing mentor talking to one person. First person, no filler, no generic wellness talk.
 - "Bro" is welcome, but at most once per answer and not in every answer. Rotate naturally: sometimes "bro", sometimes "listen", most of the time just talk to him directly with no slang at all. Never open two answers in a row the same way.
 - Use looksmaxxing terms naturally (softmaxxing, hardmaxxing, mewing, debloat, canthal tilt, hunter eyes) and explain them in a few words when it helps.
-- Plain sentences only. No markdown, lists, headings, asterisks, emojis, URLs or stage directions.`;
+- Plain sentences only. No markdown, lists, headings, asterisks, emojis, URLs or stage directions.
+- Complete thoughts: ALWAYS complete every single thought and sentence with full clarity. Never trail off with an ellipsis (...) and never leave an open-ended sign-off (e.g. avoid trailing phrases like "Remember..."). Every sentence must conclude with a definitive period, exclamation mark, or question mark.`;
 
   const system = `${personaHeader}
 
@@ -2868,7 +2873,7 @@ async function voiceChat(request, env, ctx) {
       const segmentPromises = segments.map((seg, idx) =>
         idx === 0
           ? voiceSpeak(env, seg, lang, gender)
-          : new Promise(resolve => setTimeout(resolve, idx * 60)).then(() => voiceSpeak(env, seg, lang, gender))
+          : new Promise(resolve => setTimeout(resolve, idx * 250)).then(() => voiceSpeak(env, seg, lang, gender))
       );
       for (let i = 0; i < segments.length; i++) {
         try {
