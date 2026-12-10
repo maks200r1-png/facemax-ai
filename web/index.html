@@ -10585,20 +10585,28 @@ function renderProgressChart(){
     ];
   }
 
+  const totalScans = pts.length;
+  const first = pts[0], last = pts[pts.length - 1];
+  const maxChartDots = 8;
+  const chartPts = pts.length <= maxChartDots
+    ? pts
+    : Array.from({ length: maxChartDots }, (_, k) =>
+        pts[Math.round(k * (pts.length - 1) / (maxChartDots - 1))]
+      );
+
   wrap.classList.remove("empty");
   const W = 320, H = 154, PAD_L = 30, PAD_R = 10, PAD_T = 12, PAD_B = 18;
   const innerW = W - PAD_L - PAD_R, innerH = H - PAD_T - PAD_B;
   const yScale = s => PAD_T + innerH - (s / 100) * innerH;
-  const xScale = i => PAD_L + (pts.length === 1 ? innerW / 2 : (i / (pts.length - 1)) * innerW);
-  const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xScale(i).toFixed(1)},${yScale(p.score).toFixed(1)}`).join(" ");
-  const area = `${path} L${xScale(pts.length - 1).toFixed(1)},${(PAD_T + innerH).toFixed(1)} L${xScale(0).toFixed(1)},${(PAD_T + innerH).toFixed(1)} Z`;
-  const dots = pts.map((p, i) => {
+  const xScale = i => PAD_L + (chartPts.length === 1 ? innerW / 2 : (i / (chartPts.length - 1)) * innerW);
+  const path = chartPts.map((p, i) => `${i === 0 ? "M" : "L"}${xScale(i).toFixed(1)},${yScale(p.score).toFixed(1)}`).join(" ");
+  const area = `${path} L${xScale(chartPts.length - 1).toFixed(1)},${(PAD_T + innerH).toFixed(1)} L${xScale(0).toFixed(1)},${(PAD_T + innerH).toFixed(1)} Z`;
+  const dots = chartPts.map((p, i) => {
     const dateStr = p.date ? new Date(p.date).toLocaleDateString("en-US", { month:"short", day:"numeric" }) : "";
     const timeStr = p.date ? new Date(p.date).toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit" }) : "";
     const tip = [Math.round(p.score), dateStr + (timeStr ? " · " + timeStr : "")].filter(Boolean).join("|");
-    return `<circle cx="${xScale(i).toFixed(1)}" cy="${yScale(p.score).toFixed(1)}" r="4.8" fill="#00C2FF" stroke="#001833" stroke-width="2" data-tip="${tip}" onclick="chartShowTip(this,event)"/>`;
+    return `<circle cx="${xScale(i).toFixed(1)}" cy="${yScale(p.score).toFixed(1)}" r="4" fill="#00C2FF" stroke="#001833" stroke-width="1.8" data-tip="${tip}" onclick="chartShowTip(this,event)"/>`;
   }).join("");
-  const first = pts[0], last = pts[pts.length - 1];
   const delta = Math.round(last.score - first.score);
   const deltaSign = delta > 0 ? "+" : "";
   const deltaCls = delta >= 0 ? "up" : "down";
@@ -10610,14 +10618,14 @@ function renderProgressChart(){
   const labels = levels.map(value =>
     `<text x="${PAD_L-7}" y="${yScale(value).toFixed(1)}" text-anchor="end" dominant-baseline="middle" fill="rgba(255,255,255,.48)" font-size="9.5" font-weight="700">${value}</text>`
   ).join("");
-  const lineAndArea = pts.length > 1
+  const lineAndArea = chartPts.length > 1
     ? `<path d="${area}" fill="url(#chartGrad)"/><path d="${path}" stroke="#00C2FF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(0,194,255,0.7));"/>`
     : "";
 
   const titleText = "Progress";
   const subText = isTrajectory
     ? ("Glow-up trajectory · 74 → 92")
-    : (`All ${pts.length} scans`);
+    : (`All ${totalScans} scans`);
 
   wrap.innerHTML = `<div class="chart-hdr">
       <div class="chart-title-wrap"><div class="chart-title">${titleText}</div><div class="chart-period">${subText}</div></div>
@@ -10635,7 +10643,7 @@ function renderProgressChart(){
     </svg>
     <div class="chart-foot">
       <span>${isTrajectory ? ("Start") : fmtDateShort(first.date)}</span>
-      <span>${isTrajectory ? ("5 stages") : pts.length + (" scans")}</span>
+      <span>${isTrajectory ? ("5 stages") : totalScans + (" scans")}</span>
       <span>${isTrajectory ? ("Target (92)") : fmtDateShort(last.date)}</span>
     </div>`;
 }
