@@ -1221,9 +1221,12 @@
   facemax.requestReview = async function () {
     if (!facemax.native) return;
     try {
-      const { RateApp } = await import(
-        "@capacitor-community/rate-app"
-      ).catch(() => ({}));
+      const CameraOval = await _waitForPlugin("CameraOval", 3000);
+      if (CameraOval && typeof CameraOval.requestReview === "function") {
+        await CameraOval.requestReview();
+        return;
+      }
+      const RateApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.RateApp;
       if (RateApp && typeof RateApp.requestReview === "function") {
         await RateApp.requestReview();
       }

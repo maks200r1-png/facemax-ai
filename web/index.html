@@ -11483,17 +11483,47 @@ window.startScan = async function(_premiumChecked){
       });
     });
 
-    // Ask for a review on the 3rd+ scan with a good result (Bug 6)
-    const scanCount = scanHistory ? scanHistory.length : 0;
-    if (scanCount >= 3) {
-      setTimeout(function () {
-        if (window.facemax && typeof window.facemax.requestReview === "function") {
-          window.facemax.requestReview();
-        }
-      }, 20000); // after Mogly's scan debrief, never on top of it
-    }
+    // Trigger Apple's native in-app review cleanly on happy milestones.
+    fmMaybeRequestReview({ delayMs: 5500, requireScreen: "result", minScans: 1 });
   });
 };
+
+function fmMaybeRequestReview(opts) {
+  opts = opts || {};
+  const delayMs = Number.isFinite(opts.delayMs) ? opts.delayMs : 5500;
+  const requireScreen = opts.requireScreen || null;
+  const minScans = Number.isFinite(opts.minScans) ? opts.minScans : 1;
+  try {
+    const scans = Array.isArray(scanHistory) ? scanHistory.length : 0;
+    if (scans < minScans) return;
+    if (window.__fmReviewRequestedSession) return;
+    const lastAt = Number(localStorage.getItem("fm_last_review_prompt_at") || 0);
+    if (lastAt && (Date.now() - lastAt) < 14 * 24 * 60 * 60 * 1000) return;
+  } catch {}
+  if (window.__fmReviewTimer) clearTimeout(window.__fmReviewTimer);
+  window.__fmReviewTimer = setTimeout(function () {
+    window.__fmReviewTimer = 0;
+    try {
+      if (document.hidden) return;
+      if (document.documentElement.classList.contains("fm-quiz-active")) return;
+      if (document.documentElement.classList.contains("fm-first-launch-lock")) return;
+      if (requireScreen) {
+        const scr = el(requireScreen);
+        if (!scr || !scr.classList.contains("active")) return;
+      }
+      const errM = el("aiErrModal");
+      if (errM && errM.classList.contains("show")) return;
+      const mvOv = document.getElementById("mvOverlay");
+      const mrOv = document.getElementById("mrOverlay");
+      if ((mvOv && mvOv.classList.contains("active")) || (mrOv && mrOv.classList.contains("active"))) return;
+      if (window.facemax && typeof window.facemax.requestReview === "function") {
+        window.__fmReviewRequestedSession = true;
+        try { localStorage.setItem("fm_last_review_prompt_at", String(Date.now())); } catch {}
+        window.facemax.requestReview();
+      }
+    } catch {}
+  }, delayMs);
+}
 
 /* Analysis-failure dialog. The worker retries OpenRouter up to 3x; if it still
  * fails, /api/full-report returns a hard error and we surface this modal with a
@@ -14920,6 +14950,7 @@ window.markExerciseDone = function(id){
   if (typeof window.moglyRenderRitualStatus === "function") window.moglyRenderRitualStatus();
   try { if (typeof _fmSyncAchievementUnlocks === "function") _fmSyncAchievementUnlocks(); } catch {}
   if (dayComplete) moglyRecordDayComplete();
+  if (dayComplete) fmMaybeRequestReview({ delayMs: 2500, minScans: 1 });
 };
 
 function _findNextUndoneExercise(fromId){
@@ -19069,6 +19100,7 @@ window.syncTDEEChoiceUI = function() {
       requestAnimationFrame(() => {
         paintResultV2(finalScore, finalMetrics, aiReport);
       });
+      fmMaybeRequestReview({ delayMs: 5500, requireScreen: "result", minScans: 1 });
     }, Math.max(150, Math.min(350, MOGLY_SCAN_TOTAL_MS - elapsed)));
   }
 

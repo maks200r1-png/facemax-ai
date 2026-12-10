@@ -1,6 +1,7 @@
 import UIKit
 import WebKit
 import AVFoundation
+import StoreKit
 import Capacitor
 
 // =====================================================================
@@ -756,5 +757,25 @@ public class CameraOvalPlugin: CAPPlugin {
     // ------------------------------------------------------------------
     @objc func open(_ call: CAPPluginCall) {
         call.reject("open() is deprecated — use startEmbedded()/capture()/stopEmbedded()")
+    }
+
+    // ------------------------------------------------------------------
+    // requestReview() -> { requested: Bool }
+    // Uses Apple's native SKStoreReviewController directly without extra pods.
+    // ------------------------------------------------------------------
+    @objc func requestReview(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if #available(iOS 14.0, *) {
+                let scenes = UIApplication.shared.connectedScenes
+                    .compactMap { $0 as? UIWindowScene }
+                if let activeScene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first {
+                    SKStoreReviewController.requestReview(in: activeScene)
+                    call.resolve(["requested": true])
+                    return
+                }
+            }
+            SKStoreReviewController.requestReview()
+            call.resolve(["requested": true])
+        }
     }
 }
