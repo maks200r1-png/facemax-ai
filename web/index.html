@@ -9852,23 +9852,27 @@ window.fmOpenExternal = async function(url){
       return;
     }
   } catch (e) { console.warn("[facemax] Browser.open failed", e); }
+  if (typeof fmIsNative === "function" && fmIsNative()) {
+    try { showToast("Open in browser: " + url); } catch {}
+    return;
+  }
   const w = window.open(url, "_blank", "noopener");
   if (!w) location.href = url;
 };
 
-// Apple ID subscription management: RevenueCat's native sheet first, then the
-// App Store account page (Capacitor hands non-app URLs to UIApplication.open).
+// Apple ID subscription management: open Apple's subscription portal inside an
+// in-app SFSafariViewController popover via @capacitor/browser. Calling StoreKit 2's
+// showManageSubscriptions or setting WKWebView location.href can freeze TestFlight
+// sandbox sessions or stall WKWebView under limitsNavigationsToAppBoundDomains.
+let _manageSubBusy = false;
 window.fmManageSubscription = async function(){
-  try { if (window.facemax && window.facemax.haptic) window.facemax.haptic("light"); } catch {}
+  if (_manageSubBusy) return;
+  _manageSubBusy = true;
   try {
-    const P = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases;
-    if (P && typeof P.showManageSubscriptions === "function" && typeof fmIsNative === "function" && fmIsNative()) {
-      await P.showManageSubscriptions();
-      return;
-    }
-  } catch (e) { console.warn("[facemax] showManageSubscriptions failed", e); }
-  if (typeof fmIsNative === "function" && fmIsNative()) location.href = "https://apps.apple.com/account/subscriptions";
-  else window.fmOpenExternal("https://apps.apple.com/account/subscriptions");
+    await window.fmOpenExternal("https://apps.apple.com/account/subscriptions");
+  } finally {
+    _manageSubBusy = false;
+  }
 };
 
 window.pfPlanAction = function(){
@@ -13098,11 +13102,11 @@ function renderExerciseStreakHeadline() {
     text = `Day ${st.checkinDay} check-in ready — tap to scan`;
     cls = "is-checkin";
   } else if (routineDone) {
-    text = `✓ Day ${day} secured · Mogly locked in your streak`;
+    text = `✓ Today secured · ${Math.max(1, streak)}-day streak locked in`;
     cls = "is-done";
   } else if (exDone > 0) {
     const remaining = total - exDone;
-    text = `${remaining} ${remaining === 1 ? "exercise" : "exercises"} left to lock Day ${day}`;
+    text = `${remaining} ${remaining === 1 ? "exercise" : "exercises"} left to secure today's streak`;
   } else {
     text = `${total} exercises to secure today's streak`;
   }
