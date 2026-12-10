@@ -3952,6 +3952,8 @@ html.fm-quiz-active .mv-scan-dock { display: none; }
   margin: 6px auto 0 auto !important;
   margin-bottom: 0 !important;
   flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 80 !important;
 }
 
 .mogly-btn-primary {
@@ -3972,6 +3974,8 @@ html.fm-quiz-active .mv-scan-dock { display: none; }
   box-shadow: none !important;
   transition: transform 0.15s ease, filter 0.15s ease !important;
   -webkit-tap-highlight-color: transparent !important;
+  position: relative !important;
+  z-index: 81 !important;
 }
 
 .mogly-btn-primary:active {
@@ -4004,6 +4008,8 @@ html.fm-quiz-active .mv-scan-dock { display: none; }
   box-shadow: none !important;
   transition: background 0.2s ease, transform 0.12s ease !important;
   -webkit-tap-highlight-color: transparent !important;
+  position: relative !important;
+  z-index: 81 !important;
 }
 
 .mogly-btn-secondary:active {
@@ -4986,13 +4992,13 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
 .ex-streak-sub{margin-top:8px;font-size:15px;font-weight:650;line-height:1.4;color:rgba(255,255,255,.76)}
 .ex-streak-card.is-done .ex-streak-sub{color:#0A84FF}
 .ex-streak-card.is-checkin .ex-streak-sub{color:#0A84FF}
-.ex-protocol-pills{display:flex;gap:8px;margin-top:16px}
-.ex-pill{flex:1 1 0;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 8px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:12.5px;font-weight:750;letter-spacing:-.02em;
+.ex-protocol-pills{display:flex;gap:7px;margin-top:16px}
+.ex-pill{flex:1 1 0;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 9px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:12px;font-weight:750;letter-spacing:-.025em;
   line-height:1.2;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
-.ex-pill > span{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ex-pill-emoji{flex:0 0 auto!important;font-size:17px!important;line-height:1;display:inline-flex;align-items:center;justify-content:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.ex-pill b{flex:0 0 auto;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#0A84FF;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex-pill > span{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-pill-emoji{flex:0 0 auto!important;font-size:14.5px!important;line-height:1;display:inline-flex;align-items:center;justify-content:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.ex-pill b{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#0A84FF;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ex-pill.is-done b{color:#30D158}
 .ex-pill:active{transform:scale(.96);background:rgba(255,255,255,.10)}
 .ex-pill.is-done{border-color:rgba(10,132,255,.36);background:rgba(10,132,255,.12)}
@@ -6242,25 +6248,25 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
       <button type="button" class="ipw-plan-v4 selected" data-internal-plan="yearly" onclick="selectInternalPlan('yearly')">
         <span class="ipw-best-v4">SAVE 75%</span>
         <span class="ipw-radio-v4"></span>
-        <span class="ipw-plan-copy-v4"><b>1 Year Access</b><small>Billed annually · <span data-price-yearly-weekly>$0.58</span> / wk</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="yearly">$29.99</b><small>/ year</small></span>
+        <span class="ipw-plan-copy-v4"><b>1 Year Access</b><small>Billed annually · <span data-price-yearly-weekly>$0.77</span> / wk</small></span>
+        <span class="ipw-price-v4"><b data-price-plan="yearly">$39.99</b><small>/ year</small></span>
       </button>
 
       <button type="button" class="ipw-plan-v4" data-internal-plan="weekly" onclick="selectInternalPlan('weekly')">
         <span class="ipw-radio-v4"></span>
         <span class="ipw-plan-copy-v4"><b>1 Week Access</b><small>Billed weekly · cancel anytime</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="weekly">$4.99</b><small>/ week</small></span>
+        <span class="ipw-price-v4"><b data-price-plan="weekly">$3.99</b><small>/ week</small></span>
       </button>
 
       <button type="button" class="ipw-plan-v4" data-internal-plan="monthly" onclick="selectInternalPlan('monthly')">
         <span class="ipw-radio-v4"></span>
         <span class="ipw-plan-copy-v4"><b>1 Month Access</b><small>Flexible monthly plan</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="monthly">$14.99</b><small>/ month</small></span>
+        <span class="ipw-price-v4"><b data-price-plan="monthly">$12.99</b><small>/ month</small></span>
       </button>
     </div>
 
     <button class="mogly-pw-cta" id="internalPaywallCta" onclick="purchaseInternalSelectedPlan()">
-      <span>Claim 75% Off · $29.99/yr</span>
+      <span>Claim 75% Off · $39.99/yr</span>
       <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
     </button>
     <button class="ipw-restore-v4" onclick="restoreApplePurchases()">Restore purchases</button>
@@ -13359,15 +13365,18 @@ function renderHistoryFull(){
     const clickStyle = canOpen ? `cursor:pointer` : ``;
     const clickHandler = canOpen ? `onclick="openHistoryScan(${realIdx})"` : ``;
     const thumb = h.thumb
-      ? `<img src="${h.thumb}" alt="" style="width:46px;height:46px;border-radius:12px;object-fit:cover">`
-      : `<div style="width:46px;height:46px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--muted)"><svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div>`;
-    return `<div class="list-row" ${clickHandler} style="display:flex;align-items:center;gap:12px;padding:11px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;${clickStyle}">
+      ? `<img src="${h.thumb}" alt="" style="width:64px;height:64px;border-radius:16px;object-fit:cover;flex-shrink:0">`
+      : `<div style="width:64px;height:64px;border-radius:16px;flex-shrink:0;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--muted)"><svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div>`;
+    const chevron = canOpen
+      ? `<svg viewBox="0 0 24 24" style="width:20px;height:20px;flex-shrink:0;stroke:rgba(255,255,255,.38);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><polyline points="9 6 15 12 9 18"/></svg>`
+      : ``;
+    return `<div class="list-row" ${clickHandler} style="display:flex;align-items:center;gap:15px;padding:16px 16px;min-height:88px;background:var(--surface-2);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;${clickStyle}">
       ${thumb}
       <div style="flex:1;min-width:0">
-        <b style="font-size:14px;font-weight:700">OVERALL ${sc}</b>
-        <div class="muted" style="font-size:11.5px;margin-top:2px">${dateStr}${h.shape ? " · " + h.shape : ""}</div>
+        <b style="font-size:18px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;display:block">OVERALL ${sc}</b>
+        <div class="muted" style="font-size:14px;margin-top:5px;line-height:1.3">${dateStr}${h.shape ? " · " + h.shape : ""}</div>
       </div>
-      <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(0,194,255,.14);color:var(--p-2)">${rankLabel(sc)}</span>
+      ${chevron}
     </div>`;
   }).join("");
 }
@@ -14848,7 +14857,7 @@ function renderExerciseList(){
   // only ever decodes on #exerciseDetail.
   list.innerHTML = FACE_EXERCISES.map(e => {
     const isDone = done.has(e.id);
-    return `<div class="exercise-tile ${isDone ? "ex-done" : ""}" onclick="openExerciseDetail('${e.id}', true)">
+    return `<div class="exercise-tile ${isDone ? "ex-done" : ""}" onclick="openExerciseDetail('${e.id}')">
       <div class="ex-step-num">${e.step}</div>
       <div class="exercise-thumb">
         <img src="${e.poster}" alt="" width="66" height="66" decoding="async" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;">
@@ -14877,21 +14886,8 @@ function openExercisesNow(){
 }
 
 window.openExercises = async function(_premiumChecked){
-  if (_premiumChecked) { openExercisesNow(); return; }
-  const gate = () => ensurePremiumForAction(
-    () => window.openExercises(true),
-    "Exercise program — Premium",
-    "Choose a plan to continue with your daily exercise program."
-  );
-  if (isLocalPremiumActive()) {
-    // Tab tap must be instant: open now and confirm the entitlement in the
-    // background (up to 2.5 s otherwise). If it really expired,
-    // ensurePremiumForAction shows the paywall itself.
-    openExercisesNow();
-    gate();
-    return;
-  }
-  if (await gate()) openExercisesNow();
+  // Browse Exercises freely; paywall triggers only when tapping actionable controls inside.
+  openExercisesNow();
 };
 
 window.markExerciseDone = function(id){
@@ -14913,13 +14909,23 @@ window.markExerciseDone = function(id){
   if (dayComplete) moglyRecordDayComplete();
 };
 
-window.openExerciseDetail = function(id, _premiumChecked){
+function _findNextUndoneExercise(fromId){
+  const done = readExerciseDoneToday();
+  const curIdx = FACE_EXERCISES.findIndex(e => e.id === fromId);
+  const tail = curIdx >= 0 ? FACE_EXERCISES.slice(curIdx + 1) : [];
+  const head = curIdx > 0 ? FACE_EXERCISES.slice(0, curIdx) : FACE_EXERCISES;
+  return [...tail, ...head].find(e => !done.has(e.id)) || null;
+}
+
+window.openExerciseDetail = async function(id, _premiumChecked){
   const e = FACE_EXERCISES.find(x => x.id === id); if (!e) return;
-  // Reachable from the voice overlay and notifications, not only from the
-  // gated list, so it carries its own Premium check.
-  if (!_premiumChecked && !isLocalPremiumActive()) {
-    showGate("Exercise program — Premium", "Choose a plan to continue with your daily exercise program.", () => window.openExerciseDetail(id, true));
-    return;
+  if (!_premiumChecked) {
+    const ok = await ensurePremiumForAction(
+      () => window.openExerciseDetail(id, true),
+      "Exercise program — Premium",
+      "Choose a plan to continue with your daily exercise program."
+    );
+    if (!ok) return;
   }
   if (typeof window.moglyCoachPreload === "function") window.moglyCoachPreload();
   currentExerciseId = id;
@@ -14975,10 +14981,17 @@ window.toggleTimer = function(){
       el("timerRing").style.setProperty("--tp", 100);
       updateTimerBtn("Restart");
       try { if (window.facemax && window.facemax.haptic) window.facemax.haptic("heavy"); } catch {}
-      // Auto-mark as done when timer finishes
-      if (currentExerciseId) markExerciseDone(currentExerciseId);
+      // Auto-mark as done when timer finishes and advance to next undone exercise
+      const finishedId = currentExerciseId;
+      if (finishedId) markExerciseDone(finishedId);
       if (typeof window.moglyCoachCue === "function") window.moglyCoachCue("done", e);
       const doneBtn = el("edMarkDoneBtn"); if (doneBtn) doneBtn.style.display = "none";
+      const nextEx = _findNextUndoneExercise(finishedId);
+      setTimeout(() => {
+        if (currentExerciseId !== finishedId || !el("exerciseDetail")?.classList.contains("active")) return;
+        if (nextEx) openExerciseDetail(nextEx.id, true);
+        else openExercises(true);
+      }, 900);
       return;
     }
     if (timerRemaining === half && typeof window.moglyCoachCue === "function") window.moglyCoachCue("mid", e);
@@ -15000,15 +15013,15 @@ window.pauseExerciseTimer = function(){
 };
 window.onMarkExerciseDone = function(){
   if (!currentExerciseId) return;
-  markExerciseDone(currentExerciseId);
+  const finishedId = currentExerciseId;
+  markExerciseDone(finishedId);
   const doneBtn = el("edMarkDoneBtn"); if (doneBtn) doneBtn.style.display = "none";
-  // Auto-advance to next undone exercise
-  const done = readExerciseDoneToday();
-  const nextEx = FACE_EXERCISES.find(e => !done.has(e.id));
+  // Auto-advance immediately to the next undone exercise
+  const nextEx = _findNextUndoneExercise(finishedId);
   if (nextEx) {
-    setTimeout(() => openExerciseDetail(nextEx.id, true), 600);
+    openExerciseDetail(nextEx.id, true);
   } else {
-    setTimeout(() => openExercises(true), 600);
+    openExercises(true);
   }
 };
 
@@ -17851,12 +17864,49 @@ window.downloadResultCard = async function() {
 // renderStoreKitPrices() is also called every time the paywall screen opens so prices
 // are always current (e.g. after a locale / currency change between sessions).
 (function schedulePrices() {
+  function applyCachedPrices() {
+    try {
+      var raw = localStorage.getItem("facemax_cached_prices_v2");
+      if (!raw) return;
+      var cached = JSON.parse(raw);
+      if (!cached || typeof cached !== "object") return;
+      document.querySelectorAll("[data-price-plan]").forEach(function(el) {
+        var plan = el.getAttribute("data-price-plan");
+        if (cached[plan] && cached[plan] !== "…") el.textContent = cached[plan];
+      });
+      if (cached.yearly && cached.yearly !== "…") {
+        var yearlyHelper = document.querySelector("[data-price-yearly-monthly]");
+        var yearlyRow = document.querySelector("[data-price-yearly-row]");
+        var yearlyNum = (cached.yearlyPrice != null && !isNaN(cached.yearlyPrice))
+          ? cached.yearlyPrice
+          : parseFloat(cached.yearly.replace(/[^0-9.]/g, ""));
+        if (!isNaN(yearlyNum) && yearlyNum > 0) {
+          var perMonth = yearlyNum / 12;
+          var sym = cached.yearly.replace(/[\d.,\s\u00a0]/g, "").trim() || "$";
+          if (yearlyHelper) yearlyHelper.textContent = sym + perMonth.toFixed(2);
+          if (yearlyRow) yearlyRow.hidden = false;
+        }
+        var yearlyWeekly = document.querySelector("[data-price-yearly-weekly]");
+        if (yearlyWeekly && yearlyNum > 0) {
+          var perWk = (yearlyNum / 52).toFixed(2);
+          var sym2 = cached.yearly.replace(/[\d.,\s\u00a0]/g, "").trim() || "$";
+          yearlyWeekly.textContent = sym2 + perWk;
+        }
+      }
+      if (typeof window.syncInternalPaywallCta === "function") window.syncInternalPaywallCta();
+    } catch (e) {}
+  }
+  applyCachedPrices();
+
   async function renderPrices() {
     try {
       const prices = (window.facemax && typeof window.facemax.loadPrices === "function")
         ? await window.facemax.loadPrices(typeof currentUserId === "function" ? currentUserId() : null)
         : { weekly: "…", monthly: "…", yearly: "…" };
       var hasReal = Object.values(prices).some(function(v) { return v !== "…"; });
+      if (hasReal) {
+        try { localStorage.setItem("facemax_cached_prices_v2", JSON.stringify(prices)); } catch (e) {}
+      }
       document.querySelectorAll("[data-price-plan]").forEach(function(el) {
         var plan = el.getAttribute("data-price-plan");
         if (prices[plan] && prices[plan] !== "…") el.textContent = prices[plan];
@@ -18571,6 +18621,17 @@ window.syncTDEEChoiceUI = function() {
             <path d="M12 8v4l3 2"/>
           </svg>
         `;
+      }
+    }
+
+    const fab = document.getElementById("moglyAssistantFabContainer");
+    if (fab) {
+      if (isCam || isScan) {
+        fab.style.pointerEvents = "none";
+        fab.style.opacity = "0.2";
+      } else {
+        fab.style.pointerEvents = "auto";
+        fab.style.opacity = "1";
       }
     }
   };
@@ -20344,14 +20405,27 @@ window.syncTDEEChoiceUI = function() {
   }
   function mvCloseOverlay(keepAudio) {
     const ov = mvEl("mvOverlay");
-    if (ov) ov.classList.remove("active");
+    if (ov) {
+      ov.classList.remove("active");
+      ov.style.pointerEvents = "none";
+      ov.style.visibility = "hidden";
+    }
+    if (_pendingPremiumAction && _pendingPremiumAction.__isVoice) {
+      _pendingPremiumAction = null;
+    }
     if (!keepAudio) mvCancelTurn(); else { mvStopMic(); mvSetState("idle"); }
   }
 
   window.openMoglyVoiceSheet = async function(_premiumChecked, forceBrief) {
+    const video = document.getElementById("moglyInlineVideo");
+    if (video && video.style.display !== "none" && video.srcObject) {
+      return;
+    }
     mvHaptic("light");
     if (!_premiumChecked) {
-      const ok = await ensurePremiumForAction(() => window.openMoglyVoiceSheet(true, forceBrief), mvT("gateTitle"), mvT("gateText"));
+      const voiceAction = () => window.openMoglyVoiceSheet(true, forceBrief);
+      voiceAction.__isVoice = true;
+      const ok = await ensurePremiumForAction(voiceAction, mvT("gateTitle"), mvT("gateText"));
       if (!ok) return;
     }
     if (forceBrief) window.__moglyForceBrief = true;
@@ -20460,6 +20534,8 @@ window.syncTDEEChoiceUI = function() {
   function mvOpenOverlay(guest) {
     const ov = mvEl("mvOverlay");
     if (!ov) return false;
+    ov.style.pointerEvents = "";
+    ov.style.visibility = "";
     mvCancelTurn();
     mvGuest = !!guest;
     mvEnsureCtx();
@@ -20875,9 +20951,17 @@ window.syncTDEEChoiceUI = function() {
     if (ev) ev.stopPropagation();
     window.openMoglyVoiceSheet(false, true);
   };
-  window.moglyProtocolRoutineTap = function(ev) {
-    if (ev) ev.stopPropagation();
+  window.moglyProtocolRoutineTap = async function(ev, _premiumChecked) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
     mvHaptic("light");
+    if (!_premiumChecked) {
+      const ok = await ensurePremiumForAction(
+        () => window.moglyProtocolRoutineTap(null, true),
+        "Exercise program — Premium",
+        "Choose a plan to continue with your daily exercise program."
+      );
+      if (!ok) return;
+    }
     const list = mvEl("exercisesList");
     if (list) list.scrollIntoView({ behavior: "smooth", block: "start" });
   };

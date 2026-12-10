@@ -358,8 +358,8 @@ async function testStaticPaywallAndGates() {
 
   const windowPaidFunctions = [
     'openGlowUpHub', 'openTool', 'openCompare', 'startScan', 'openReport',
-    'openDailyHub', 'openFoodScan', 'openCaloriesScreen', 'runFoodScan',
-    'openWater', 'openRoutine', 'openExercises', 'openMeals',
+    'openFoodScan', 'openCaloriesScreen', 'runFoodScan',
+    'openWater', 'openRoutine', 'openExerciseDetail', 'moglyProtocolRoutineTap', 'openMeals',
   ];
   for (const name of windowPaidFunctions) {
     const start = html.indexOf(`window.${name} = async function`);

@@ -160,7 +160,7 @@ setPremium("u1", true);
   assert.match(tts.body.messages[0].content, /in Russian/);
   assert.equal(ttsInput(tts), r.data.answer, "speaks exactly the answer");
   assert.ok(!calls.some(c => c.url.endsWith("/audio/speech")), "no Gemini /audio/speech call");
-  assert.equal(chat.body.model, "google/gemini-2.5-flash-lite");
+  assert.equal(chat.body.model, "openai/gpt-4o-mini");
   ok("free mode: audio -> transcript -> answer -> OpenAI Onyx (gpt-audio-mini SSE pcm16) wrapped as playable WAV");
 }
 
@@ -220,7 +220,8 @@ setPremium("u1", true);
   assert.ok(!ttsInput(tts).includes("[["));
   const prompt = promptOf(calls.find(isLlm).body);
   assert.match(prompt, /exercises done 1 of 4/);
-  assert.match(prompt, /water 3 of 8 glasses/);
+  assert.doesNotMatch(prompt, /water 3 of 8 glasses/);
+  assert.match(prompt, /does NOT track daily water intake/);
   assert.match(prompt, /1 of 4 exercises today and the next one is Masseter and Jaw Release/);
   // Program phase, per-day angle, time of day and weak zone drive the plan.
   const todayPrompt = async (journey_day, local_hour, done = 0) => {

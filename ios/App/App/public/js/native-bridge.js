@@ -548,6 +548,15 @@
     yearlyPrice: null  // raw numeric price for per-month calculation
   };
   let _cachedPrices = null;
+  try {
+    const _rawCached = localStorage.getItem("facemax_cached_prices_v2");
+    if (_rawCached) {
+      const _parsed = JSON.parse(_rawCached);
+      if (_parsed && typeof _parsed === "object" && Object.values(_parsed).some(function(v) { return v && v !== "\u2026"; })) {
+        _cachedPrices = _parsed;
+      }
+    }
+  } catch(e) {}
   // --- TEMP DIAGNOSTIC ---------------------------------------------------
   // Holds a human-readable string describing the last reason loadPrices()
   // failed to produce a real price. Read by index.html's renderPrices() to
@@ -700,6 +709,7 @@
       const hasRealPrice = Object.values(map).some(function(v) { return v !== "…"; });
       if (hasRealPrice) {
         _cachedPrices = map;
+        try { localStorage.setItem("facemax_cached_prices_v2", JSON.stringify(map)); } catch(e) {}
         _lastPriceError = null;
       } else {
         _lastPriceError = "getOfferings() succeeded but produced 0 usable packages. current offering packages found: " +
