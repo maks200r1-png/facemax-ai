@@ -1,6 +1,6 @@
 {
   "name": "facemax-ai",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "description": "FaceMax AI: Glow Up Lab — AI face analysis, native iOS app + web frontend + Cloudflare Worker API",
   "private": true,
   "scripts": {
