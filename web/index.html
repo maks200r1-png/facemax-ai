@@ -11418,13 +11418,13 @@ window.startScan = async function(_premiumChecked){
     setTimeout(() => openScreen("home"), 1200);
     return;
   }
-  // Full analysis fallback: seamlessly fallback to resilient clinical biometrics
+  // Fail honestly when server analysis is unavailable — never invent fake local scores.
   if (ai && ai.hardFail) {
     if (ai.paywalled) return; // paywall already shown, stop here
     stopScanBars();
-    const fallback = generateResilientBiometrics(selectedImageData);
-    Object.assign(ai, fallback);
-    ai.hardFail = false;
+    showToast("Face analysis could not be completed. Please check connection and try again.", 3500);
+    setTimeout(() => openScreen("home"), 1200);
+    return;
   }
   const finalMetrics = (ai && ai.metrics) ? ai.metrics : null;
   const finalScore = (ai && isFinite(ai.overall)) ? ai.overall : 70;
@@ -11726,7 +11726,7 @@ async function fetchGeminiScan(imageDataUrl, _mpScore, _mpMetrics){
         fmLog("error", "/api/full-report 402 retry loop exhausted, recovered=false, hasUnlockedAccess=" + hasUnlockedAccess());
         stopScanBars();
         if (hasUnlockedAccess()) {
-          return generateResilientBiometrics(finalImage);
+          return { overall: null, metrics: null, report: null, hardFail: true, reason: "server" };
         }
         // Genuinely unpaid. Keep first-run onboarding on its dedicated quiz
         // paywall; only scans from an already-onboarded Home use the generic gate.
@@ -19015,14 +19015,6 @@ window.syncTDEEChoiceUI = function() {
     }
 
     if (!aiResult || aiResult.failed || !aiResult.overall) {
-      try {
-        aiResult = generateResilientBiometrics(cleanDataUrl);
-      } catch (e) {
-        aiResult = null;
-      }
-    }
-
-    if (!aiResult || !aiResult.overall) {
       clearTimeout(step1);
       clearTimeout(step2);
       clearTimeout(step3);
@@ -19034,7 +19026,7 @@ window.syncTDEEChoiceUI = function() {
       if (window.facemax && typeof window.facemax.haptic === "function") {
         window.facemax.haptic("error");
       }
-      showToast("Face analysis could not be completed. Please check connection and try again.", 3500);
+      showToast((aiResult && aiResult.reason) || "Face analysis could not be completed. Please check connection and try again.", 3500);
       return;
     }
 
@@ -19159,6 +19151,13 @@ window.syncTDEEChoiceUI = function() {
             reason: (errData && errData.reason) || "No human face detected in the photo"
           };
         }
+        if (res.status === 429) {
+          const errData = await res.json().catch(() => null);
+          return {
+            failed: true,
+            reason: (errData && errData.message) || "You've reached today's scan limit. Try again tomorrow."
+          };
+        }
         if (res.ok) {
           const data = await res.json().catch(() => null);
           const report = data && (data.data || data.report);
@@ -19188,7 +19187,7 @@ window.syncTDEEChoiceUI = function() {
       clearTimeout(abortTimer);
     }
 
-    return generateResilientBiometrics(dataUrl);
+    return { failed: true };
   }
 
   function simulateMoglyScan() {
