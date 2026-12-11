@@ -20014,11 +20014,19 @@ window.syncTDEEChoiceUI = function() {
       score: f.score, metrics: f.scores, summary: f.summary, archetype: f.archetype,
       weak_points: f.weakPoints, strengths: f.strengths, fastest_upgrade: f.fastestUpgrade,
     };
-    // Face shape label (oval, square...) and gender drive the jawline / haircut chips.
+    // Face shape label (oval, square...) and photo observations drive the voice mentor.
     try {
       const h0 = Array.isArray(scanHistory) ? scanHistory[0] : null;
-      const shape = (f.report && f.report.face_shape) || (h0 && (h0.face_shape || (h0.report && h0.report.face_shape)));
+      const rep = (f.report && typeof f.report === "object") ? f.report : (h0 && h0.report);
+      const shape = (rep && rep.face_shape) || (h0 && h0.face_shape);
       if (typeof shape === "string" && shape.trim()) ctx.face_shape = shape.trim();
+      if (rep) {
+        if (Array.isArray(rep.key_points) && rep.key_points.length) ctx.key_points = rep.key_points.slice(0, 6);
+        if (rep.photo_check) ctx.photo_check = rep.photo_check;
+        if (rep.skin) ctx.skin_note = rep.skin;
+        if (rep.jawline) ctx.jawline_note = rep.jawline;
+        if (rep.haircut) ctx.haircut_note = rep.haircut;
+      }
     } catch (e) {}
     try { ctx.gender = (typeof currentGender === "function") ? currentGender() : null; } catch (e) {}
     // The worker switches to "scan first" answers when this is false.
@@ -20058,10 +20066,15 @@ window.syncTDEEChoiceUI = function() {
       };
     } catch (e) {}
     try {
-      if (mealPlanData && mealPlanData.plan) {
+      let mp = mealPlanData;
+      if ((!mp || !mp.plan) && typeof localStorage !== "undefined") {
+        const cached = JSON.parse(localStorage.getItem(MEAL_PLAN_CACHE_KEY) || "null");
+        if (cached && cached.plan) mp = cached;
+      }
+      if (mp && mp.plan) {
         ctx.meal_plan = {
-          summary: mealPlanData.plan.summary,
-          meals: (mealPlanData.plan.meals || []).slice(0, 6).map(m => ({ name: m.n, items: m.items || m.d })),
+          summary: mp.plan.summary,
+          meals: (mp.plan.meals || []).slice(0, 6).map(m => ({ name: m.n, items: m.items || m.d })),
         };
       }
     } catch (e) {}
@@ -20467,11 +20480,20 @@ window.syncTDEEChoiceUI = function() {
       return;
     }
     mvHaptic("light");
-    if (!_premiumChecked) {
-      const voiceAction = () => window.openMoglyVoiceSheet(true, forceBrief);
-      voiceAction.__isVoice = true;
-      const ok = await ensurePremiumForAction(voiceAction, mvT("gateTitle"), mvT("gateText"));
-      if (!ok) return;
+    const isPrem = !!(_premiumChecked || mvIsPremium());
+    if (!isPrem) {
+      if (mvOpenOverlay(true) && typeof runSharedPremiumCheck === "function") {
+        runSharedPremiumCheck().then(active => {
+          if (!active || !mvGuest) return;
+          mvGuest = false;
+          const ov = mvEl("mvOverlay");
+          if (ov && ov.classList.contains("active") && !mvShownAnswer && mvState === "idle") {
+            if (forceBrief) window.__moglyForceBrief = true;
+            mvMissionBrief();
+          }
+        }).catch(() => {});
+      }
+      return;
     }
     if (forceBrief) window.__moglyForceBrief = true;
     if (mvOpenOverlay(false)) mvMissionBrief();
@@ -20595,11 +20617,16 @@ window.syncTDEEChoiceUI = function() {
     mvKick();
     return true;
   }
-  // The scan debrief is free; talking and the chips after it are Premium.
+  // The voice screen previews freely; talking and tapping buttons inside trigger Premium.
   function mvGuestBlocked() {
     if (!mvGuest || mvIsPremium()) return false;
+    const pendingFn = arguments[0];
     mvCloseOverlay(false);
-    ensurePremiumForAction(() => window.openMoglyVoiceSheet(true), mvT("gateTitle"), mvT("gateText"));
+    const resume = pendingFn
+      ? () => { if (mvOpenOverlay(false)) mvRunFunction(pendingFn); }
+      : () => window.openMoglyVoiceSheet(true);
+    resume.__isVoice = true;
+    ensurePremiumForAction(resume, mvT("gateTitle"), mvT("gateText"));
     return true;
   }
 
@@ -20708,7 +20735,7 @@ window.syncTDEEChoiceUI = function() {
     mvHaptic("light");
     mvCancelTurn(true);
   };
-  window.moglyVoiceChip = function(fn) { mvUnlockSpeech(); if (mvGuestBlocked()) return; mvRunFunction(fn); };
+  window.moglyVoiceChip = function(fn) { mvUnlockSpeech(); if (mvGuestBlocked(fn)) return; mvRunFunction(fn); };
   window.moglyVoiceAction = function() {
     const kind = mvActionKind;
     if (kind === "retry") { mvRetryTurn(); return; }
