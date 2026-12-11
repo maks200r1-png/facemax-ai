@@ -19610,7 +19610,7 @@ window.syncTDEEChoiceUI = function() {
     mvActionKind = kind;
     const b = mvEl("mvAction");
     if (!b) return;
-    const label = { exercises: "openExercises", daily: "openDaily", foodscan: "openFoodScan", "exercise-start": "startExercise", scan: "openScan", mission: "startMission", retry: "retry" }[kind];
+    const label = { exercises: "openExercises", daily: "openDaily", "exercise-start": "startExercise", scan: "openScan", mission: "startMission", retry: "retry" }[kind];
     if (!kind || !label) { b.hidden = true; return; }
     // No scan yet / today's mission: the primary next step, so no chevron and a filled style.
     b.textContent = kind === "scan" || kind === "mission" ? mvT(label) : mvT(label) + "  ›";
@@ -20064,19 +20064,6 @@ window.syncTDEEChoiceUI = function() {
         days_since_scan: last && last.date ? Math.max(0, Math.floor((Date.now() - Number(last.date)) / 86400000)) : null,
         local_hour: new Date().getHours(),
       };
-    } catch (e) {}
-    try {
-      let mp = mealPlanData;
-      if ((!mp || !mp.plan) && typeof localStorage !== "undefined") {
-        const cached = JSON.parse(localStorage.getItem(MEAL_PLAN_CACHE_KEY) || "null");
-        if (cached && cached.plan) mp = cached;
-      }
-      if (mp && mp.plan) {
-        ctx.meal_plan = {
-          summary: mp.plan.summary,
-          meals: (mp.plan.meals || []).slice(0, 6).map(m => ({ name: m.n, items: m.items || m.d })),
-        };
-      }
     } catch (e) {}
     return ctx;
   }
@@ -20741,7 +20728,7 @@ window.syncTDEEChoiceUI = function() {
     if (kind === "retry") { mvRetryTurn(); return; }
     mvCloseOverlay(false);
     try {
-      if (kind === "exercises" || kind === "daily" || kind === "foodscan" || kind === "mission") openExercises();
+      if (kind === "exercises" || kind === "daily" || kind === "mission") openExercises();
       // Same tap: iOS only opens the camera inside the user's gesture.
       else if (kind === "scan") { openScreen("home"); if (window.handleMoglyPrimaryScanClick) window.handleMoglyPrimaryScanClick(); }
       else if (kind === "exercise-start") {

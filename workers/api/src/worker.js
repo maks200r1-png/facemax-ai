@@ -1950,7 +1950,7 @@ const VOICE_FUNCTIONS = new Set([
   "brief", "priority", "today", "exercise", "meal",
 ]);
 const VOICE_MAX_SEGMENTS = 3;
-const VOICE_ACTIONS = new Set(["exercises", "daily", "foodscan", "scan"]);
+const VOICE_ACTIONS = new Set(["exercises", "daily", "scan"]);
 
 function openRouterBase(env) {
   return String(env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/+$/, "");
@@ -2415,7 +2415,6 @@ function voiceContextBlock(ctx) {
     if (Number.isFinite(num(p.local_hour))) parts.push(`local time ${num(p.local_hour)}:00`);
     if (parts.length) lines.push("Progress: " + parts.join("; "));
   }
-  if (ctx.meal_plan) lines.push("Meal plan: " + voiceClip(JSON.stringify(ctx.meal_plan), 900));
   return lines.length ? lines.join("\n") : "No scan data yet.";
 }
 
@@ -2789,7 +2788,7 @@ function buildVoicePrompt({ lang, fn, userText, history, ctx, exercise, gender, 
     brief: "The user tapped 'Daily brief', their short daily check-in. Greet them for the time of day. In one sentence, reflect their real progress from the data (streak, plan done today, score change); never invent numbers. Then give today's single focus: the one action with the biggest visible payoff for their weakest improvable area. If the streak is at risk, say so plainly. If the last scan is 7 or more days ago, suggest a re-scan to measure progress. Speak in 5 to 6 motivating sentences (around 70 to 85 words, 20 to 25 seconds). End with [[go:daily]] if today's plan is not finished.",
     priority: "The user tapped 'What should I improve first'. From the metrics, pick the one or two most improvable weak areas (skip anything that is fixed bone structure), say plainly what matters most, and give ONE concrete first step they can do today. Speak in 5 to 6 direct sentences (around 70 to 85 words, 20 to 25 seconds).",
     today: voiceTodayGoal(ctx, { allExercisesDone, doneCount, totalCount }),
-    meal: "The user tapped 'What should I eat'. Using the meal plan if present, suggest what to eat next and why it helps with facial bloating. If there is no meal plan, give one practical suggestion and mention the food scanner. Speak in 5 to 6 practical sentences (around 70 to 85 words, 20 to 25 seconds). End with the tag [[go:foodscan]] only if you mention scanning a meal.",
+    meal: "The user tapped 'What should I eat'. Give practical anti-bloat nutrition advice (high potassium whole foods, lean protein, lower evening sodium and ultra-processed carbs) in 5 to 6 practical sentences (around 70 to 85 words, 20 to 25 seconds). Do not mention any food scanner or meal plan screen.",
     exercise: exercise
       ? `Coach the user through this exercise out loud, hands-free. One short intro naming the exercise, then the movement steps in order in plain spoken words, then finish by saying the timer starts now for ${Number(exercise.seconds) || 30} seconds. Do not read step numbers. 5 to 7 short sentences.\nExercise: ${voiceClip(exercise.name, 80)} (area: ${voiceClip(exercise.area, 40)})\nWhat it does: ${voiceClip(exercise.desc, 220)}\nSteps: ${voiceClip(JSON.stringify(exercise.steps || []), 600)}`
       : "Coach the user through one short facial exercise. 5 short sentences.",
@@ -2874,7 +2873,8 @@ ${noScan ? `No scan yet, strict (this overrides the task's length and tag):
 - State plainly that before giving personalized looksmax advice, you need their baseline face scan.
 - Invite them to take a quick scan so the app can analyze their jawline, cheekbones, and symmetry.
 - End with exactly the tag [[go:scan]] and no other tag. Off-topic questions are still deflected as above, then pivot to the scan.
-` : `Optional navigation: if opening a screen would clearly help, end with exactly one tag: [[go:exercises]], [[go:daily]] or [[go:foodscan]]. Otherwise no tag.
+` : `App surface, strict: the app ONLY has Face Scan (Home), the 4 daily Facial Exercises (Exercises), Voice Coach (Mogly), and Profile. There is NO food scanner, NO calorie/water tracker UI, and NO meal-plan tab — NEVER tell the user to scan a meal, open a food scanner, or check a meal plan in the app.
+Optional navigation: if opening a screen would clearly help, end with exactly one tag: [[go:exercises]] or [[go:daily]]. Otherwise no tag.
 `}
 User data:
 ${voiceContextBlock(ctx)}${(() => { const cm = formatCoachMemory(coachMemory, ctx); return cm ? "\n" + cm : ""; })()}
