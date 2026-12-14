@@ -14,7 +14,7 @@ const lockAt = web.indexOf('classList.toggle("fm-quiz-active", isQuizScreen);', 
 const deactivateAt = web.indexOf('document.querySelectorAll(".screen").forEach', openStart);
 assert.ok(lockAt > openStart && deactivateAt > lockAt, 'quiz chrome lock must be applied before visible screen mutation');
 assert.ok(
-  web.includes('"quizAnalyze", "loading"'),
+  web.includes('"genderSelect", "loading"'),
   'loading screen must hide the app bottom nav during scan transitions'
 );
 assert.ok(
@@ -27,11 +27,11 @@ assert.ok(
 );
 assert.ok(
   web.includes('#prePay.screen.active{overflow:hidden!important;height:100dvh!important;animation:none!important}') &&
-  web.includes('#quizPaywall.screen.active{animation:none!important}'),
+  web.includes('#gate.screen.active{animation:none!important}'),
   'prePay/paywall first paint must be opaque with no fade-through frame'
 );
 assert.ok(
-  web.includes('html:has(#quizPaywall.screen.active) .topbar') && web.includes('html:has(#quizPaywall.screen.active) .bottom'),
+  web.includes('html:has(#gate.screen.active) .topbar') && web.includes('html:has(#gate.screen.active) .bottom'),
   'active paywall itself must hide main-app chrome even if WKWebView drops transient classes'
 );
 assert.ok(

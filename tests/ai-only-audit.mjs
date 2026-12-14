@@ -102,23 +102,21 @@ const validGlow = {
     { e: '📵', label: 'Take a screen break before bed', sub: 'Support tired eye-area recovery', area: 'eyes' },
     { e: '🫐', label: 'Add berries to one meal', sub: 'Simple skin-supportive nutrition step', area: 'nutrition' },
   ],
-  chips: [
-    { label: 'Skin', score: 58, note: 'Keep the routine gentle and consistent.' },
-    { label: 'Jawline', score: 61, note: 'Prioritize posture and de-puffing.' },
-    { label: 'Eyes', score: 67, note: 'Improve sleep and screen habits.' },
-  ],
+  chips: ['Jawline','Lips','Cheekbones','Eyes','Nose','Skin','Symmetry','Harmony'].map(label=>({
+    label,score:67,note:label + ' is affected by lighting and perspective in your photo. Repeat the shot with the same expression and daylight for a comparable check-in.'
+  })),
   food_tip: '🫐 Add berries to one meal for a simple skin-supportive choice.',
   face_tip: '👐 Use light outward-to-downward drainage strokes toward the neck.',
   skin_tip: '✨ Finish the morning routine with broad-spectrum SPF.',
 };
 const validMeal = {
   summary: 'Use balanced whole-food meals with varied protein and produce.',
-  meals: [
-    { slot: 'Morning', e: '🥣', n: 'Greek yogurt berry bowl', items: 'berries, oats, chia', d: 'Balanced and practical for maintenance.' },
-    { slot: 'Midday', e: '🥗', n: 'Chicken quinoa salad', items: 'greens, quinoa, tomatoes', d: 'Provides protein and fiber.' },
-    { slot: 'Evening', e: '🐟', n: 'Salmon rice plate', items: 'rice, broccoli, lemon', d: 'Varied protein with a simple base.' },
-    { slot: 'Snack', e: '🍎', n: 'Apple with yogurt', items: 'apple, plain yogurt', d: 'Easy snack with protein and fruit.' },
-  ],
+  meals: {
+    morning: { e: '🥣', n: 'Greek yogurt berry bowl', items: 'berries, oats, chia', d: 'Balanced and practical for maintenance.' },
+    midday: { e: '🥗', n: 'Chicken quinoa salad', items: 'greens, quinoa, tomatoes', d: 'Provides protein and fiber.' },
+    evening: { e: '🐟', n: 'Salmon rice plate', items: 'rice, broccoli, lemon', d: 'Varied protein with a simple base.' },
+    snacks: [{ e: '🍎', n: 'Apple with yogurt', items: 'apple, plain yogurt', d: 'Easy snack with protein and fruit.' }],
+  },
   eat: [
     { section: 'Protein anchors', items: [
       { e: '🐟', n: 'Fish', d: 'Use as a varied protein option.' },
@@ -181,7 +179,7 @@ try {
     const prompt = String(req?.messages?.[0]?.content?.[0]?.text || '');
     if (prompt.includes('CRITICAL FIRST CHECK') && prompt.includes('actual food or drink')) return openRouterResponse(validFood);
     if (prompt.includes('hyper-personalised Glow Up plan')) return openRouterResponse(validGlow);
-    if (prompt.includes('repeatable full-day meal-plan template')) return openRouterResponse(validMeal);
+    if (prompt.includes('repeatable full-day meal plan')) return openRouterResponse(validMeal);
     if (prompt.includes('Return has_face=true ONLY')) return openRouterResponse({ has_face: true, reason: 'Clear front-facing human face.' });
     if (prompt.includes('Create ONE personalised plan')) return openRouterResponse(validTool);
     if (prompt.includes('facial analysis assistant')) return openRouterResponse(validFullReport);
@@ -216,12 +214,12 @@ try {
   // A vegan plan is allowed to NAME animal products in its avoid section, but
   // must be rejected if it recommends one in meals/eat.
   const veganSafe = structuredClone(validMeal);
-  veganSafe.meals = [
-    { slot: 'Morning', e: '🥣', n: 'Oat berry bowl', items: 'oats, berries, chia', d: 'Plant-based breakfast.' },
-    { slot: 'Midday', e: '🥗', n: 'Lentil quinoa salad', items: 'lentils, quinoa, greens', d: 'Plant protein and fiber.' },
-    { slot: 'Evening', e: '🍛', n: 'Tofu rice bowl', items: 'tofu, rice, broccoli', d: 'Balanced plant-based dinner.' },
-    { slot: 'Snack', e: '🍎', n: 'Apple and hummus', items: 'apple, hummus', d: 'Simple plant-based snack.' },
-  ];
+  veganSafe.meals = {
+    morning: { e: '🥣', n: 'Oat berry bowl', items: 'oats, berries, chia', d: 'Plant-based breakfast.' },
+    midday: { e: '🥗', n: 'Lentil quinoa salad', items: 'lentils, quinoa, greens', d: 'Plant protein and fiber.' },
+    evening: { e: '🍛', n: 'Tofu rice bowl', items: 'tofu, rice, broccoli', d: 'Balanced plant-based dinner.' },
+    snacks: [{ e: '🍎', n: 'Apple and hummus', items: 'apple, hummus', d: 'Simple plant-based snack.' }],
+  };
   veganSafe.eat = [
     { section: 'Plant protein', items: [
       { e: '🫘', n: 'Lentils', d: 'Plant protein and fiber.' }, { e: '🌱', n: 'Tofu', d: 'Versatile plant protein.' }, { e: '🫛', n: 'Peas', d: 'Adds protein and fiber.' },
@@ -238,7 +236,7 @@ try {
   assert.equal(result.res.status, 200, 'safe vegan plan should not be rejected merely because avoid section names chicken');
 
   const veganBad = structuredClone(veganSafe);
-  veganBad.meals[1].n = 'Chicken quinoa salad';
+  veganBad.meals.midday.n = 'Chicken quinoa salad';
   globalThis.fetch = async () => openRouterResponse(veganBad);
   const badEnv = envWithPremium({ key: 'test-key' });
   result = await call(badEnv, '/api/meal-plan', { user_id: USER, profile: { ...PROFILE, restrictions: ['vegan'] }, metrics: METRICS });

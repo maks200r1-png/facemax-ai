@@ -29,6 +29,39 @@
     document.documentElement.classList.add("fm-platform-" + facemax.platform);
   }
 
+  facemax.previewDeviceId = async function () {
+    if (facemax.native) {
+      const { identifier } = await window.Capacitor.Plugins.Device.getId();
+      if (!identifier) throw new Error("Device ID unavailable");
+      return identifier;
+    }
+    const key = "mogly_install_id";
+    if (!localStorage.getItem(key)) localStorage.setItem(key, crypto.randomUUID());
+    return localStorage.getItem(key);
+  };
+
+  // Only generic ritual phrases are cached here. No microphone recordings.
+  facemax.readClip = async function (key) {
+    try {
+      const file = await window.Capacitor.Plugins.Filesystem.readFile({
+        path: "mogly25-" + encodeURIComponent(key) + ".wav", directory: "CACHE"
+      });
+      return file.data;
+    } catch { return ""; }
+  };
+  facemax.writeClip = async function (key, data) {
+    try {
+      await window.Capacitor.Plugins.Filesystem.writeFile({
+        path: "mogly25-" + encodeURIComponent(key) + ".wav", directory: "CACHE", data
+      });
+    } catch {}
+  };
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("mogly_clip_") || key === "facemax_cached_prices_v2") localStorage.removeItem(key);
+    }
+  } catch {}
+
   // -------------------- Haptics --------------------
 
   // Timestamp of the last explicit haptic, so the global button handler below
@@ -547,16 +580,27 @@
     weekly: "\u2026", monthly: "\u2026", yearly: "\u2026", lifetime: "\u2026",
     yearlyPrice: null  // raw numeric price for per-month calculation
   };
-  let _cachedPrices = null;
-  try {
-    const _rawCached = localStorage.getItem("facemax_cached_prices_v2");
-    if (_rawCached) {
-      const _parsed = JSON.parse(_rawCached);
-      if (_parsed && typeof _parsed === "object" && Object.values(_parsed).some(function(v) { return v && v !== "\u2026"; })) {
-        _cachedPrices = _parsed;
+  async function eligibleTrials(sdk, products) {
+    const trials = {};
+    const ids = Object.values(products).filter(p => p.introPrice?.price === 0).map(p => p.identifier);
+    if (!ids.length || typeof sdk.checkTrialOrIntroductoryPriceEligibility !== "function") return trials;
+    try {
+      const eligibility = await Promise.race([
+        sdk.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: ids }),
+        new Promise(resolve => setTimeout(() => resolve({}), 3000))
+      ]);
+      for (const [plan, product] of Object.entries(products)) {
+        const intro = product.introPrice;
+        if (intro?.price !== 0 || eligibility[product.identifier]?.status !== 2) continue;
+        const unit = String(intro.periodUnit).toLowerCase();
+        const n = Number(intro.periodNumberOfUnits) * Number(intro.cycles ?? 1);
+        if (Number.isInteger(n) && n > 0 && ["day","week","month","year"].includes(unit)) {
+          trials[plan] = n + " " + unit + (n === 1 ? "" : "s");
+        }
       }
-    }
-  } catch(e) {}
+    } catch {} // Unknown eligibility means display the ordinary subscription.
+    return trials;
+  }
   // --- TEMP DIAGNOSTIC ---------------------------------------------------
   // Holds a human-readable string describing the last reason loadPrices()
   // failed to produce a real price. Read by index.html's renderPrices() to
@@ -636,7 +680,7 @@
   }
 
   facemax.loadPrices = async function (userId) {
-    if (_cachedPrices) return _cachedPrices;
+
     // On web (non-native) StoreKit is unavailable — keep showing "…" so no
     // hardcoded price is ever displayed. Prices only render in the native app.
     if (!facemax.native) { return Object.assign({}, _emptyPrices); }
@@ -690,27 +734,22 @@
         }
       }
       const map = Object.assign({}, _emptyPrices);
-      for (const pkg of packages) {
-        const price = pkg.product && pkg.product.priceString;
-        if (!price) continue;
-        const priceNum = pkg.product && (pkg.product.price != null ? Number(pkg.product.price) : null);
-        // Primary signal: the Apple product identifier (e.g. "com.facemaxai.app.weekly").
-        // Fallback signal: the package's own key in `current` (e.g. "weekly"/"$rc_weekly"),
-        // in case identifier ever comes back truncated/missing — belt and suspenders.
-        const id = (((pkg.product.identifier || pkg.product.productIdentifier) || "") +
-                    " " + (pkg.identifier || pkg.packageIdentifier || "")).toLowerCase();
-        if (id.includes("weekly"))   map.weekly   = price;
-        if (id.includes("monthly"))  map.monthly  = price;
-        if (id.includes("yearly") || id.includes("annual")) { map.yearly = price; if (priceNum) map.yearlyPrice = priceNum; }
-        if (id.includes("lifetime")) map.lifetime = price;
+      const products = {};
+      for (const {product} of packages) {
+        const id = product?.identifier || product?.productIdentifier;
+        const plan = Object.keys(facemax.products).find(k => facemax.products[k].appleId === id);
+        if (!plan || !product.priceString?.trim() || product.priceString === "…") continue;
+        products[plan] = product;
+        map[plan] = product.priceString;
       }
-      // Only cache when we got at least one real price — never cache a full
-      // "…" map, so a subsequent call (e.g. when paywall re-opens) retries.
-      const hasRealPrice = Object.values(map).some(function(v) { return v !== "…"; });
-      if (hasRealPrice) {
-        _cachedPrices = map;
-        try { localStorage.setItem("facemax_cached_prices_v2", JSON.stringify(map)); } catch(e) {}
+      if (Object.keys(products).length) {
+        map.trials = await eligibleTrials(Purchases, products);
+        const { yearly, monthly } = products;
+        if (yearly?.currencyCode && yearly.currencyCode === monthly?.currencyCode && monthly.price > 0 && yearly.price > 0) {
+          map.saving = Math.floor(100 * (1 - yearly.price / (12 * monthly.price)));
+        }
         _lastPriceError = null;
+        return map;
       } else {
         _lastPriceError = "getOfferings() succeeded but produced 0 usable packages. current offering packages found: " +
           packages.length + ". Package ids seen: [" +
@@ -722,7 +761,7 @@
       _lastPriceError = "Exception in loadPrices(): " + msg;
       // Do NOT cache on failure — allow retry on next call.
     }
-    return _cachedPrices || Object.assign({}, _emptyPrices);
+    return Object.assign({}, _emptyPrices);
   };
 
   // Pull the entitlement expiration as epoch-ms, tolerating the different field

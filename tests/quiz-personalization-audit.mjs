@@ -12,7 +12,7 @@ must(html.includes("data.chips.length === 8"), "frontend must require all eight 
 must(worker.includes("exactly 8 metric coaching cards"), "worker must return all eight metric coaching cards");
 must(worker.includes("Questionnaire answers are preference/context signals ONLY"), "worker questionnaire scoring boundary missing");
 // Face Scan request must stay isolated from questionnaire data.
-const faceFnStart = html.indexOf("async function fetchGeminiScan");
+const faceFnStart = html.indexOf("async function runResilientFaceAnalysis");
 const faceFnEnd = html.indexOf("async function", faceFnStart + 20);
 const faceFn = html.slice(faceFnStart, faceFnEnd > faceFnStart ? faceFnEnd : faceFnStart + 9000);
 must(faceFn.includes('API_BASE + "/api/full-report"'), "face full-report call missing");

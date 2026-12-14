@@ -24,8 +24,8 @@ assert.match(web, /fs-fe-card \$\{d\.cls\}/);
 assert.match(web, /fs-ing-row impact-\$\{imp\}/);
 assert.match(workerSource, /entire visible can\/bottle/);
 assert.match(workerSource, /Food scan calories are inconsistent with a regular packaged drink/);
-assert.match(workerSource, /order: \["google-vertex\/eu"\]/);
-assert.match(workerSource, /allow_fallbacks: false/);
+assert.match(workerSource, /order: \["google-vertex\/eu", "google-vertex", "google-ai-studio"\]/);
+assert.match(workerSource, /allow_fallbacks: true/);
 assert.match(workerSource, /model: "google\/gemini-2\.5-flash-lite"/);
 
 class FakeKV {
@@ -63,8 +63,8 @@ try {
   globalThis.fetch = async (_url, options = {}) => {
     const body = JSON.parse(String(options.body || '{}'));
     assert.equal(body.model, 'google/gemini-2.5-flash-lite');
-    assert.deepEqual(body.provider.order, ['google-vertex/eu']);
-    assert.equal(body.provider.allow_fallbacks, false);
+    assert.deepEqual(body.provider.order, ['google-vertex/eu','google-vertex','google-ai-studio']);
+    assert.equal(body.provider.allow_fallbacks, true);
     calls += 1;
     const payload = calls === 1 ? base : corrected;
     return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(payload) } }] }), {
@@ -92,7 +92,7 @@ try {
   let zeroCalls = 0;
   globalThis.fetch = async (_url, options = {}) => {
     const body = JSON.parse(String(options.body || '{}'));
-    assert.deepEqual(body.provider.order, ['google-vertex/eu']);
+    assert.deepEqual(body.provider.order, ['google-vertex/eu','google-vertex','google-ai-studio']);
     zeroCalls += 1;
     return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(zeroDrink) } }] }), {
       status: 200, headers: { 'content-type': 'application/json' },

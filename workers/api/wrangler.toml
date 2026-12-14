@@ -44,3 +44,11 @@ id = "35cb8d5dd82345db9dfc2c691380598a"
 #                             return 404. Keep this unset/rotated in
 #                             production unless you're actively using them.
 # ---------------------------------------------------------------------------
+
+[[durable_objects.bindings]]
+name = "PREVIEWS"
+class_name = "PreviewLedger"
+
+[[migrations]]
+tag = "mogly-preview-v1"
+new_sqlite_classes = ["PreviewLedger"]

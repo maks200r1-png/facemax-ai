@@ -446,6 +446,7 @@ async function deleteAccount(request, env) {
   if (!userId) return json({ ok: false, error: "user_id required" }, 400);
   if (!env.PREMIUM_KV) return json({ ok: false, error: "PREMIUM_KV missing" }, 500);
   const keys = [premiumKey(userId), reportKey(userId), scanCountKey(userId), mealPlanKey(userId), voiceCoachMemKey(userId), "profile:" + String(userId)];
+  if (env.PREVIEWS) await previewLedger(env).fetch("https://preview/erase", { method: "POST", body: JSON.stringify({ user_id: userId }) });
   await Promise.all(keys.map((k) => env.PREMIUM_KV.delete(k).catch(() => {})));
   return json({ ok: true, user_id: String(userId), deleted: keys });
 }
@@ -1324,6 +1325,7 @@ function normalizeReport(parsed) {
     "harmony", "improvement_potential",
   ];
   const cleanScore = (value, name) => {
+    if (value == null || typeof value === "boolean" || String(value).trim() === "") throw new Error("Missing score");
     const n = Number(value);
     if (!Number.isFinite(n)) throw new Error(`AI report score ${name} is invalid`);
     return Math.max(0, Math.min(100, Math.round(n)));
@@ -1791,7 +1793,9 @@ async function fullReport(request, env) {
   const userId = sanitizeUserId(body.user_id || body.userId || body.email);
   if (!userId) return json({ ok: false, error: "user_id required" }, 400);
   let p = await readPremium(env, userId);
-  if (!p.active && (body.is_premium === true || body.unlocked === true || body.sandbox === true)) {
+  if (body.version === "2.5") {
+    p = { active: await verifiedMember(env, userId) };
+  } else if (!p.active && (body.is_premium === true || body.unlocked === true || body.sandbox === true)) {
     const until = nowPlusPremium();
     await savePremium(env, userId, until, "client_verified_active");
     p = { active: true, premium: true, user_id: String(userId), premium_until: until };
@@ -1936,7 +1940,7 @@ Rules:
 const VOICE_LLM_MODEL = "openai/gpt-4o-mini";
 const VOICE_STT_MODEL = "openai/gpt-4o-mini-transcribe";
 const VOICE_TTS_MODEL = "openai/gpt-audio-mini";
-const VOICE_TTS_VOICES = { male: "onyx", female: "nova" };
+const VOICE_TTS_VOICES = { male: "ash", female: "coral" };
 const VOICE_PCM_RATE = 24000;           // gpt-audio pcm16: 24 kHz mono s16le
 const DAILY_VOICE_LIMIT = 40;          // voice turns per user per day
 const DAILY_VOICE_LEGACY_IP_LIMIT = 12; // old builds send no user id
@@ -2152,7 +2156,7 @@ async function readSseAudio(res, timeoutMs = 28000) {
     await Promise.race([readLoop(), timer]);
   } catch (e) {
     try { reader.cancel(); } catch {}
-    if (!doneStreaming || total === 0) throw e;
+    if (total === 0 || e.message !== "sse_audio_timeout") throw e;
   } finally {
     if (timerId !== null) clearTimeout(timerId);
   }
@@ -2224,13 +2228,21 @@ async function voiceSpeak(env, text, lang, gender) {
 // proxy). Each line is synthesised once per voice and kept in KV; the app
 // preloads the whole session so the countdown plays without a network gap.
 const RITUAL_PHRASES = {
-  intro_debloat: "Week one: debloat. We flush the water your face held overnight. Four moves, thirty seconds each. Breathe through your nose and follow my count.",
+  week_1: "Start with the move picked for your focus. Stay relaxed and use a light touch.",
+  week_2: "Repeat yesterday's focus. Keep it comfortable, and stop if anything hurts.",
+  week_3: "Take a moment to check in. How did you sleep, and have you had water today?",
+  week_4: "After this routine try a new part or style. Check the result in daylight.",
+  week_5: "Today, follow my count and breathe at your own pace. Let's begin.",
+  week_6: "Tomorrow is your check-in. Find a spot with the same lighting as your first selfie.",
+  week_7: "One last session this week. Then take a photo from the same angle and compare your scans.",
+  intro_debloat: "Week one. Build a routine that fits your day. Four moves, thirty seconds each. Breathe through your nose and follow my count.",
   intro_posture: "Week two: posture and mewing. Tongue flat on the roof of your mouth, teeth lightly together, chin tucked, neck tall. It trains posture, it won't move bone. Hold it through every move.",
   intro_tone: "Weeks three and four: tone. Same four moves, more control. Slow, firm pressure, full range, no rushing.",
-  ex_cheek_lift: "Move one: cheekbone depuff. Palms flat beside your nose. Sweep up and out toward the temples. Go.",
-  ex_masseter_release: "Move two: masseter release. Knuckles on the jaw angle. Slow, firm circles, teeth apart. Go.",
-  ex_thumbpulling: "Move three: palate press. Clean thumbs on the hard palate behind your front teeth. Press up and slightly out, never into pain. Go.",
-  ex_chin_glide: "Move four: jawline glide. Knuckles under the chin. Glide out along the jawline to the ears. Go.",
+  ex_cheek_lift: "Cheekbone depuff. Palms flat beside your nose. Sweep up and out toward the temples. Go.",
+  ex_masseter_release: "Masseter release. Knuckles on the jaw angle. Slow, firm circles, teeth apart. Go.",
+  ex_eye_rest: "Relax your shoulders, look into the distance and blink gently. Go.",
+  ex_thumbpulling: "Take a break. Relax your shoulders and breathe comfortably.", // legacy clip ID
+  ex_chin_glide: "Jawline glide. Knuckles under the chin. Glide out along the jawline to the ears. Go.",
   halfway: "Halfway. Keep it slow.",
   cd_3: "Three.",
   cd_2: "Two.",
@@ -2239,7 +2251,8 @@ const RITUAL_PHRASES = {
   resume: "Back to it.",
   next_cheek_lift: "Done. Next up, Cheekbone Depuff.",
   next_masseter_release: "Done. Next up, Masseter Release.",
-  next_thumbpulling: "Done. Next up, Palate Press.",
+  next_eye_rest: "Next, rest your eyes.",
+  next_thumbpulling: "Next, take a short rest.",
   next_chin_glide: "Done. Next up, Jawline Glide.",
   all_exercises_done: "All four exercises done! Great discipline.",
   praise: "That's the ritual done. Streak secured. Same time tomorrow.",
@@ -2309,7 +2322,7 @@ async function voiceRitual(request, env) {
   if (!text) return json({ ok: false, error: "unknown_phrase" }, 400);
   const gender = body.voice_gender === "female" ? "female" : "male";
   const voice = gender === "female" ? VOICE_TTS_VOICES.female : VOICE_TTS_VOICES.male;
-  const cacheKey = `ritual_tts:v1:${VOICE_TTS_MODEL}:${voice}:${key}`;
+  const cacheKey = `ritual_tts:v2:${VOICE_TTS_MODEL}:${voice}:${key}`;
   if (env.PREMIUM_KV) {
     try {
       const hit = await env.PREMIUM_KV.get(cacheKey);
@@ -2354,6 +2367,8 @@ const VOICE_KEY_METRICS = [
 function voiceContextBlock(ctx) {
   if (!ctx || typeof ctx !== "object") return "No scan data yet.";
   const lines = [];
+  if (["jawline","eyes","debloat","skin","harmony","glowup"].includes(ctx.goal)) lines.push("Chosen focus: " + ctx.goal);
+  if ([5,10,15,20,25,30].includes(ctx.minutes)) lines.push("Daily minutes: " + ctx.minutes);
   const score = Number(ctx.score ?? ctx.overall_score);
   if (Number.isFinite(score) && score > 0) lines.push(`Overall face score: ${Math.round(score)}/100`);
   if (ctx.gender) lines.push("Gender: " + (String(ctx.gender).toLowerCase().startsWith("f") ? "female" : "male"));
@@ -2841,7 +2856,7 @@ Exercise and routine rules, strict:
 - App's 4 guided video exercises (30 seconds each, located in the Exercises screen):
   1. Cheekbone Depuff & Lift: palms flat next to the nose, smooth upward sweeps out toward the temples to drain cheek puffiness.
   2. Masseter & Jaw Release: knuckles on the jaw angle doing slow firm circles while unclenching the teeth to ease jaw tension.
-  3. Thumbpulling & Palatal Expansion (Palate Press): clean hands, thumbs flat against the roof of the mouth behind the front teeth, gentle steady upward and slight outward pressure for 5 to 10 second holds while nose-breathing (never press into pain; supports palate posture).
+  3. Eye rest: look into the distance and blink gently with relaxed shoulders.
   4. Chin & Mandible Contour Glide (often called Chin Glide or Jawline Glide): place knuckles or index fingers under the center of the chin and glide firmly outward along the lower jawline toward the ears for 30 seconds to drain under-chin fluid (this is a finger-massage glide along the bone, NEVER sliding the chin forward and back).
   When the user asks about the app's exercises, how to do one of these moves, or asks for an exercise routine (and today's workout isn't done yet), use these exact 4 in-app video exercises instead of inventing random routines.
 - NEVER suggest doing facial exercises on general questions or random topics (celebrities, models, hair, skin, diet, sleep, style, memes). Answer their specific question directly. NEVER output [[go:exercises]] on free conversation unless the user explicitly asked to start or do facial exercises.
@@ -3057,7 +3072,9 @@ async function voiceChat(request, env, ctx) {
   const gender = body.voice_gender === "female" ? "female" : "male";
   const fn = VOICE_FUNCTIONS.has(String(body.function || "")) ? String(body.function) : "";
 
-  if (VOICE_REQUIRES_PREMIUM && fn !== "scan") {
+  const member = body.version === "2.5" && await verifiedMember(env, userId);
+  if (body.version === "2.5" && !member) return json({ error: "premium_required" }, 402);
+  if (!member && VOICE_REQUIRES_PREMIUM && fn !== "scan") {
     const p = await readPremium(env, userId);
     // The app confirmed a native StoreKit / RevenueCat subscription that the KV
     // mirror does not know yet (webhook lag, TestFlight sandbox, install ID vs
@@ -3104,7 +3121,7 @@ async function voiceChat(request, env, ctx) {
     greeting = !userText;
   }
 
-  const limit = greeting
+  const limit = member ? { allowed: true, used: null, limit: null } : greeting
     ? { allowed: true, used: null, limit: DAILY_VOICE_LIMIT }
     : await checkAndIncrementDailyLimit(env, userId, body.local_date, "voice", DAILY_VOICE_LIMIT);
   if (!limit.allowed) {
@@ -3861,8 +3878,8 @@ Output rules:
   - label: 5–8 words, specific action
   - sub: max 8 words explaining why this action fits the user
   - area: root issue — one of: depuff | water_retention | face_fat | skin | jawline | eyes | cheekbones | symmetry | harmony | nutrition | sleep | overall
-- chips: exactly 8 coaching cards, in this exact order and with these exact labels: Jawline, Potential, Cheekbones, Eyes, Nose, Skin, Symmetry, Harmony.
-  - score: use the supplied metric score; Potential is the displayed glow-up potential derived from overall score.
+- chips: exactly 8 coaching cards, in this exact order and with these exact labels: Jawline, Lips, Cheekbones, Eyes, Nose, Skin, Symmetry, Harmony.
+  - score: use the supplied metric score; do not predict future improvement.
   - note: write exactly 2 concise personalised sentences, normally 26–42 words total. Do NOT make the cards long; the goal is dense useful information, not filler.
   - Sentence 1 MUST be grounded in this user's actual scan. Interpret the metric using at least one real signal available above: its relative rank vs the other metrics, whether it is a current strength/weakness, an actual change since the previous scan, or a relevant stated goal/concern. Mention the exact numeric score only when it adds useful context; never repeat it just to fill space.
   - Sentence 2 MUST give exactly one specific, realistic action or maintenance step that genuinely fits this metric and the user's context. Prefer an actionable behavior over vague encouragement.
@@ -3875,7 +3892,7 @@ METRIC-CARD QUALITY GUARDRAILS:
 - Never promise that natural routines can reshape the nose, cheekbones, jaw bones or other fixed skeletal structure.
 - Do not use vague filler such as "focus on your weaker areas", "improve your internal health", "work on facial harmony", "maintain a healthy lifestyle", "stay consistent", or "stay hydrated" unless the sentence also names a concrete reason and action specific to this user.
 - Jawline: discuss visible definition/balance and only modifiable presentation factors supported by the scan/context. No chewing or jaw-training claims.
-- Potential: synthesize the 1–2 highest-impact modifiable opportunities from the current scan and the user's priority goals. This card must not be a generic motivational statement.
+- Lips: discuss natural expression and photo presentation. This card must not be a generic motivational statement.
 - Cheekbones: discuss visible prominence/balance. Do not tell the user to reduce body fat because FaceMax does not measure body-fat percentage.
 - Eyes: discuss the eye-area metric/visible presentation without diagnosing fatigue or health conditions. Use sleep consistency, gentle cooling, grooming or skincare only when relevant.
 - Nose: treat nose shape as largely structural. Do not imply exercises can reshape it; if it already fits the face well, give a realistic maintenance/presentation observation instead.
@@ -3896,7 +3913,7 @@ ${Array.from({ length: targetSteps }, () => '    { "e": "single emoji", "label":
   ],
   "chips": [
     { "label": "Jawline", "score": number, "note": "string" },
-    { "label": "Potential", "score": number, "note": "string" },
+    { "label": "Lips", "score": number, "note": "string" },
     { "label": "Cheekbones", "score": number, "note": "string" },
     { "label": "Eyes", "score": number, "note": "string" },
     { "label": "Nose", "score": number, "note": "string" },
@@ -3941,7 +3958,7 @@ ${Array.from({ length: targetSteps }, () => '    { "e": "single emoji", "label":
 
     const chipDefs = [
       ["Jawline", Number(m.jawline)],
-      ["Potential", Math.min(100, overall + 9)],
+      ["Lips", Number(m.lips)],
       ["Cheekbones", Number(m.cheekbones)],
       ["Eyes", Number(m.eyes ?? m.eye_area)],
       ["Nose", Number(m.nose)],
@@ -4159,7 +4176,7 @@ async function mealPlanGenerate(request, env) {
   if (!["m", "male", "f", "female"].includes(sexRaw)) return json({ ok: false, error: "invalid_profile", field: "sex" }, 400);
   const sex = sexRaw.startsWith("f") ? "female" : "male";
   const ageRaw = Number(profileIn.age);
-  if (!Number.isFinite(ageRaw) || ageRaw < 13 || ageRaw > 100) return json({ ok: false, error: "invalid_profile", field: "age" }, 400);
+  if (!Number.isFinite(ageRaw) || ageRaw < (body.version === "2.5" ? 18 : 13) || ageRaw > 100) return json({ ok: false, error: "invalid_profile", field: "age" }, 400);
   const age = Math.round(ageRaw);
   const heightRaw = Number(profileIn.height_cm);
   const weightRaw = Number(profileIn.weight_kg);
@@ -4451,12 +4468,173 @@ async function appleSignIn(request, env) {
   });
 }
 
+// Both identities must be reserved in one transaction. KV is eventually
+// consistent, so never use a KV read followed by a write for this decision.
+const previewTraits = {
+  jawline: ["Jawline", "Relax your shoulders and keep your chin level."],
+  cheekbones: ["Cheekbones", "Try soft side lighting to highlight your contours."],
+  eye_area: ["Eye area", "Face a window to soften shadows around your eyes."],
+  skin: ["Skin", "Try indirect daylight instead of a harsh overhead light."],
+  nose: ["Nose", "Move the camera farther away to reduce perspective distortion."],
+  lips: ["Lips", "Try a relaxed expression in soft natural light."],
+  symmetry: ["Symmetry", "Keep the camera level and look straight ahead."],
+  harmony: ["Facial balance", "Center your face and step back from the lens."]
+};
+
+function previewSummary(report) {
+  const keys = Object.keys(previewTraits).sort((a,b) => report.scores[a] - report.scores[b]);
+  const [opportunity, tip] = previewTraits[keys[0]];
+  return { overall: report.overall_score, strongest: previewTraits[keys.at(-1)][0], opportunity, tip };
+}
+
+async function previewHash(value) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, "0")).join("");
+}
+
+function previewLedger(env) {
+  return env.PREVIEWS.get(env.PREVIEWS.idFromName("preview-v1"));
+}
+
+export class PreviewLedger {
+  constructor(state, env) {
+    this.storage = state.storage;
+    this.env = env;
+  }
+
+  async fetch(request) {
+    const body = await request.json();
+    const user = sanitizeUserId(body.user_id);
+    if (!user) return json({ error: "missing_user" }, 400);
+    const account = "u:" + await previewHash(user);
+    const action = new URL(request.url).pathname;
+    const db = this.storage;
+    if (action === "/erase") {
+      await db.transaction(async tx => {
+        const row = await tx.get(account);
+        if (!row) return;
+        // Erase the report and audio but retain only hashed quota markers.
+        if (row.parts) await tx.delete(this.audioKeys(account, row.parts));
+        if (row.report) await tx.put(account, { used: true });
+        else if (!row.used) await tx.delete(account);
+      });
+      return json({ ok: true });
+    }
+    if (!/^[a-zA-Z0-9_-]{12,80}$/.test(String(body.device_id || ""))) return json({ error: "missing_device" }, 400);
+    const device = "d:" + await previewHash(body.device_id);
+    if (action === "/api/preview-scan") {
+      if (!["female","male"].includes(body.gender)) return json({ error: "missing_profile" }, 400);
+      if (body.consent !== true || body.adult !== true || typeof body.image !== "string" ||
+          body.image.length > 1800000 || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(body.image)) {
+        return json({ error: "invalid_preview_input" }, 400);
+      }
+      const id = crypto.randomUUID();
+      const reserved = await db.transaction(async tx => {
+        const row = await tx.get(account);
+        const lock = await tx.get(device);
+        if (row?.report && row.device === device) return { preview: previewSummary(row.report), cached: true };
+        if (row?.used || row?.report || lock?.done) return { error: "preview_used" };
+        if (row?.until > Date.now() || lock?.until > Date.now()) return { error: "preview_busy" };
+        // Bound failed/no-face attempts as well as successful scans.
+        const day = new Date().toISOString().slice(0,10);
+        const tries = Math.max(row?.day === day ? row.tries : 0, lock?.day === day ? lock.tries : 0);
+        if (tries >= 4) return { error: "retry_tomorrow" };
+        const claim = { id, day, tries: tries + 1, device, until: Date.now() + 180000 };
+        await tx.put({ [account]: claim, [device]: claim });
+        return null;
+      });
+      if (reserved) return json(reserved, reserved.error ? 409 : 200);
+      const result = await callGemini(this.env, { visual_scan: true, gender: body.gender, image: body.image });
+      const saved = await db.transaction(async tx => {
+        if ((await tx.get(account))?.id !== id || (await tx.get(device))?.id !== id) return false;
+        if (!result.ok) {
+          const { day, tries } = await tx.get(account);
+          await tx.put({ [account]: { day, tries }, [device]: { day, tries } });
+          return false;
+        }
+        await tx.put({ [account]: { id, device, report: result.data }, [device]: { done: true } });
+        return true;
+      });
+      if (!saved) return json({ error: result.no_face ? "no_face" : "analysis_failed" }, result.no_face ? 422 : 503);
+      return json({ preview: previewSummary(result.data) });
+    }
+
+    if (action === "/api/preview-report") {
+      const row = await db.get(account);
+      if (!row?.report || row.device !== device) return json({ error: "missing_preview" }, 404);
+      if (!await verifiedMember(this.env, user)) return json({ error: "premium_required" }, 402);
+      return json({ ok: true, data: row.report });
+    }
+
+    // Reserve before synthesis, including across restarts. Replays only read
+    // the original WAV. Never accept arbitrary TTS text or client scores.
+    const row = await db.transaction(async tx => {
+      const saved = await tx.get(account);
+      if (!saved?.report || saved.device !== device) return null;
+      if (saved.voice) return saved;
+      await tx.put(account, { ...saved, voice: true });
+      return saved;
+    });
+    if (!row) return json({ error: "missing_preview" }, 404);
+    if (row.voice) {
+      if (!row.parts) return json({ error: "voice_already_requested" }, 409);
+      const keys = this.audioKeys(account, row.parts);
+      const chunks = await db.get(keys);
+      return json({ audio_base64: keys.map(k => chunks.get(k)).join(""), seconds: row.seconds });
+    }
+    const p = previewSummary(row.report);
+    const line = `Hey, it's Mogly. Your strongest trait in this photo is your ${p.strongest}. Let's focus on your ${p.opportunity} this week. ${p.tip}`;
+    const speech = await voiceSpeak(this.env, line, "en", body.voice_gender);
+    if (!speech.ok) return json({ error: "voice_unavailable" }, 503);
+    const seconds = speech.pcmBytes / (2 * VOICE_PCM_RATE);
+    const parts = Math.ceil(speech.base64.length / 96000);
+    const chunks = {};
+    this.audioKeys(account, parts).forEach((k,i) => { chunks[k] = speech.base64.slice(i*96000, (i+1)*96000); });
+    await db.transaction(async tx => {
+      if ((await tx.get(account))?.id === row.id) await tx.put({ ...chunks, [account]: { ...row, voice: true, parts, seconds } });
+    });
+    return json({ audio_base64: speech.base64, seconds });
+  }
+
+  audioKeys(account, count = 0) {
+    return Array.from({length: count}, (_,i) => account + ":clip:" + i);
+  }
+}
+
+async function verifiedMember(env, user) {
+  const p = await readPremium(env, user);
+  if (p.active && p.source !== "client_verified_active") return true;
+  return !!(await reconcileRevenueCatPremium(env, user, await env.PREMIUM_KV.get(revenueCatLinkKey(user)) || user).catch(() => null))?.active;
+}
+
+const funnelEvents = new Set([
+  "onboarding_start", "quiz_started", "quiz_step_completed", "quiz_complete", "camera_opened",
+  "photo_selected", "scan_started", "scan_failed", "first_scan_done", "rescan_completed",
+  "preview_viewed", "voice_preview_played", "paywall_shown", "plan_selected", "purchase_started",
+  "purchase_success", "day_1_completed", "day_7_completed", "share_opened", "share_completed"
+]);
+
+async function trackEvent(request, env) {
+  const { event } = await request.json().catch(() => ({})) || {};
+  if (!funnelEvents.has(event)) return json({ ok: false }, 400);
+  const day = new Date().toISOString().slice(0,10);
+  // Unique keys avoid lost concurrent increments. Count by date/event prefix.
+  await env.PREMIUM_KV.put(`funnel:${day}:${event}:${crypto.randomUUID()}`, "1", { expirationTtl: 90*86400 });
+  return json({ ok: true });
+}
+
+
 export default {
   async fetch(request, env, ctx) {
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders() });
     const url = new URL(request.url);
     const path = url.pathname;
     try {
+      if (request.method === "POST" && path === "/api/event") return await trackEvent(request, env);
+      if (request.method === "POST" && ["/api/preview-scan", "/api/preview-report", "/api/preview-voice"].includes(path)) {
+        if (!env.PREVIEWS) return json({ error: "preview_unavailable" }, 503);
+        return await previewLedger(env).fetch(request);
+      }
       if (path === "/" || path === "/health") return json({
         ok: true, app: "FaceMax AI API", message: "Worker backend is running",
         build: MEAL_PLAN_BUILD,
@@ -4529,7 +4707,7 @@ export default {
           openrouter_api_key_present: openrouterPresent,
           model: "google/gemini-2.5-flash-lite",
           provider: "google-vertex/eu",
-          region: "EU",
+          region: "EU preferred",
           allow_fallbacks: true,
           data_collection: "deny",
           structured_outputs: true,
@@ -4540,7 +4718,7 @@ export default {
           glow_plan_build: GLOW_PLAN_BUILD,
           glow_plan_schema_version: GLOW_PLAN_SCHEMA_VERSION,
           note: openrouterPresent
-            ? "OpenRouter key present — all AI calls are restricted to Google Vertex AI EU"
+            ? "OpenRouter key present — Gemini prefers Vertex AI EU and allows fallback providers"
             : "OPENROUTER_API_KEY missing — AI flows fail closed with an explicit error"
         });
       }

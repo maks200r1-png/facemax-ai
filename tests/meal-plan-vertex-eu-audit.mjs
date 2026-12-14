@@ -8,10 +8,9 @@ const web = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
 const ios = fs.readFileSync(path.join(root, 'ios/App/App/public/index.html'), 'utf8');
 
 assert.equal(web, ios, 'web and iOS index must be identical');
-assert.match(workerSource, /order:\s*\["google-vertex\/eu"\]/);
-assert.match(workerSource, /allow_fallbacks:\s*false/);
+assert.match(workerSource, /order:\s*\["google-vertex\/eu", "google-vertex", "google-ai-studio"\]/);
+assert.match(workerSource, /allow_fallbacks:\s*true/);
 assert.match(workerSource, /data_collection:\s*"deny"/);
-assert.doesNotMatch(workerSource, /allow_fallbacks:\s*true/);
 assert.match(workerSource, /maxTokens:\s*4096/);
 assert.match(workerSource, /contentAttempt < 2/);
 assert.match(workerSource, /meals:\s*\{[\s\S]*morning:[\s\S]*midday:[\s\S]*evening:[\s\S]*snacks:/);
@@ -43,7 +42,7 @@ const validPlan = {
   eat: [
     { section: 'Protein basics', items: [
       { e: '🍗', n: 'Lean poultry', d: 'Easy protein for meals.' },
-      { e: '🐟', n: 'Oily fish', d: 'Supports recovery and skin.' },
+      { e: '🐠', n: 'Oily fish', d: 'Supports recovery and skin.' },
       { e: '🫘', n: 'Beans', d: 'Adds fibre and plant protein.' }
     ] },
     { section: 'Produce', items: [
@@ -76,8 +75,8 @@ globalThis.fetch = async (url, init = {}) => {
   assert.equal(String(url), 'https://openrouter.ai/api/v1/chat/completions');
   const body = JSON.parse(String(init.body || '{}'));
   upstreamBodies.push(body);
-  assert.deepEqual(body.provider.order, ['google-vertex/eu']);
-  assert.equal(body.provider.allow_fallbacks, false);
+  assert.deepEqual(body.provider.order, ['google-vertex/eu','google-vertex','google-ai-studio']);
+  assert.equal(body.provider.allow_fallbacks, true);
   assert.equal(body.provider.data_collection, 'deny');
   assert.equal(body.model, 'google/gemini-2.5-flash-lite');
   return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(validPlan) } }] }), {
@@ -114,18 +113,18 @@ try {
   globalThis.fetch = originalFetch;
 }
 
-console.log('PASS: Meal Plan stays on Google Vertex EU and accepts a complete full-day AI response');
+console.log('PASS: Meal Plan prefers Google Vertex EU and accepts a complete full-day AI response');
 
 // A schema-valid but semantically incomplete first answer should be regenerated
-// on the same Vertex EU endpoint instead of surfacing an intermittent failure.
+// on the same provider order instead of surfacing an intermittent failure.
 const retryKv = new MemoryKV();
 await retryKv.put('premium:retry-user', JSON.stringify({ premium_until: Date.now() + 86400000, source: 'test' }));
 const retryEnv = { PREMIUM_KV: retryKv, OPENROUTER_API_KEY: 'test-key' };
 let retryCalls = 0;
 globalThis.fetch = async (_url, init = {}) => {
   const body = JSON.parse(String(init.body || '{}'));
-  assert.deepEqual(body.provider.order, ['google-vertex/eu']);
-  assert.equal(body.provider.allow_fallbacks, false);
+  assert.deepEqual(body.provider.order, ['google-vertex/eu','google-vertex','google-ai-studio']);
+  assert.equal(body.provider.allow_fallbacks, true);
   retryCalls++;
   const payload = retryCalls === 1
     ? { ...validPlan, meals: { ...validPlan.meals, snacks: [] } }
@@ -154,4 +153,4 @@ try {
   globalThis.fetch = originalFetch;
 }
 
-console.log('PASS: incomplete Meal Plan output is retried once on the same Vertex EU endpoint');
+console.log('PASS: incomplete Meal Plan output is retried once on the same provider order');

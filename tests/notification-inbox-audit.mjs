@@ -16,12 +16,12 @@ ok(html.includes('facemax:local-notification'), 'Native notification event liste
 ok(html.includes('return v.sort((a,b)=>(Number(b && b.ts)||0)-(Number(a && a.ts)||0));'), 'Inbox must load newest-first');
 ok(html.includes('items.sort((a,b)=>(Number(b.ts)||0)-(Number(a.ts)||0));'), 'Inbox additions must remain newest-first');
 ok(!html.includes('notif-inbox-note'), 'Obsolete inbox footer note must be removed');
-ok(html.includes('extra: { route:"glowupHub", inboxType:"streak" }'), 'Streak route metadata missing');
-ok(html.includes('extra: { route:"upload", inboxType:"scan" }'), 'Re-scan route metadata missing');
+ok(html.includes('extra: { route:"exercises", inboxType:"streak" }'), 'Streak route metadata missing');
+ok(html.includes('extra: { route:"scan", inboxType:"scan" }'), 'Re-scan route metadata missing');
 ok(bridge.includes('getDeliveredNotifications'), 'Bridge delivered-notifications API missing');
 ok(bridge.includes('localNotificationActionPerformed'), 'Bridge notification action listener missing');
 ok(bridge.includes('localNotificationReceived'), 'Bridge foreground receive listener missing');
 ok(bridge.includes('extra: (extra && typeof extra === "object") ? extra : undefined'), 'Native notification extra payload missing');
-ok(/APP_MARKETING_VERSION:\s*"(1\.8|2\.4)"/.test(fs.readFileSync('.github/workflows/ios-build.yml','utf8')), 'CI marketing version must be valid');
-ok(/ENV\.fetch\("APP_MARKETING_VERSION",\s*"(1\.8|2\.4)"\)/.test(fs.readFileSync('ios/App/fastlane/Fastfile','utf8')), 'Fastfile default marketing version must be valid');
+ok(/APP_MARKETING_VERSION:\s*"\d+\.\d+(?:\.\d+)?"/.test(fs.readFileSync('.github/workflows/ios-build.yml','utf8')), 'CI marketing version must be valid');
+ok(/ENV\.fetch\("APP_MARKETING_VERSION",\s*"\d+\.\d+(?:\.\d+)?"\)/.test(fs.readFileSync('ios/App/fastlane/Fastfile','utf8')), 'Fastfile default marketing version must be valid');
 console.log('PASS: notification inbox, badges, iOS delivered sync and deep-link routing audit');

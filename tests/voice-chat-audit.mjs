@@ -155,7 +155,7 @@ setPremium("u1", true);
   assert.equal(tts.body.model, "openai/gpt-audio-mini");
   assert.deepEqual(tts.body.modalities, ["text", "audio"]);
   assert.equal(tts.body.stream, true, "OpenRouter only returns audio when streaming");
-  assert.deepEqual(tts.body.audio, { voice: "onyx", format: "pcm16" });
+  assert.deepEqual(tts.body.audio, { voice: "ash", format: "pcm16" });
   assert.match(tts.body.messages[0].content, /brutal, no-nonsense looksmax coach/);
   assert.match(tts.body.messages[0].content, /in Russian/);
   assert.equal(ttsInput(tts), r.data.answer, "speaks exactly the answer");
@@ -172,7 +172,7 @@ setPremium("u1", true);
   delete env.VOICE_LLM_MODEL;
   assert.equal(r.data.tts_ok, true);
   const tts = calls.find(isTts).body;
-  assert.equal(tts.audio.voice, "nova");
+  assert.equal(tts.audio.voice, "coral");
   assert.equal(tts.model, "openai/gpt-audio-mini");
   assert.match(tts.messages[0].content, /aesthetic beauty advisor and looksmax stylist/);
   const chat = calls.find(isLlm).body;
@@ -286,7 +286,7 @@ setPremium("u1", true);
   ttsMode = "ok";
   const src = readFileSync(resolve(here, "../workers/api/src/worker.js"), "utf8");
   assert.ok(!/VOICE_TTS_CHAIN|pcmRate|gemini-[\w.-]*tts|\/audio\/speech/.test(src), "Gemini TTS chain and helpers purged");
-  assert.match(src, /const VOICE_TTS_VOICES = \{ male: "onyx", female: "nova" \};/);
+  assert.match(src, /const VOICE_TTS_VOICES = \{ male: "ash", female: "coral" \};/);
   assert.match(src, /async function readSseAudio\(res/);
   assert.match(src, /return \{ ok: false, status: res\.status \|\| 502, reason: "tts_unavailable" \};/);
   ok("TTS: OpenAI only (Onyx / Nova); 402 / 5xx / no audio -> tts_unavailable + text answer, no Gemini fallback");
@@ -587,7 +587,7 @@ async function postStream(body) {
   assert.match(web, /window\.toggleCyberChadVoice = function\(\)\{\n  quizHaptic\(\);\n  if \(typeof window\.moglyPlayScanDebrief/, "scan verdict uses the live debrief");
   // Scan -> result -> 3 s -> orb floats up (tap = debrief, swipe/✕ = dismiss), on both scan paths, not on history reopen
   const sched = (web.match(/window\.moglyScheduleScanDebrief\(\);/g) || []).length;
-  assert.equal(sched, 2, "debrief scheduled after both fresh-scan paths");
+  assert.equal(sched, 1, "one shared live scan path");
   assert.match(web, /mvDockShow\(\);\n\s+mvHaptic\("light"\);\n\s+\}, 3000\);/, "orb floats up exactly 3 s after results");
   assert.ok(!/moglyScheduleScanDebrief = function\(\) \{[\s\S]{0,400}mvOpenOverlay/.test(web), "results are never covered by an auto-opened overlay");
   assert.match(web, /id="mvScanDock"[\s\S]{0,1400}moglyDismissScanDock\(event\)/, "orb has a ✕ dismiss");
@@ -676,7 +676,7 @@ async function postStream(body) {
   ok("orb tap: idle -> listening -> thinking -> speaking -> idle; double tap, late events and cancels never stick");
 }
 
-// 22. Siri liquid glass orb (no border stroke), no weekly free trial, no button glow, Scan History never dimmed
+// 22. Siri liquid glass orb (no border stroke), eligible trials, no button glow, Scan History never dimmed
 {
   const web = readFileSync(resolve(here, "../web/index.html"), "utf8");
   const rule = (sel) => { const i = web.indexOf("\n" + sel + " {"); assert.ok(i >= 0, sel); return web.slice(i, web.indexOf("\n}", i)); };
@@ -700,9 +700,8 @@ async function postStream(body) {
   assert.ok(!/linear-gradient/.test(sheen), "no opaque painted highlight patch");
   assert.match(rule(".mv-orb-glass::after"), /rgba\(255, 255, 255, 0\.45\) 0%, rgba\(255, 255, 255, 0\) 75%/, "micro pinpoint highlight");
   assert.match(web, /bg\.addColorStop\(0, "rgba\(16, 41, 79, 0\.62\)"\);/, "translucent canvas backing");
-  // Weekly charges from day 0: no trial promise anywhere.
-  assert.ok(!/free trial|3-day trial|Start 3-Day/i.test(web), "no free trial copy");
-  assert.match(web, /cta\.textContent = price \? 'Continue with Weekly \(' \+ price \+ '\)' : 'Continue with Weekly';/);
+  assert.ok(web.includes("window.storePrices?.trials?.[plan]"));
+  assert.ok(web.includes('trial ? "Start " + trial + " free" : "Subscribe · " + total'));
   // Zero glow on buttons.
   assert.match(web, /\*, \*::before, \*::after \{\n  box-shadow: none !important;\n\}/, "site-wide no-shadow rule kept");
   assert.match(web, /\.btn\.btn-scanface \{[^}]*box-shadow:none !important;/);
@@ -711,7 +710,7 @@ async function postStream(body) {
   const setBtns = web.slice(web.indexOf('const secondaryBtn = document.getElementById("moglySecondaryBtn");'));
   const sets = setBtns.slice(0, 4000).match(/secondaryBtn\.style\.opacity = "([^"]+)"/g) || [];
   assert.ok(sets.length >= 3 && sets.every(x => x.endsWith('"1"')), "Scan History opacity stays 1");
-  ok("Siri liquid glass orb without border stroke, weekly plan has no free trial, no button glow, Scan History never dimmed");
+  ok("Siri liquid glass orb without border stroke, trial copy is conditional, no button glow, Scan History never dimmed");
 }
 
 // 30-day ritual: fixed phrase whitelist, OpenAI voice per gender, KV-cached, no free text
@@ -726,14 +725,14 @@ async function postStream(body) {
   assert.ok(a.data.audio_base64.length > 100);
   const tts = calls.filter(isTts);
   assert.equal(tts.length, before + 1);
-  assert.equal(tts[tts.length - 1].body.audio.voice, "nova");
+  assert.equal(tts[tts.length - 1].body.audio.voice, "coral");
   assert.equal(ttsInput(tts[tts.length - 1]), "Three.");
   const b = await post("/api/voice-ritual", { key: "cd_3", voice_gender: "female", user_id: "r1" });
   assert.equal(b.data.cached, true);
   assert.equal(calls.filter(isTts).length, before + 1, "second request served from KV");
   const d = await post("/api/voice-ritual", { key: "day_7", user_id: "r1" });
   assert.equal(d.data.text, "Day 7 of 30.");
-  assert.equal(calls.filter(isTts).pop().body.audio.voice, "onyx");
+  assert.equal(calls.filter(isTts).pop().body.audio.voice, "ash");
   // Daily mission / secured / reward lines: templated, persona m = "bro", f = never "bro".
   const mm = await post("/api/voice-ritual", { key: "mission_3_debloat_m", user_id: "r1" });
   assert.equal(mm.data.text, "Ready to start today, bro? Day 3 is waiting. Today's target is debloat and jawline activation. Here is your mission: complete your four face exercises to lock in Day 3. Let's crush it.");
@@ -755,8 +754,8 @@ async function postStream(body) {
   ttsMode = "ok";
   // Client: no status line on Home (SCAN HISTORY right under SCAN MY FACE), big streak card on Exercises, real vision sweep
   const web = readFileSync(resolve(here, "../web/index.html"), "utf8");
-  assert.match(web, /const MOGLY_SCAN_FETCH_TIMEOUT_MS = 14000;/);
-  assert.match(web, /const MOGLY_SCAN_MAX_MS = 15000;/);
+  assert.match(web, /const MOGLY_SCAN_FETCH_TIMEOUT_MS = 120000;/);
+  assert.match(web, /const MOGLY_SCAN_MAX_MS = 125000;/);
   assert.match(web, /const MOGLY_SCAN_MIN_SWEEP_MS = 3800;/);
   assert.match(web, /id="moglyScanBtnText"[^\n]*\n\s*<\/button>\n\s*<button type="button" class="mogly-btn-secondary" id="moglySecondaryBtn"/, "SCAN HISTORY sits directly under SCAN MY FACE");
   assert.ok(!/mogly-ritual-status|moglyRitualStatus"/.test(web), "tiny streak line removed from Home");
@@ -775,8 +774,8 @@ async function postStream(body) {
   assert.match(web, /ex-streak-flame[^>]*>🔥[\s\S]{0,500}ex-pill-emoji[^>]*>🎙️[\s\S]{0,300}ex-pill-emoji[^>]*>⚡/, "streak card icons are native emojis (fire, mic, bolt)");
   assert.match(web, /const DAY_LABELS = \["M","T","W","T","F","S","S"\];/);
   assert.ok(!/_makeFaceCrop|tensorflow\/tfjs/.test(web), "no TF.js crop after the scan (froze the result screen)");
-  assert.match(web, /st\.completed > 0 && !isLocalPremiumActive\(\)/, "day 1 free, then Premium");
-  ok("30-day ritual: whitelisted OpenAI phrases cached in KV, streak card on Exercises, sphere = mentor, 3 s scan cap");
+  assert.ok(web.includes("if (!isLocalPremiumActive()) return openPreviewOffer();"), "premium ritual");
+  ok("30-day ritual: whitelisted OpenAI phrases cached in KV, streak card on Exercises, sphere = mentor, shared scan timing");
 }
 
 // 21. no scan yet: hook + why the face is needed + [[go:scan]]; persona follows the user's gender
@@ -805,7 +804,7 @@ async function postStream(body) {
   const fp = promptOf(calls.find(isLlm).body);
   assert.match(fp, /elite female aesthetic mentor/);
   assert.match(fp, /Strictly NO masculine slang/);
-  assert.equal(calls.find(isTts).body.audio.voice, "onyx", "voice timbre still follows voice_gender");
+  assert.equal(calls.find(isTts).body.audio.voice, "ash", "voice timbre still follows voice_gender");
   // has_scan:false wins over a stale score; a real scan keeps the normal chip.
   calls.length = 0;
   await post("/api/voice-chat", { user_id: "ns1", lang: "en", function: "jawline", context: { score: 80, has_scan: false } });

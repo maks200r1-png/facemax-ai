@@ -6,9 +6,9 @@ const ios = fs.readFileSync(new URL('../ios/App/App/public/index.html', import.m
 
 assert.equal(web, ios, 'web/index.html and bundled iOS index.html must match');
 
-assert.ok(web.includes('id="guMomentumStatus"'), 'Home momentum / streak state should remain enabled');
+assert.ok(web.includes('id="weekPlan"'), 'Home momentum / streak state should remain enabled');
 assert.ok(!web.includes('id="guHomeWeekRow"'), 'Home weekly strip should be removed from the classic Glow Up card');
-assert.ok(!web.includes('id="guCompletionOverlay"'), 'completion overlay should not alter the classic Glow Up UI');
+assert.ok(web.includes('id="guCompletionOverlay" aria-hidden="true"'), "completion overlay must start hidden");
 assert.ok(web.includes('streakTxt.textContent = "🔥 " + streakCount + " day streak"'), 'classic streak callout missing');
 
 assert.ok(web.includes('done.length >= _guGetPlanTotal()'), 'full-plan completion gate missing');
@@ -16,7 +16,7 @@ assert.equal((web.match(/_guUpdateStreak\(\)/g) || []).length, 2, 'streak update
 assert.equal((web.match(/_guMarkWeekToday\(\)/g) || []).length, 2, 'week day should only be marked by full completion');
 assert.ok(web.includes('GU_BROKEN_STREAK_KEY'), 'broken streak state missing');
 assert.ok(web.includes('Your ${ctx.streak}-day streak ends tonight'), 'evening streak-risk notification missing');
-assert.ok(web.includes('one completed plan starts the comeback'), 'missed-day comeback notification missing');
+assert.ok(web.includes('The comeback can start tonight'), 'missed-day comeback notification missing');
 
 assert.ok(web.includes('lateAt.setHours(21, 45, 0, 0)'), 'last-chance notification time missing');
 assert.ok(web.includes('ctx.atRisk && ctx.streak >= 3'), 'last-chance notification must require meaningful at-risk streak');

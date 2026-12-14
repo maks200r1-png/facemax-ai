@@ -357,7 +357,7 @@ async function testStaticPaywallAndGates() {
   assert.equal((html.match(/data-internal-plan=/g) || []).length, 3, 'internal paywall must contain exactly 3 plan buttons');
 
   const windowPaidFunctions = [
-    'openGlowUpHub', 'openTool', 'openCompare', 'startScan', 'openReport',
+    'openGlowUpHub', 'openTool', 'openCompare', 'openReport',
     'openFoodScan', 'openCaloriesScreen', 'runFoodScan',
     'openWater', 'openRoutine', 'openExerciseDetail', 'moglyProtocolRoutineTap', 'openMeals',
   ];
@@ -367,15 +367,19 @@ async function testStaticPaywallAndGates() {
     const chunk = html.slice(start, start + 1400);
     assert.match(chunk, /ensurePremiumForAction/, `${name} must call the common premium gate`);
   }
-  for (const name of ['generateMealPlan', 'startGenderScan']) {
+  for (const name of ['generateMealPlan']) {
     const start = html.indexOf(`async function ${name}`);
     assert.notEqual(start, -1, `${name} must be async and gated`);
     const chunk = html.slice(start, start + 1400);
     assert.match(chunk, /ensurePremiumForAction/, `${name} must call the common premium gate`);
   }
 
-  const quizPaywall = html.match(/<section id="quizPaywall"[\s\S]*?<\/section>/)?.[0] || '';
-  assert.equal((quizPaywall.match(/class="qp-plan" data-plan=/g) || []).length, 3, 'quiz paywall must contain exactly 3 plan choices');
+  assert.match(html, /async function startGenderScan[\s\S]{0,150}handleMoglyPrimaryScanClick/);
+  assert.ok(!html.includes('<section id="quizPaywall"'));
+  assert.match(html, /window.startScan = async function[\s\S]{0,250}processMoglyScanPhoto/);
+  assert.match(html, /function allowScan[\s\S]{0,450}showGate/);
+  assert.match(bridge, /checkTrialOrIntroductoryPriceEligibility/);
+  assert.ok(!html.includes("Claim 75% Off"));
 
   assert.doesNotMatch(bridge, /CLIENT_SYNC_SECRET|X-Client-Sync-Secret/);
   assert.match(bridge, /body:\s*JSON\.stringify\(\{\s*user_id:\s*userId,\s*revenuecat_app_user_id:\s*rcAppUserId\s*\|\|\s*userId\s*\}\)/s);
@@ -393,7 +397,7 @@ async function testStaticPaywallAndGates() {
 
   // No normal feature action may start a purchase or Restore Purchases by
   // itself. Those calls are reserved for explicit checkout/restore handlers.
-  for (const name of [...windowPaidFunctions, 'generateMealPlan', 'startGenderScan']) {
+  for (const name of [...windowPaidFunctions, 'startScan', 'generateMealPlan', 'startGenderScan']) {
     const patterns = [`window.${name} = async function`, `async function ${name}`];
     const start = patterns.map(p => html.indexOf(p)).find(i => i >= 0);
     const chunk = html.slice(start, start + 2400);
