@@ -5273,6 +5273,7 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
 #photoConsentOverlay .consent-card{max-height:90dvh;overflow:auto}
 </style>
 <section id="prePay" class="screen">
+  <button type="button" id="prePayCloseBtn" onclick="leavePreview()" aria-label="Close" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:20;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.10);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent">✕</button>
   <div class="preview-shell">
     <small>MOGLY &nbsp; / &nbsp; FREE PREVIEW</small>
     <img id="prePayImg" alt="Your selfie">
@@ -16173,10 +16174,13 @@ async function playPreview(){
   }
 }
 function leavePreview(){
-  stopPreview();
+  try { stopPreview(); } catch {}
+  try { if (typeof quizSetDone === "function") quizSetDone(); } catch {}
+  document.documentElement.classList.remove("fm-quiz-active", "fm-first-launch-lock", "fm-fixed-screen");
   openScreen("home");
-  maybeOfferNotifications();
+  try { maybeOfferNotifications(); } catch {}
 }
+window.leavePreview = leavePreview;
 function openPreviewOffer(){
   stopPreview();
   if (isLocalPremiumActive()) return unlockPreview();
