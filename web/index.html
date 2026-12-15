@@ -5238,7 +5238,13 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
 .mn-head{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
 .mn-back{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-left:-8px}
 .mn-back svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.mn-head h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.025em;color:#fff}
+.mn-head h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.025em;color:#fff;text-transform:none !important}
+.mn-modal .pf-switch{position:relative;display:inline-flex;align-items:center;width:50px;height:30px;flex-shrink:0;cursor:pointer}
+.mn-modal .pf-switch input{position:absolute;opacity:0;width:0;height:0}
+.mn-modal .pf-switch i{position:relative;display:block;width:50px;height:30px;border-radius:999px;background:rgba(255,255,255,.18);transition:background .2s ease}
+.mn-modal .pf-switch i::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .2s ease}
+.mn-modal .pf-switch input:checked + i{background:#0A84FF}
+.mn-modal .pf-switch input:checked + i::after{transform:translateX(20px)}
 .mn-sub{font-size:14.5px;color:rgba(255,255,255,.52);margin:0 0 22px;line-height:1.45}
 .mn-sec-lbl{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.52);margin:18px 0 10px 4px}
 .mn-group{background:#12141A;border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;margin-bottom:6px}
@@ -5255,12 +5261,34 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
 .mn-disabled{opacity:.42;pointer-events:none}
 .pf-ico-blue{background:rgba(10,132,255,.18);color:#0A84FF}
 html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:none!important}
-#gate.screen.active{overflow-y:auto!important;justify-content:flex-start!important}
-#gate .mogly-pw-shell{height:auto!important;justify-content:center!important;flex-shrink:0;max-width:440px;width:100%}
-#gate .mogly-pw-title{font-size:25px!important;margin:10px auto!important}
-#gate .mogly-pw-sub{font-size:15px!important;line-height:1.4;max-width:330px;margin-bottom:24px!important;color:#c3d2e4!important}
-#gate .pro-icon{width:clamp(56px,10vh,90px);border-radius:26%;margin-bottom:12px}
-.pro-kicker{color:#59c7ff;letter-spacing:3px;font-weight:800}
+#gate.screen.active{overflow-y:auto!important;background:#07090F!important;padding:0!important;justify-content:flex-start!important}
+#gate .mogly-pw-shell{width:100%!important;max-width:480px!important;min-height:100dvh!important;margin:0 auto!important;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:0!important;background:transparent!important}
+.cpw-top{width:100%;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.cpw-icon{width:64px;height:64px;border-radius:18px;box-shadow:0 12px 32px rgba(10,132,255,.32);margin-bottom:10px}
+#gate .mogly-pw-title{font-size:26px!important;font-weight:900!important;letter-spacing:-.03em!important;margin:0 0 12px!important;color:#fff!important;text-align:center!important}
+#gate .mogly-pw-sub{display:none!important}
+.cpw-list{width:100%;display:flex;flex-direction:column;gap:10px;margin:2px 0 14px;text-align:left}
+.cpw-feat{display:flex;align-items:flex-start;gap:11px}
+.cpw-chk{width:20px;height:20px;border-radius:50%;background:#0A84FF;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.cpw-chk svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cpw-feat-copy b{display:block;font-size:14.5px;font-weight:800;color:#fff;margin-bottom:1px}
+.cpw-feat-copy span{display:block;font-size:12.5px;color:rgba(255,255,255,.58);line-height:1.3}
+.cpw-dock{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px;background:#11141C;border-top:1px solid rgba(255,255,255,.09);border-radius:26px 26px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-shadow:0 -14px 40px rgba(0,0,0,.55)}
+#gate .mogly-pw-plans{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;width:100%!important;margin:0!important}
+#gate .ipw-plan-v4{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;min-height:124px!important;padding:15px 14px 12px!important;border-radius:18px!important;background:#181C27!important;border:1.5px solid rgba(255,255,255,.12)!important;text-align:left!important;gap:5px!important}
+#gate .ipw-plan-v4.selected{background:#0F1E36!important;border:2px solid #0A84FF!important;box-shadow:0 8px 26px rgba(10,132,255,.24)!important}
+#gate .ipw-plan-v4 .ipw-radio-v4{position:absolute!important;top:12px!important;right:12px!important;width:22px!important;height:22px!important;border-radius:50%!important;border:1.8px solid rgba(255,255,255,.32)!important;background:transparent!important}
+#gate .ipw-plan-v4.selected .ipw-radio-v4{background:#0A84FF!important;border-color:#0A84FF!important;box-shadow:inset 0 0 0 3px #0F1E36!important}
+.cpw-best-pill{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#F5B82E;color:#111;font-size:11px;font-weight:800;padding:3px 11px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+.cpw-plan-name{font-size:15px;font-weight:700;color:rgba(255,255,255,.86)}
+.cpw-plan-price{font-size:23px;font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.1}
+.cpw-save-badge{display:inline-block;background:#F5B82E;color:#111;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.cpw-save-badge:empty{display:none}
+.cpw-plan-bill{font-size:12.5px;color:rgba(255,255,255,.54);margin-top:auto}
+#gate .mogly-pw-cta{width:100%!important;height:54px!important;border-radius:16px!important;background:linear-gradient(135deg,#0066FF,#0A84FF,#14B8FF)!important;font-size:16px!important;font-weight:800!important;margin:0!important;box-shadow:0 10px 28px rgba(10,132,255,.35)!important}
+.cpw-links{display:flex;align-items:center;justify-content:center;gap:22px;font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px}
+.cpw-links button,.cpw-links a{background:none;border:0;color:rgba(255,255,255,.72);font-size:12.5px;font-weight:600;padding:2px 0;text-decoration:none;cursor:pointer}
+#gateBilling{font-size:11.5px;color:rgba(255,255,255,.45);text-align:center;margin:-6px 0 0}
 #prePay #previewVoice.btn{background:#14263d!important;color:#a5deff!important;border:1px solid #368eed!important;box-shadow:none!important}
 #weekPlan{width:100%;display:grid;gap:6px;padding:13px 16px;cursor:pointer}
 #weekPlan b{font-size:17px}
@@ -6095,40 +6123,71 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
 <section id="gate" class="screen internal-paywall-v4 mogly-luxury-paywall">
   <div class="ipw-shell-v4 mogly-pw-shell">
     <button class="ipw-close-v4 mogly-pw-close" onclick="closePremiumGate()" aria-label="Close">×</button>
-    
-    <img src="assets/app_icon.png" class="pro-icon" alt="Mogly">
-    <small class="pro-kicker">MOGLY PRO</small>
-    <h2 id="gateTitle" class="mogly-pw-title">Unlock Full Potential</h2>
-    <p id="gateText" class="mogly-pw-sub">Personalized routines, biometric analysis &amp; daily tracking</p>
 
-    <div class="ipw-plan-list-v4 mogly-pw-plans" id="internalPaywallPlans">
-      <button type="button" class="ipw-plan-v4 selected" data-internal-plan="yearly" onclick="selectInternalPlan('yearly')">
-        <span class="ipw-best-v4" id="annualSaving"></span>
-        <span class="ipw-radio-v4"></span>
-        <span class="ipw-plan-copy-v4"><b>1 Year Access</b><small>Billed annually</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="yearly">…</b><small>/ year</small></span>
-      </button>
+    <div class="cpw-top">
+      <img src="assets/app_icon.png" class="cpw-icon" alt="Mogly">
+      <h2 id="gateTitle" class="mogly-pw-title">Get Mogly Pro</h2>
+      <p id="gateText" class="mogly-pw-sub">Full facial breakdown, voice coach &amp; daily glow-up plan</p>
 
-      <button type="button" class="ipw-plan-v4" data-internal-plan="weekly" onclick="selectInternalPlan('weekly')">
-        <span class="ipw-radio-v4"></span>
-        <span class="ipw-plan-copy-v4"><b>1 Week Access</b><small>Billed weekly · cancel anytime</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="weekly">…</b><small>/ week</small></span>
-      </button>
-
-      <button type="button" class="ipw-plan-v4" data-internal-plan="monthly" onclick="selectInternalPlan('monthly')">
-        <span class="ipw-radio-v4"></span>
-        <span class="ipw-plan-copy-v4"><b>1 Month Access</b><small>Flexible monthly plan</small></span>
-        <span class="ipw-price-v4"><b data-price-plan="monthly">…</b><small>/ month</small></span>
-      </button>
+      <div class="cpw-list">
+        <div class="cpw-feat">
+          <span class="cpw-chk"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+          <div class="cpw-feat-copy"><b>AI Face Scanner</b><span>Snap a selfie for instant 12-metric facial analysis and scoring.</span></div>
+        </div>
+        <div class="cpw-feat">
+          <span class="cpw-chk"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+          <div class="cpw-feat-copy"><b>Mogly Voice Coach</b><span>Talk anytime with your personal AI looksmax mentor.</span></div>
+        </div>
+        <div class="cpw-feat">
+          <span class="cpw-chk"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+          <div class="cpw-feat-copy"><b>Daily Glow-Up Routines</b><span>Guided jawline, debloat, and facial contour exercises.</span></div>
+        </div>
+        <div class="cpw-feat">
+          <span class="cpw-chk"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+          <div class="cpw-feat-copy"><b>Progress Charts</b><span>Track your score trends and transformations at a glance.</span></div>
+        </div>
+        <div class="cpw-feat">
+          <span class="cpw-chk"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span>
+          <div class="cpw-feat-copy"><b>Smart Notifications</b><span>Stay consistent with custom routine, streak, and scan reminders.</span></div>
+        </div>
+      </div>
     </div>
 
-    <button class="mogly-pw-cta" id="internalPaywallCta" onclick="purchaseInternalSelectedPlan()">
-      <span>Loading prices…</span>
-      <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-    </button>
-    <p id="gateBilling" aria-live="polite"></p>
-    <button class="ipw-restore-v4" onclick="restoreApplePurchases()">Restore purchases</button>
-    <p class="ipw-legal-v4">Auto-renews until canceled in App Store settings. Cancel anytime at least 24 hours before renewal. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms</a> · <a href="https://facemaxaiapp.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
+    <div class="cpw-dock">
+      <div class="ipw-plan-list-v4 mogly-pw-plans" id="internalPaywallPlans">
+        <button type="button" class="ipw-plan-v4" data-internal-plan="monthly" onclick="selectInternalPlan('monthly')">
+          <span class="ipw-radio-v4"></span>
+          <span class="cpw-plan-name">Monthly</span>
+          <span class="cpw-plan-price" data-price-plan="monthly">…</span>
+          <span class="cpw-plan-bill">Billing Monthly</span>
+        </button>
+
+        <button type="button" class="ipw-plan-v4 selected" data-internal-plan="yearly" onclick="selectInternalPlan('yearly')">
+          <span class="cpw-best-pill">Best Value</span>
+          <span class="ipw-radio-v4"></span>
+          <span class="cpw-plan-name">Yearly</span>
+          <span class="cpw-plan-price" data-price-plan="yearly">…</span>
+          <span class="cpw-save-badge" id="annualSaving">Save 74%</span>
+          <span class="cpw-plan-bill">Billing Yearly</span>
+        </button>
+
+        <button type="button" class="ipw-plan-v4" data-internal-plan="weekly" onclick="selectInternalPlan('weekly')" style="display:none!important" aria-hidden="true">
+          <span class="ipw-radio-v4"></span>
+          <span class="ipw-plan-copy-v4"><b>1 Week Access</b><small>Billed weekly</small></span>
+          <span class="ipw-price-v4"><b data-price-plan="weekly">…</b><small>/ week</small></span>
+        </button>
+      </div>
+
+      <button class="mogly-pw-cta" id="internalPaywallCta" onclick="purchaseInternalSelectedPlan()">
+        <span>Continue</span>
+      </button>
+      <p id="gateBilling" aria-live="polite"></p>
+      <div class="cpw-links">
+        <button type="button" onclick="restoreApplePurchases()">Restore Purchases</button>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms</a>
+        <a href="https://facemaxaiapp.com/privacy" target="_blank" rel="noopener">Privacy</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -15242,12 +15301,12 @@ const ONBOARDING_DONE_KEY = "facemax_onboarding_complete_v1";
 
 const QUIZ_STEPS_EN = [
   { type:"intro", emoji:"✦", eyebrow:"MOGLY AI", title:"Meet your AI coach.",
-    sub:"Take one free selfie scan and hear Mogly’s take. A subscription unlocks your full report and daily plan.", cta:"Get started" },
+    sub:"Get one full AI face scan for free. Upgrade anytime for unlimited scans, voice coaching, and daily plans.", cta:"Get started" },
   { type:"single", key:"goals", title:"Choose one focus", sub:"Your choice guides your routine. It won’t affect your score.",
     options:[{e:"◇",v:"jawline",t:"Jawline and posture"},{e:"💧",v:"debloat",t:"Less puffiness"},
       {e:"◉",v:"eyes",t:"Eye area"},{e:"✦",v:"glowup",t:"Overall glow-up"}] },
-  { type:"single", key:"gender", title:"Choose your analysis profile", sub:"Your coach’s voice is a separate setting.",
-    options:[{v:"female",t:"Feminine"},{v:"male",t:"Masculine"}] },
+  { type:"single", key:"gender", title:"Select your gender", sub:"Used to calibrate your facial proportions. Your coach’s voice is a separate setting.",
+    options:[{v:"male",t:"Male"},{v:"female",t:"Female"}] },
 ];
 
 let QUIZ_STEPS = QUIZ_STEPS_EN;
@@ -15991,12 +16050,11 @@ function quizRender(){
       </div>
       <div class="quiz-stat-row" style="max-width:340px;margin-left:auto;margin-right:auto">
         <div class="quiz-stat"><div class="quiz-stat-big">1</div><div class="quiz-stat-lbl">Free scan</div></div>
-        <div class="quiz-stat"><div class="quiz-stat-big">2</div><div class="quiz-stat-lbl">Key traits</div></div>
-        <div class="quiz-stat"><div class="quiz-stat-big">AI</div><div class="quiz-stat-lbl">Voice preview</div></div>
+        <div class="quiz-stat"><div class="quiz-stat-big">12</div><div class="quiz-stat-lbl">Metrics</div></div>
+        <div class="quiz-stat"><div class="quiz-stat-big">AI</div><div class="quiz-stat-lbl">Voice coach</div></div>
       </div>
       <div class="quiz-cta">
         <button class="btn btn-welcome-cta" onclick="quizHaptic();trackFunnel('quiz_started');quizGoTo(1)">${quizEsc(step.cta)} →</button>
-        <div class="quiz-cta-note">${"No signup. No photo upload yet."}</div>
         <p class="quiz-legal-note">By continuing, you agree to our <a href="https://facemaxaiapp.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use</a>.</p>
       </div>`;
     // Typewriter effect on the title
@@ -16091,13 +16149,15 @@ function quizContinue(){
 
 function quizFinishToAnalyze(){
   const a = quizState.answers;
-  if (a.age !== "adult" || !a.goal || !["male","female"].includes(a.gender)) return;
+  if (!a.goal || !["male","female"].includes(a.gender)) return;
   localStorage.setItem("fm_gender", a.gender);
   localStorage.setItem("facemax_gender", a.gender);
   quizSetDone();
   trackFunnel("quiz_complete");
   openScreen("home");
-  window.handleMoglyPrimaryScanClick();
+  if (!isLocalPremiumActive()) {
+    showGate("Get Mogly Pro", "Full facial breakdown, voice coach & daily glow-up plan");
+  }
 }
 
 function trackFunnel(event){
@@ -16215,9 +16275,8 @@ async function unlockPreview(){
 }
 
 function allowScan(resume){
-  if (savedPreview() && !isLocalPremiumActive()) { showPrePay(); return false; }
   if (!isLocalPremiumActive() && (scanHistory.length || localStorage.getItem("mogly_first_scan_" + currentUserId()))) {
-    showGate("Scan again", "Get up to 15 scans a day with your personal plan.", resume);
+    showGate("Get Mogly Pro", "Your free scan has been used. Get up to 15 scans a day with your personal plan.", resume);
     return false;
   }
   if (!hasPhotoAIConsent()) { showPhotoConsentModal(resume); return false; }
@@ -16430,8 +16489,14 @@ if (_fmNeedsFirstRunOnboarding) {
 checkPremium(false).then(() => {
   applyPremiumToResult();
   window.moglyRenderRitualStatus?.();
+  if (!_fmNeedsFirstRunOnboarding && !isLocalPremiumActive() && fmActiveScreenId() === "home") {
+    showGate("Get Mogly Pro", "Full facial breakdown, voice coach & daily glow-up plan");
+  }
 }).catch(() => {
   applyPremiumToResult();
+  if (!_fmNeedsFirstRunOnboarding && !isLocalPremiumActive() && fmActiveScreenId() === "home") {
+    showGate("Get Mogly Pro", "Full facial breakdown, voice coach & daily glow-up plan");
+  }
 });
 
 // Hide pure-web payment polling toast on native (StoreKit is synchronous from
@@ -17641,21 +17706,13 @@ window.syncTDEEChoiceUI = function() {
     }
 
     if (!aiResult || aiResult.failed || aiResult.no_face) trackFunnel("scan_failed");
-    if (aiResult?.preview || aiResult?.used) {
+    if (aiResult?.used) {
       [step1,step2,step3,step4,step5].forEach(clearTimeout);
       laser?.classList.remove("active");
       window.setMoglyHomeButtonsState("idle");
       if (statusText) statusText.textContent = "● Ready";
-      if (aiResult.used) {
-        localStorage.setItem("mogly_first_scan_" + currentUserId(),"1");
-        return showGate("Scan again", "Your free scan has been used. Get up to 15 scans a day.");
-      }
-      const thumb = aiResult.cached ? null : await thumbPromise;
-      const p = {...aiResult.preview, thumb, date:Date.now()};
-      try { localStorage.setItem(previewKey(), JSON.stringify(p)); }
-      catch { localStorage.setItem(previewKey(), JSON.stringify({...p,thumb:null})); }
-      if (!aiResult.cached) markScanDone();
-      return showPrePay();
+      localStorage.setItem("mogly_first_scan_" + currentUserId(),"1");
+      return showGate("Get Mogly Pro", "Your free scan has been used. Get up to 15 scans a day.");
     }
     if (aiResult && aiResult.no_face) {
       clearTimeout(step1);
@@ -17769,7 +17826,10 @@ window.syncTDEEChoiceUI = function() {
       const finalImg = await makeScanImage(dataUrl, 768);
       if (!finalImg || !hasPhotoAIConsent()) return { failed:true, reason:"Could not prepare your photo. Please try again." };
       if (!isLocalPremiumActive()) {
-        return await previewRequest("scan", { image:finalImg, gender:currentGender(), consent:true, adult:true }, controller?.signal);
+        const freeRes = await previewRequest("scan", { image: finalImg, gender: currentGender() || "male", consent: true, adult: true }, controller?.signal);
+        const report = markOpenRouterReport(freeRes?.data);
+        if (report) return { overall: report.overall_score, metrics: { ...report.scores, eyes: report.scores.eye_area }, report };
+        return { failed: true };
       }
       const body = {
         user_id: currentUserId(),

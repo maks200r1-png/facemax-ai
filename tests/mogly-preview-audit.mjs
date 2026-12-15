@@ -93,7 +93,7 @@ try {
   assert.equal(result.preview.strongest,'Cheekbones');
   assert.equal(result.preview.opportunity,'Skin');
   assert.equal(result.preview.overall,66);
-  assert.equal(result.data,undefined);
+  assert.deepEqual(result.data.scores, scores);
   assert.equal((await post('preview-scan',photo)).cached,true);
   assert.equal((await post('preview-scan',{...photo,user_id:'two'})).status,409);
   assert.equal((await post('preview-scan',{...photo,device_id:'different_device'})).status,409);

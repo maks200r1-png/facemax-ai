@@ -4532,7 +4532,7 @@ export class PreviewLedger {
       const reserved = await db.transaction(async tx => {
         const row = await tx.get(account);
         const lock = await tx.get(device);
-        if (row?.report && row.device === device) return { preview: previewSummary(row.report), cached: true };
+        if (row?.report && row.device === device) return { ok: true, preview: previewSummary(row.report), data: row.report, cached: true };
         if (row?.used || row?.report || lock?.done) return { error: "preview_used" };
         if (row?.until > Date.now() || lock?.until > Date.now()) return { error: "preview_busy" };
         // Bound failed/no-face attempts as well as successful scans.
@@ -4556,7 +4556,7 @@ export class PreviewLedger {
         return true;
       });
       if (!saved) return json({ error: result.no_face ? "no_face" : "analysis_failed" }, result.no_face ? 422 : 503);
-      return json({ preview: previewSummary(result.data) });
+      return json({ ok: true, preview: previewSummary(result.data), data: result.data });
     }
 
     if (action === "/api/preview-report") {
