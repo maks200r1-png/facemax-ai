@@ -16028,6 +16028,8 @@ function quizRender(){
   const pct = Math.round((quizState.step / QUIZ_STEPS.length) * 100);
   el("quizProgressBar").style.width = pct + "%";
   el("quizBackBtn").style.visibility = quizState.step > 0 ? "visible" : "hidden";
+  const qTop = el("quizBackBtn")?.closest(".quiz-top");
+  if (qTop) qTop.style.visibility = quizState.step > 0 ? "visible" : "hidden";
 
   // Recompute the "Step X of N" eyebrow dynamically so adding/removing quiz
   // steps (e.g. the gender step now lives on its own screen) never desyncs
