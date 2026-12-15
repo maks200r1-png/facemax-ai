@@ -17094,7 +17094,7 @@ window.syncInternalPaywallCta = function() {
   const trial = window.storePrices?.trials?.[plan];
   const period = {weekly:"week",monthly:"month",yearly:"year"}[plan];
   const total = price + " / " + period;
-  cta.textContent = !price ? "Retry loading prices" : trial ? "Start " + trial + " free" : "Subscribe · " + total;
+  cta.textContent = !price ? "Retry loading prices" : trial ? "Continue with " + trial + " free trial" : "Subscribe · " + total;
   el("gateBilling").textContent = !price ? "Prices are available from the App Store." :
     trial ? "Free for " + trial + ", then " + total + " unless canceled before the trial ends." :
     "Billed " + total + " starting today.";
