@@ -10328,9 +10328,13 @@ async function scheduleRetentionPack(){
 
   // Morning reminder — repeats at the stored reminder time (08:30 by default).
   const prefs = notifLoadPrefs();
+  const parseT = (str, defH, defM) => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || ""));
+    return m ? [Math.max(0, Math.min(23, Number(m[1]))), Math.max(0, Math.min(59, Number(m[2])))] : [defH, defM];
+  };
   await window.facemax.notif.cancel(window.facemax.notif.ids.DAILY);
   if (prefs.morningOn !== false) {
-    const [reminderHour, reminderMinute] = _mnParseTime(prefs.dailyTime, 8, 30);
+    const [reminderHour, reminderMinute] = parseT(prefs.dailyTime, 8, 30);
     await window.facemax.notif.scheduleDaily({
       id: window.facemax.notif.ids.DAILY,
       hour: reminderHour, minute: reminderMinute,
@@ -10346,7 +10350,7 @@ async function scheduleRetentionPack(){
   await window.facemax.notif.cancel(window.facemax.notif.ids.STREAK);
   if (!ctx.completedToday) {
     if (prefs.eveningOn !== false) {
-      const [evH, evM] = _mnParseTime(prefs.eveningTime, 20, 30);
+      const [evH, evM] = parseT(prefs.eveningTime, 20, 30);
       const eveningAt = new Date();
       eveningAt.setHours(evH, evM, 0, 0);
       if (eveningAt.getTime() > Date.now() + 5000) {
@@ -10363,7 +10367,7 @@ async function scheduleRetentionPack(){
     // Duolingo-style last chance, but only for a meaningful existing streak.
     // This is cancelled immediately when the user finishes the plan.
     if (prefs.streakOn !== false && ctx.atRisk && ctx.streak >= 3) {
-      const [stH, stM] = _mnParseTime(prefs.streakTime, 21, 30);
+      const [stH, stM] = parseT(prefs.streakTime, 21, 30);
       const lateAt = new Date();
       lateAt.setHours(stH, stM, 0, 0);
       if (lateAt.getTime() > Date.now() + 5000) {
