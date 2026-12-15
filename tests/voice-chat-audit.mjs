@@ -582,8 +582,8 @@ async function postStream(body) {
   // Profile voice cards never overflow on a 375 pt screen
   assert.match(web, /\.pf-voice-seg\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/);
   assert.match(web, /\.pf-voice-opt\{[^}]*min-width:0;overflow:hidden/);
-  assert.match(web, /<b>Onyx<\/b><small>Male Coach<\/small>/);
-  assert.match(web, /<b>Nova<\/b><small>Female Coach<\/small>/);
+  assert.match(web, /<b>Ash<\/b><small>Male Coach<\/small>/);
+  assert.match(web, /<b>Coral<\/b><small>Female Coach<\/small>/);
   assert.match(web, /window\.toggleCyberChadVoice = function\(\)\{\n  quizHaptic\(\);\n  if \(typeof window\.moglyPlayScanDebrief/, "scan verdict uses the live debrief");
   // Scan -> result -> 3 s -> orb floats up (tap = debrief, swipe/✕ = dismiss), on both scan paths, not on history reopen
   const sched = (web.match(/window\.moglyScheduleScanDebrief\(\);/g) || []).length;

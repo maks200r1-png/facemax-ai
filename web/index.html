@@ -5230,7 +5230,27 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
 #home #moglySquareCard{max-width:clamp(190px,calc(100dvh - 560px),350px)!important}
 #home .mogly-assistant-fab-container.is-home{min-height:115px}
 #home #moglyOrbFabBtn{width:86px;height:86px}
-.inbox-bell{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:white;padding:10px}
+.inbox-bell{display:none !important;}
+#weekPlan{display:none !important;}
+.mn-modal{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mn-modal.hidden{display:none !important}
+.mn-sheet{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background:#111318;border:1px solid rgba(255,255,255,.10);border-radius:26px 26px 0 0;padding:18px 18px calc(26px + env(safe-area-inset-bottom,0px));color:#fff;box-shadow:0 -18px 48px rgba(0,0,0,.6)}
+.mn-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mn-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.mn-close{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.09);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mn-sub{font-size:13px;color:rgba(255,255,255,.58);margin:0 0 14px;line-height:1.4}
+.mn-group{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.mn-item{padding:14px 14px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:10px}
+.mn-item:last-child{border-bottom:0}
+.mn-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mn-copy{display:flex;flex-direction:column;gap:2px}
+.mn-copy b{font-size:15px;font-weight:700;color:#fff}
+.mn-copy small{font-size:12px;color:rgba(255,255,255,.52)}
+.mn-time-row{display:flex;align-items:center;justify-content:space-between;padding-top:2px}
+.mn-time-row span{font-size:12.5px;color:rgba(255,255,255,.6)}
+.mn-time-select{background:rgba(10,132,255,.16);color:#60A5FA;border:1px solid rgba(10,132,255,.35);border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:700;font-family:inherit;outline:none}
+.mn-disabled{opacity:.42;pointer-events:none}
+.pf-ico-blue{background:rgba(10,132,255,.18);color:#0A84FF}
 html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:none!important}
 #gate.screen.active{overflow-y:auto!important;justify-content:flex-start!important}
 #gate .mogly-pw-shell{height:auto!important;justify-content:center!important;flex-shrink:0;max-width:440px;width:100%}
@@ -5900,11 +5920,11 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
       <span class="pf-voice-thumb" aria-hidden="true"></span>
       <button type="button" class="pf-voice-opt" data-voice-gender="male" role="radio" onclick="setMoglyVoiceGender('male')">
         <img src="assets/hero_male.jpg" alt="">
-        <span class="pf-voice-copy"><b>Onyx</b><small>Male Coach</small></span>
+        <span class="pf-voice-copy"><b>Ash</b><small>Male Coach</small></span>
       </button>
       <button type="button" class="pf-voice-opt" data-voice-gender="female" role="radio" onclick="setMoglyVoiceGender('female')">
         <img src="assets/hero_female.jpg" alt="">
-        <span class="pf-voice-copy"><b>Nova</b><small>Female Coach</small></span>
+        <span class="pf-voice-copy"><b>Coral</b><small>Female Coach</small></span>
       </button>
     </div>
     <button type="button" class="pf-voice-preview" id="pfVoicePreview" onclick="moglyPreviewVoice()">
@@ -5927,6 +5947,11 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
   </div>
 
   <div class="pf-list">
+    <button type="button" class="pf-row" id="pfNotifSettingsRow" onclick="openMoglyNotifModal()">
+      <span class="pf-ico pf-ico-blue"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+      <span class="pf-row-copy"><b>Notifications</b><small id="pfNotifStatusSub">Customize daily reminders</small></span>
+      <svg class="pf-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
     <button type="button" class="pf-row" onclick="pfRestorePurchases(this)">
       <span class="pf-ico pf-ico-green"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span>
       <span class="pf-row-copy"><b>Restore Purchases</b></span>
@@ -5965,6 +5990,71 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
   </div>
   <div class="pf-footer">Mogly · Made for your daily glow-up</div>
 </section>
+
+<div id="moglyNotifModal" class="mn-modal hidden" onclick="if(event.target===this)closeMoglyNotifModal()">
+  <div class="mn-sheet" role="dialog" aria-modal="true" aria-labelledby="moglyNotifTitle">
+    <div class="mn-head">
+      <h3 id="moglyNotifTitle">Notifications</h3>
+      <button type="button" class="mn-close" onclick="closeMoglyNotifModal()" aria-label="Close">✕</button>
+    </div>
+    <p class="mn-sub">Choose which reminders Mogly sends and pick the exact time for each.</p>
+
+    <div class="mn-group">
+      <div class="mn-item">
+        <div class="mn-row">
+          <span class="mn-copy"><b>Allow Notifications</b><small id="mnMasterHint">Turn on smart glow-up reminders</small></span>
+          <label class="pf-switch"><input type="checkbox" id="mnMasterToggle" onchange="mnToggleMaster(this.checked)"><i></i></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mn-group" id="mnItemsGroup">
+      <div class="mn-item">
+        <div class="mn-row">
+          <span class="mn-copy"><b>Morning Routine &amp; Debloat</b><small>Daily wake-up brief and debloat focus</small></span>
+          <label class="pf-switch"><input type="checkbox" id="mnMorningOn" onchange="mnUpdatePref('morningOn', this.checked)"><i></i></label>
+        </div>
+        <div class="mn-time-row" id="mnMorningTimeRow">
+          <span>Reminder time</span>
+          <select class="mn-time-select" id="mnMorningTime" onchange="mnUpdatePref('dailyTime', this.value)"></select>
+        </div>
+      </div>
+
+      <div class="mn-item">
+        <div class="mn-row">
+          <span class="mn-copy"><b>Evening Face Session</b><small>Quick 2-min jawline &amp; posture check</small></span>
+          <label class="pf-switch"><input type="checkbox" id="mnEveningOn" onchange="mnUpdatePref('eveningOn', this.checked)"><i></i></label>
+        </div>
+        <div class="mn-time-row" id="mnEveningTimeRow">
+          <span>Reminder time</span>
+          <select class="mn-time-select" id="mnEveningTime" onchange="mnUpdatePref('eveningTime', this.value)"></select>
+        </div>
+      </div>
+
+      <div class="mn-item">
+        <div class="mn-row">
+          <span class="mn-copy"><b>Streak Protection</b><small>Last-chance nudge so you never lose your streak</small></span>
+          <label class="pf-switch"><input type="checkbox" id="mnStreakOn" onchange="mnUpdatePref('streakOn', this.checked)"><i></i></label>
+        </div>
+        <div class="mn-time-row" id="mnStreakTimeRow">
+          <span>Reminder time</span>
+          <select class="mn-time-select" id="mnStreakTime" onchange="mnUpdatePref('streakTime', this.value)"></select>
+        </div>
+      </div>
+
+      <div class="mn-item">
+        <div class="mn-row">
+          <span class="mn-copy"><b>Weekly Progress Scan</b><small>Reminder every 7 days to compare results</small></span>
+          <label class="pf-switch"><input type="checkbox" id="mnRescanOn" onchange="mnUpdatePref('rescanOn', this.checked)"><i></i></label>
+        </div>
+        <div class="mn-time-row" id="mnRescanTimeRow">
+          <span>Reminder time</span>
+          <select class="mn-time-select" id="mnRescanTime" onchange="mnUpdatePref('rescanTime', this.value)"></select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="goalPrefsModal" class="goal-prefs-modal hidden" onclick="if(event.target===this)closeGoalPreferences()">
   <div class="goal-prefs-sheet" role="dialog" aria-modal="true" aria-labelledby="goalPrefsTitle">
@@ -9935,15 +10025,122 @@ window.addEventListener("facemax:local-notification", function(evt){
 const NOTIF_PREF_KEY = "facemax_notif_prefs_v1";
 
 function notifLoadPrefs(){
+  const defaults = {
+    dailyOn: false,
+    morningOn: true,
+    dailyTime: "08:30",
+    eveningOn: true,
+    eveningTime: "20:30",
+    streakOn: true,
+    streakTime: "21:30",
+    rescanOn: true,
+    rescanTime: "10:00"
+  };
   try {
     const raw = localStorage.getItem(NOTIF_PREF_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) return Object.assign(defaults, JSON.parse(raw));
   } catch {}
-  return { dailyOn: false, dailyTime: "08:00" };
+  return defaults;
 }
 function notifSavePrefs(p){
   try { localStorage.setItem(NOTIF_PREF_KEY, JSON.stringify(p)); } catch {}
 }
+
+function _mnBuildTimeOptions(selected){
+  let html = "";
+  for (let h = 6; h <= 23; h++) {
+    for (const m of [0, 30]) {
+      const val = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+      html += `<option value="${val}"${val === selected ? " selected" : ""}>${val}</option>`;
+    }
+  }
+  return html;
+}
+
+function _mnParseTime(str, defH, defM){
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || ""));
+  return m ? [Math.max(0, Math.min(23, Number(m[1]))), Math.max(0, Math.min(59, Number(m[2])))] : [defH, defM];
+}
+
+function _mnRenderModal(){
+  const prefs = notifLoadPrefs();
+  const master = el("mnMasterToggle");
+  if (master) master.checked = !!prefs.dailyOn;
+  const sub = el("pfNotifStatusSub");
+  if (sub) sub.textContent = prefs.dailyOn ? `On · ${prefs.dailyTime} & evening` : "Customize daily reminders";
+  const grp = el("mnItemsGroup");
+  if (grp) grp.classList.toggle("mn-disabled", !prefs.dailyOn);
+  const pairs = [
+    ["mnMorningOn", "mnMorningTime", "mnMorningTimeRow", "morningOn", "dailyTime"],
+    ["mnEveningOn", "mnEveningTime", "mnEveningTimeRow", "eveningOn", "eveningTime"],
+    ["mnStreakOn", "mnStreakTime", "mnStreakTimeRow", "streakOn", "streakTime"],
+    ["mnRescanOn", "mnRescanTime", "mnRescanTimeRow", "rescanOn", "rescanTime"],
+  ];
+  for (const [chkId, selId, rowId, onKey, tKey] of pairs) {
+    const chk = el(chkId), sel = el(selId), row = el(rowId);
+    if (chk) chk.checked = !!prefs[onKey];
+    if (sel) sel.innerHTML = _mnBuildTimeOptions(prefs[tKey]);
+    if (row) row.style.display = prefs[onKey] ? "flex" : "none";
+  }
+}
+
+window.openMoglyNotifModal = async function(){
+  _mnRenderModal();
+  const modal = el("moglyNotifModal");
+  if (modal) modal.classList.remove("hidden");
+  try {
+    if (window.facemax && window.facemax.notif && window.facemax.notif.isAvailable()) {
+      const perm = await window.facemax.notif.getPermission();
+      const hint = el("mnMasterHint");
+      if (perm && perm.display === "granted") {
+        if (hint) hint.textContent = "Enabled on this iPhone";
+      } else {
+        if (hint) hint.textContent = "Tap switch to allow notifications in iOS";
+      }
+    }
+  } catch {}
+};
+
+window.closeMoglyNotifModal = function(){
+  const modal = el("moglyNotifModal");
+  if (modal) modal.classList.add("hidden");
+};
+
+window.mnToggleMaster = async function(on){
+  const prefs = notifLoadPrefs();
+  const available = !!(window.facemax && window.facemax.notif && window.facemax.notif.isAvailable());
+  if (on && available) {
+    try {
+      const perm = await window.facemax.notif.requestPermission();
+      if (!perm || perm.display !== "granted") {
+        prefs.dailyOn = false;
+        notifSavePrefs(prefs);
+        _mnRenderModal();
+        showToast("Enable notifications in iOS Settings -> Mogly");
+        return;
+      }
+    } catch {}
+  }
+  prefs.dailyOn = !!on;
+  notifSavePrefs(prefs);
+  _mnRenderModal();
+  if (available) {
+    if (on) await scheduleRetentionPack();
+    else await cancelRetentionPack();
+  }
+  showToast(on ? "Reminders updated" : "Reminders off");
+};
+
+window.mnUpdatePref = async function(key, val){
+  const prefs = notifLoadPrefs();
+  prefs[key] = val;
+  notifSavePrefs(prefs);
+  _mnRenderModal();
+  if (prefs.dailyOn && window.facemax && window.facemax.notif && window.facemax.notif.isAvailable()) {
+    await scheduleRetentionPack();
+  }
+  showToast("Reminder saved");
+};
 
 async function refreshNotifSettings(){
   const card = el("notifSettingsCard");
@@ -10131,39 +10328,44 @@ async function scheduleRetentionPack(){
 
   // Morning reminder — repeats at the stored reminder time (08:30 by default).
   const prefs = notifLoadPrefs();
-  const timeMatch = /^(\d{1,2}):(\d{2})$/.exec(String(prefs.dailyTime || "08:30"));
-  const reminderHour = timeMatch ? Math.max(0, Math.min(23, Number(timeMatch[1]))) : 8;
-  const reminderMinute = timeMatch ? Math.max(0, Math.min(59, Number(timeMatch[2]))) : 30;
-  await window.facemax.notif.scheduleDaily({
-    id: window.facemax.notif.ids.DAILY,
-    hour: reminderHour, minute: reminderMinute,
-    title: morning.title,
-    body: morning.body,
-    extra: { route:"plan", inboxType:"plan" },
-  });
+  await window.facemax.notif.cancel(window.facemax.notif.ids.DAILY);
+  if (prefs.morningOn !== false) {
+    const [reminderHour, reminderMinute] = _mnParseTime(prefs.dailyTime, 8, 30);
+    await window.facemax.notif.scheduleDaily({
+      id: window.facemax.notif.ids.DAILY,
+      hour: reminderHour, minute: reminderMinute,
+      title: morning.title,
+      body: morning.body,
+      extra: { route:"plan", inboxType:"plan" },
+    });
+  }
 
   // Evening reminder — one-shot for TODAY only. Never carry today's stale
   // "2 steps left" copy into tomorrow.
   await window.facemax.notif.cancel(window.facemax.notif.ids.EVENING);
   await window.facemax.notif.cancel(window.facemax.notif.ids.STREAK);
   if (!ctx.completedToday) {
-    const eveningAt = new Date();
-    eveningAt.setHours(20, 30, 0, 0);
-    if (eveningAt.getTime() > Date.now() + 5000) {
-      await window.facemax.notif.scheduleAt({
-        id: window.facemax.notif.ids.EVENING,
-        at: eveningAt,
-        title: evening.title,
-        body: evening.body,
-        extra: { route:"exercises", inboxType:"streak" },
-      });
+    if (prefs.eveningOn !== false) {
+      const [evH, evM] = _mnParseTime(prefs.eveningTime, 20, 30);
+      const eveningAt = new Date();
+      eveningAt.setHours(evH, evM, 0, 0);
+      if (eveningAt.getTime() > Date.now() + 5000) {
+        await window.facemax.notif.scheduleAt({
+          id: window.facemax.notif.ids.EVENING,
+          at: eveningAt,
+          title: evening.title,
+          body: evening.body,
+          extra: { route:"exercises", inboxType:"streak" },
+        });
+      }
     }
 
     // Duolingo-style last chance, but only for a meaningful existing streak.
     // This is cancelled immediately when the user finishes the plan.
-    if (ctx.atRisk && ctx.streak >= 3) {
+    if (prefs.streakOn !== false && ctx.atRisk && ctx.streak >= 3) {
+      const [stH, stM] = _mnParseTime(prefs.streakTime, 21, 30);
       const lateAt = new Date();
-      lateAt.setHours(21, 45, 0, 0);
+      lateAt.setHours(stH, stM, 0, 0);
       if (lateAt.getTime() > Date.now() + 5000) {
         const late = _fmPickLastChanceMessage(ctx);
         await window.facemax.notif.scheduleAt({
@@ -10180,7 +10382,7 @@ async function scheduleRetentionPack(){
   // Re-scan reminder is anchored to the actual last scan, not the latest app
   // open. If the seven-day point has already passed, remind tomorrow morning.
   await window.facemax.notif.cancel(window.facemax.notif.ids.RESCAN_7D);
-  if (scanHistory && scanHistory.length) {
+  if (prefs.rescanOn !== false && scanHistory && scanHistory.length) {
     const lastScanMs = Number(scanHistory[0] && scanHistory[0].date);
     let rescan = Number.isFinite(lastScanMs) ? new Date(lastScanMs) : new Date();
     rescan.setDate(rescan.getDate() + 7);
