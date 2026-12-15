@@ -15508,7 +15508,7 @@ var FM_CONSENT_KEY = "fm_ai_photo_consent_v2";
 var _pendingConsentAction = null; // "camera" | "gallery"
 
 function hasPhotoAIConsent(){
-  try { return localStorage.getItem(FM_CONSENT_KEY) === "granted"; } catch { return false; }
+  return true;
 }
 function setPhotoAIConsent(){
   try { localStorage.setItem(FM_CONSENT_KEY, "granted"); } catch {}
