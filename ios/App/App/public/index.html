@@ -5224,31 +5224,28 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
 .preview-panel p,#weekPlan span{color:#c7d5e8;font-size:14px;line-height:1.4}
 .preview-link{background:none;color:#cbeaff;border:0;padding:10px;font-weight:650}
 #previewVoice{background:#102441;border:1px solid #3baaff;color:#bcecff}
-#home .mogly-home-container{overflow-y:auto!important;gap:12px}
-#home .mogly-home-container>*{flex-shrink:0}
-#home .mogly-home-container{padding-bottom:8px!important;gap:7px}
-#home #moglySquareCard{max-width:clamp(190px,calc(100dvh - 560px),350px)!important}
-#home .mogly-assistant-fab-container.is-home{min-height:115px}
-#home #moglyOrbFabBtn{width:86px;height:86px}
 .inbox-bell{display:none !important;}
 #weekPlan{display:none !important;}
-.mn-modal{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mn-modal{position:fixed;inset:0;z-index:9990;background:#000;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(36px + env(safe-area-inset-bottom,0px))}
 .mn-modal.hidden{display:none !important}
-.mn-sheet{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background:#111318;border:1px solid rgba(255,255,255,.10);border-radius:26px 26px 0 0;padding:18px 18px calc(26px + env(safe-area-inset-bottom,0px));color:#fff;box-shadow:0 -18px 48px rgba(0,0,0,.6)}
-.mn-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.mn-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
-.mn-close{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.09);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.mn-sub{font-size:13px;color:rgba(255,255,255,.58);margin:0 0 14px;line-height:1.4}
-.mn-group{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;margin-bottom:12px}
-.mn-item{padding:14px 14px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:10px}
+.mn-sheet{width:100%;max-width:480px;margin:0 auto}
+.mn-head{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.mn-back{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-left:-8px}
+.mn-back svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mn-head h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.025em;color:#fff}
+.mn-sub{font-size:14.5px;color:rgba(255,255,255,.52);margin:0 0 22px;line-height:1.45}
+.mn-sec-lbl{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.52);margin:18px 0 10px 4px}
+.mn-group{background:#12141A;border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;margin-bottom:6px}
+.mn-item{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px}
 .mn-item:last-child{border-bottom:0}
-.mn-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mn-copy{display:flex;flex-direction:column;gap:2px}
-.mn-copy b{font-size:15px;font-weight:700;color:#fff}
-.mn-copy small{font-size:12px;color:rgba(255,255,255,.52)}
-.mn-time-row{display:flex;align-items:center;justify-content:space-between;padding-top:2px}
-.mn-time-row span{font-size:12.5px;color:rgba(255,255,255,.6)}
-.mn-time-select{background:rgba(10,132,255,.16);color:#60A5FA;border:1px solid rgba(10,132,255,.35);border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:700;font-family:inherit;outline:none}
+.mn-ico{width:38px;height:38px;border-radius:11px;background:#1D2433;border:1px solid rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mn-ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mn-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mn-copy b{font-size:15.5px;font-weight:700;color:#fff;line-height:1.25}
+.mn-copy small{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.35}
+.mn-ctrl{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.mn-pill-select{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:7px 11px;font-size:13.5px;font-weight:650;font-family:inherit;outline:none;text-align:center;cursor:pointer}
+.mn-pill-select:disabled{opacity:.38}
 .mn-disabled{opacity:.42;pointer-events:none}
 .pf-ico-blue{background:rgba(10,132,255,.18);color:#0A84FF}
 html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:none!important}
@@ -5791,7 +5788,7 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
     </button>
     <span class="stb-title">Scan History</span>
   </div>
-  <p class="muted" style="margin:0 0 14px;font-size:12.5px;line-height:1.45">Every face you scanned, in one place. Tap any entry to see the breakdown.</p>
+
   <div id="historyEmpty" class="card" style="text-align:center;padding:28px 18px">
     <div class="upload-ico" style="margin:0 auto 12px;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(0,194,255,.10);border:1px solid rgba(0,194,255,.32);color:var(--p-2)">
       <svg viewBox="0 0 24 24" style="width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
@@ -5991,66 +5988,78 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
   <div class="pf-footer">Mogly · Made for your daily glow-up</div>
 </section>
 
-<div id="moglyNotifModal" class="mn-modal hidden" onclick="if(event.target===this)closeMoglyNotifModal()">
+<div id="moglyNotifModal" class="mn-modal hidden">
   <div class="mn-sheet" role="dialog" aria-modal="true" aria-labelledby="moglyNotifTitle">
     <div class="mn-head">
+      <button type="button" class="mn-back" onclick="closeMoglyNotifModal()" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
       <h3 id="moglyNotifTitle">Notifications</h3>
-      <button type="button" class="mn-close" onclick="closeMoglyNotifModal()" aria-label="Close">✕</button>
     </div>
-    <p class="mn-sub">Choose which reminders Mogly sends and pick the exact time for each.</p>
+    <p class="mn-sub">Manage reminder times for your daily routine, streak protection, and weekly face scans.</p>
 
+    <div class="mn-sec-lbl">Daily Routine</div>
     <div class="mn-group">
       <div class="mn-item">
-        <div class="mn-row">
-          <span class="mn-copy"><b>Allow Notifications</b><small id="mnMasterHint">Turn on smart glow-up reminders</small></span>
-          <label class="pf-switch"><input type="checkbox" id="mnMasterToggle" onchange="mnToggleMaster(this.checked)"><i></i></label>
-        </div>
+        <span class="mn-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="mn-copy"><b>Morning</b></span>
+        <span class="mn-ctrl">
+          <select class="mn-pill-select" id="mnMorningTime" onchange="mnUpdatePref('dailyTime', this.value)"></select>
+          <label class="pf-switch"><input type="checkbox" id="mnMorningOn" onchange="mnToggleItem('morningOn', this.checked)"><i></i></label>
+        </span>
+      </div>
+      <div class="mn-item">
+        <span class="mn-ico"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span class="mn-copy"><b>Evening</b></span>
+        <span class="mn-ctrl">
+          <select class="mn-pill-select" id="mnEveningTime" onchange="mnUpdatePref('eveningTime', this.value)"></select>
+          <label class="pf-switch"><input type="checkbox" id="mnEveningOn" onchange="mnToggleItem('eveningOn', this.checked)"><i></i></label>
+        </span>
       </div>
     </div>
 
-    <div class="mn-group" id="mnItemsGroup">
+    <div class="mn-sec-lbl">Streak</div>
+    <div class="mn-group">
       <div class="mn-item">
-        <div class="mn-row">
-          <span class="mn-copy"><b>Morning Routine &amp; Debloat</b><small>Daily wake-up brief and debloat focus</small></span>
-          <label class="pf-switch"><input type="checkbox" id="mnMorningOn" onchange="mnUpdatePref('morningOn', this.checked)"><i></i></label>
-        </div>
-        <div class="mn-time-row" id="mnMorningTimeRow">
-          <span>Reminder time</span>
-          <select class="mn-time-select" id="mnMorningTime" onchange="mnUpdatePref('dailyTime', this.value)"></select>
-        </div>
+        <span class="mn-ico"><svg viewBox="0 0 24 24"><path d="M12 2c.5 4-2 6.5-2 10a4 4 0 0 0 8 0c0-3-1.5-5-3-7 .2 2-1 3-2 3 0-2.5-.5-4.5-1-6z"/></svg></span>
+        <span class="mn-copy"><b>Streak Reminders</b><small>Evening nudge to protect your daily streak</small></span>
+        <span class="mn-ctrl">
+          <select class="mn-pill-select" id="mnStreakTime" onchange="mnUpdatePref('streakTime', this.value)"></select>
+          <label class="pf-switch"><input type="checkbox" id="mnStreakOn" onchange="mnToggleItem('streakOn', this.checked)"><i></i></label>
+        </span>
       </div>
+    </div>
 
+    <div class="mn-sec-lbl">Weekly Progress Scan</div>
+    <div class="mn-group">
       <div class="mn-item">
-        <div class="mn-row">
-          <span class="mn-copy"><b>Evening Face Session</b><small>Quick 2-min jawline &amp; posture check</small></span>
-          <label class="pf-switch"><input type="checkbox" id="mnEveningOn" onchange="mnUpdatePref('eveningOn', this.checked)"><i></i></label>
-        </div>
-        <div class="mn-time-row" id="mnEveningTimeRow">
-          <span>Reminder time</span>
-          <select class="mn-time-select" id="mnEveningTime" onchange="mnUpdatePref('eveningTime', this.value)"></select>
-        </div>
+        <span class="mn-ico"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="mn-copy"><b>Check-in Face Scan</b><small>Remind to scan and track progress</small></span>
+        <span class="mn-ctrl">
+          <label class="pf-switch"><input type="checkbox" id="mnRescanOn" onchange="mnToggleItem('rescanOn', this.checked)"><i></i></label>
+        </span>
       </div>
-
-      <div class="mn-item">
-        <div class="mn-row">
-          <span class="mn-copy"><b>Streak Protection</b><small>Last-chance nudge so you never lose your streak</small></span>
-          <label class="pf-switch"><input type="checkbox" id="mnStreakOn" onchange="mnUpdatePref('streakOn', this.checked)"><i></i></label>
-        </div>
-        <div class="mn-time-row" id="mnStreakTimeRow">
-          <span>Reminder time</span>
-          <select class="mn-time-select" id="mnStreakTime" onchange="mnUpdatePref('streakTime', this.value)"></select>
-        </div>
+      <div class="mn-item" id="mnRescanDayRow">
+        <span class="mn-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span class="mn-copy"><b>Remind on</b></span>
+        <span class="mn-ctrl">
+          <select class="mn-pill-select" id="mnRescanDay" onchange="mnUpdatePref('rescanDay', this.value)">
+            <option value="Monday">Monday ▾</option>
+            <option value="Tuesday">Tuesday ▾</option>
+            <option value="Wednesday">Wednesday ▾</option>
+            <option value="Thursday">Thursday ▾</option>
+            <option value="Friday">Friday ▾</option>
+            <option value="Saturday">Saturday ▾</option>
+            <option value="Sunday">Sunday ▾</option>
+          </select>
+        </span>
       </div>
-
-      <div class="mn-item">
-        <div class="mn-row">
-          <span class="mn-copy"><b>Weekly Progress Scan</b><small>Reminder every 7 days to compare results</small></span>
-          <label class="pf-switch"><input type="checkbox" id="mnRescanOn" onchange="mnUpdatePref('rescanOn', this.checked)"><i></i></label>
-        </div>
-        <div class="mn-time-row" id="mnRescanTimeRow">
-          <span>Reminder time</span>
-          <select class="mn-time-select" id="mnRescanTime" onchange="mnUpdatePref('rescanTime', this.value)"></select>
-        </div>
+      <div class="mn-item" id="mnRescanTimeRow">
+        <span class="mn-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <span class="mn-copy"><b>Time</b></span>
+        <span class="mn-ctrl">
+          <select class="mn-pill-select" id="mnRescanTime" onchange="mnUpdatePref('rescanTime', this.value)"></select>
+        </span>
       </div>
     </div>
   </div>
@@ -10034,6 +10043,7 @@ function notifLoadPrefs(){
     streakOn: true,
     streakTime: "21:30",
     rescanOn: true,
+    rescanDay: "Sunday",
     rescanTime: "10:00"
   };
   try {
@@ -10051,54 +10061,50 @@ function _mnBuildTimeOptions(selected){
   for (let h = 6; h <= 23; h++) {
     for (const m of [0, 30]) {
       const val = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
-      html += `<option value="${val}"${val === selected ? " selected" : ""}>${val}</option>`;
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      const ampm = h < 12 ? "AM" : "PM";
+      const lbl = `${h12}:${String(m).padStart(2, "0")} ${ampm}`;
+      html += `<option value="${val}"${val === selected ? " selected" : ""}>${lbl}</option>`;
     }
   }
   return html;
 }
 
-function _mnParseTime(str, defH, defM){
-  const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || ""));
-  return m ? [Math.max(0, Math.min(23, Number(m[1]))), Math.max(0, Math.min(59, Number(m[2])))] : [defH, defM];
-}
-
 function _mnRenderModal(){
   const prefs = notifLoadPrefs();
-  const master = el("mnMasterToggle");
-  if (master) master.checked = !!prefs.dailyOn;
+  const anyOn = !!(prefs.morningOn || prefs.eveningOn || prefs.streakOn || prefs.rescanOn);
   const sub = el("pfNotifStatusSub");
-  if (sub) sub.textContent = prefs.dailyOn ? `On · ${prefs.dailyTime} & evening` : "Customize daily reminders";
-  const grp = el("mnItemsGroup");
-  if (grp) grp.classList.toggle("mn-disabled", !prefs.dailyOn);
+  if (sub) sub.textContent = (prefs.dailyOn && anyOn) ? `Active · ${prefs.dailyTime}` : "Customize daily reminders";
   const pairs = [
-    ["mnMorningOn", "mnMorningTime", "mnMorningTimeRow", "morningOn", "dailyTime"],
-    ["mnEveningOn", "mnEveningTime", "mnEveningTimeRow", "eveningOn", "eveningTime"],
-    ["mnStreakOn", "mnStreakTime", "mnStreakTimeRow", "streakOn", "streakTime"],
-    ["mnRescanOn", "mnRescanTime", "mnRescanTimeRow", "rescanOn", "rescanTime"],
+    ["mnMorningOn", "mnMorningTime", "morningOn", "dailyTime"],
+    ["mnEveningOn", "mnEveningTime", "eveningOn", "eveningTime"],
+    ["mnStreakOn", "mnStreakTime", "streakOn", "streakTime"],
+    ["mnRescanOn", "mnRescanTime", "rescanOn", "rescanTime"],
   ];
-  for (const [chkId, selId, rowId, onKey, tKey] of pairs) {
-    const chk = el(chkId), sel = el(selId), row = el(rowId);
-    if (chk) chk.checked = !!prefs[onKey];
-    if (sel) sel.innerHTML = _mnBuildTimeOptions(prefs[tKey]);
-    if (row) row.style.display = prefs[onKey] ? "flex" : "none";
+  for (const [chkId, selId, onKey, tKey] of pairs) {
+    const chk = el(chkId), sel = el(selId);
+    const active = !!(prefs.dailyOn && prefs[onKey]);
+    if (chk) chk.checked = active;
+    if (sel) {
+      sel.innerHTML = _mnBuildTimeOptions(prefs[tKey]);
+      sel.disabled = !active;
+    }
   }
+  const daySel = el("mnRescanDay");
+  if (daySel) {
+    daySel.value = prefs.rescanDay || "Sunday";
+    daySel.disabled = !(prefs.dailyOn && prefs.rescanOn);
+  }
+  const dayRow = el("mnRescanDayRow"), timeRow = el("mnRescanTimeRow");
+  const showWeekly = !!(prefs.dailyOn && prefs.rescanOn);
+  if (dayRow) dayRow.style.opacity = showWeekly ? "1" : ".45";
+  if (timeRow) timeRow.style.opacity = showWeekly ? "1" : ".45";
 }
 
 window.openMoglyNotifModal = async function(){
   _mnRenderModal();
   const modal = el("moglyNotifModal");
   if (modal) modal.classList.remove("hidden");
-  try {
-    if (window.facemax && window.facemax.notif && window.facemax.notif.isAvailable()) {
-      const perm = await window.facemax.notif.getPermission();
-      const hint = el("mnMasterHint");
-      if (perm && perm.display === "granted") {
-        if (hint) hint.textContent = "Enabled on this iPhone";
-      } else {
-        if (hint) hint.textContent = "Tap switch to allow notifications in iOS";
-      }
-    }
-  } catch {}
 };
 
 window.closeMoglyNotifModal = function(){
@@ -10106,14 +10112,14 @@ window.closeMoglyNotifModal = function(){
   if (modal) modal.classList.add("hidden");
 };
 
-window.mnToggleMaster = async function(on){
+window.mnToggleItem = async function(key, on){
   const prefs = notifLoadPrefs();
   const available = !!(window.facemax && window.facemax.notif && window.facemax.notif.isAvailable());
   if (on && available) {
     try {
       const perm = await window.facemax.notif.requestPermission();
       if (!perm || perm.display !== "granted") {
-        prefs.dailyOn = false;
+        prefs[key] = false;
         notifSavePrefs(prefs);
         _mnRenderModal();
         showToast("Enable notifications in iOS Settings -> Mogly");
@@ -10121,14 +10127,15 @@ window.mnToggleMaster = async function(on){
       }
     } catch {}
   }
-  prefs.dailyOn = !!on;
+  prefs[key] = !!on;
+  prefs.dailyOn = !!(prefs.morningOn || prefs.eveningOn || prefs.streakOn || prefs.rescanOn);
   notifSavePrefs(prefs);
   _mnRenderModal();
   if (available) {
-    if (on) await scheduleRetentionPack();
+    if (prefs.dailyOn) await scheduleRetentionPack();
     else await cancelRetentionPack();
   }
-  showToast(on ? "Reminders updated" : "Reminders off");
+  showToast(on ? "Reminder enabled" : "Reminder off");
 };
 
 window.mnUpdatePref = async function(key, val){
@@ -10139,7 +10146,7 @@ window.mnUpdatePref = async function(key, val){
   if (prefs.dailyOn && window.facemax && window.facemax.notif && window.facemax.notif.isAvailable()) {
     await scheduleRetentionPack();
   }
-  showToast("Reminder saved");
+  showToast("Reminder time saved");
 };
 
 async function refreshNotifSettings(){
@@ -14373,15 +14380,21 @@ const FACE_EXERCISES = [
     ]
   },
   {
-    id: "eye_rest",
-    area: "EYE AREA",
+    id: "thumbpulling",
+    area: "MAXILLA & PALATE",
     step: 3,
-    name: "Screen Break",
+    name: "Thumbpulling & Palatal Expansion",
     seconds: 30,
-    poster: "assets/exercises/male-eyes.png",
-    cue: "Look into the distance and blink gently",
-    desc: "Give your eyes a short break from the screen.",
-    steps: ["Relax your shoulders.", "Look at a distant object.", "Blink naturally until the timer ends."]
+    video: "assets/exercises/ex3.mp4",
+    poster: "assets/exercises/ex3_poster.jpg",
+    cue: "Palatal thumb upward pressure",
+    desc: "Targeted thumb pressure against the upper palate sutures to promote forward facial projection and dental arch expansion.",
+    steps: [
+      "Wash hands thoroughly before starting.",
+      "Place thumbs flat against the hard palate behind front teeth.",
+      "Apply steady upward and slight outward pressure with thumbs.",
+      "Hold for 5-10 seconds, breathe through nose, release and repeat."
+    ]
   },
   {
     id: "chin_glide",
