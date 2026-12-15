@@ -5226,6 +5226,11 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
 #previewVoice{background:#102441;border:1px solid #3baaff;color:#bcecff}
 .inbox-bell{display:none !important;}
 #weekPlan{display:none !important;}
+#home .mogly-actions-container{position:relative;z-index:4}
+#home .mogly-assistant-fab-container.is-home{position:relative;z-index:1;margin-top:6px;isolation:isolate}
+#home .mv-orb-btn .mv-orb-glow{inset:-12% !important}
+#exerciseDetail .exercise-complete-v4{margin-bottom:112px !important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:5}
+#exerciseDetail .exercise-complete-v4:active{transform:scale(0.97);opacity:0.9}
 .mn-modal{position:fixed;inset:0;z-index:9990;background:#000;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(36px + env(safe-area-inset-bottom,0px))}
 .mn-modal.hidden{display:none !important}
 .mn-sheet{width:100%;max-width:480px;margin:0 auto}
@@ -9138,7 +9143,13 @@ window.openScreen = function(id){
   }
   const tabId = NAV_TAB_FOR_SCREEN[id];
   if (tabId) setActiveNavTab(tabId);
-  window.scrollTo(0, 0);
+  const activeScr = el(id);
+  const resetScrollTop = () => {
+    window.scrollTo(0, 0);
+    if (activeScr) activeScr.scrollTop = 0;
+  };
+  resetScrollTop();
+  requestAnimationFrame(resetScrollTop);
   if (["result","report","loading"].includes(id)) {
     setTimeout(drawAllOverlays, 120);
     setTimeout(drawAllOverlays, 600);
