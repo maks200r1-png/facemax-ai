@@ -14610,13 +14610,20 @@ window.onMarkExerciseDone = function(){
   const finishedId = currentExerciseId;
   markExerciseDone(finishedId);
   const doneBtn = el("edMarkDoneBtn"); if (doneBtn) doneBtn.style.display = "none";
-  // Auto-advance immediately to the next undone exercise
+  // Auto-advance immediately to the next undone exercise and scroll cleanly to top
   const nextEx = _findNextUndoneExercise(finishedId);
   if (nextEx) {
     openExerciseDetail(nextEx.id, true);
   } else {
     openExercises(true);
   }
+  const scrollTopNow = () => {
+    try { window.scrollTo({ top: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); }
+    const ed = el("exerciseDetail"); if (ed) ed.scrollTop = 0;
+    const ex = el("exercises"); if (ex) ex.scrollTop = 0;
+  };
+  scrollTopNow();
+  requestAnimationFrame(scrollTopNow);
 };
 
 window.resetTimer = function(){
