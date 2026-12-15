@@ -9329,7 +9329,7 @@ window.showGate = function(title, text, resumeAction){
   el("annualSaving").textContent = "";
   _pendingPremiumAction = typeof resumeAction === "function" ? resumeAction : null;
   _gateOpenSeq++;
-  el("gateTitle").textContent = title || "Mogly Pro";
+  el("gateTitle").textContent = "Get Mogly Pro";
   el("gateText").textContent = text || "Choose a plan to continue.";
   openScreen("gate");
   if (typeof window.syncInternalPaywallCta === "function") window.syncInternalPaywallCta();
