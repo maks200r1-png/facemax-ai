@@ -5226,9 +5226,10 @@ button:active:not(:disabled),.btn:active:not(:disabled),.pf-row:active,.exercise
 #previewVoice{background:#102441;border:1px solid #3baaff;color:#bcecff}
 .inbox-bell{display:none !important;}
 #weekPlan{display:none !important;}
-#home .mogly-actions-container{position:relative;z-index:4}
-#home .mogly-assistant-fab-container.is-home{position:relative;z-index:1;margin-top:6px;isolation:isolate}
-#home .mv-orb-btn .mv-orb-glow{inset:-12% !important}
+#home .mogly-actions-container{position:relative;z-index:10;transform:translateZ(0)}
+#home .mogly-assistant-fab-container.is-home{position:relative;z-index:1;margin-top:8px;overflow:visible}
+#home .mv-orb-btn{animation:none !important;filter:none !important;box-shadow:0 0 20px rgba(0,170,255,.42) !important}
+#home .mv-orb-btn .mv-orb-glow{display:none !important}
 #exerciseDetail .exercise-complete-v4{margin-bottom:112px !important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:5}
 #exerciseDetail .exercise-complete-v4:active{transform:scale(0.97);opacity:0.9}
 .mn-modal{position:fixed;inset:0;z-index:9990;background:#000;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(36px + env(safe-area-inset-bottom,0px))}
