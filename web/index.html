@@ -5355,12 +5355,19 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
 .mh-bottle-svg{width:36px;height:60px}
 .mh-foot{font-size:11.5px;color:rgba(210,228,255,0.50);margin-top:6px}
 
+.mv-action-row{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;
+  width:100%;margin:0 auto 4px;flex-shrink:0;
+}
+.mv-action-row .mv-action{
+  margin:0 !important;height:46px !important;padding:0 20px !important;font-size:15px !important;
+}
 .mv-replay-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  margin-top:16px;padding:13px 26px;min-height:46px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin:0;height:46px;padding:0 20px;border-radius:999px;
   background:rgba(255,255,255,0.11);
   border:1.5px solid rgba(110,205,255,0.42);
-  color:#FFFFFF;font-size:15.5px;font-weight:700;letter-spacing:-0.01em;
+  color:#FFFFFF;font-size:15px;font-weight:700;letter-spacing:-0.01em;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 6px 20px rgba(0,122,255,0.22);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
@@ -5368,6 +5375,9 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
 }
 .mv-replay-btn:active{transform:scale(0.95);background:rgba(0,140,255,0.28)}
 .mv-replay-btn[hidden]{display:none !important}
+#mvOverlay .mv-stage{gap:16px !important}
+#mvOverlay .mv-big-orb{width:min(66vw,29vh,238px) !important;height:min(66vw,29vh,238px) !important}
+#mvOverlay .mv-chips{margin-top:16px !important}
 
 .cpw-save-badge:empty{display:none}
 .cpw-plan-bill{font-size:12.5px;color:rgba(255,255,255,.54);margin-top:auto}
@@ -6974,11 +6984,13 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
       <div class="mv-you" id="mvYou"></div>
       <div class="mv-answer" id="mvAnswer"></div>
     </div>
-    <button type="button" class="mv-action" id="mvAction" onclick="moglyVoiceAction()" hidden></button>
-    <button type="button" class="mv-replay-btn" id="mvReplayBtn" onclick="moglyVoiceReplay()" hidden>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-      <span>Listen again</span>
-    </button>
+    <div class="mv-action-row">
+      <button type="button" class="mv-action" id="mvAction" onclick="moglyVoiceAction()" hidden></button>
+      <button type="button" class="mv-replay-btn" id="mvReplayBtn" onclick="moglyVoiceReplay()" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Listen again</span>
+      </button>
+    </div>
   </div>
 
   <div class="mv-chips" id="mvChips">
