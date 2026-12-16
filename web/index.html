@@ -18764,7 +18764,8 @@ window.syncTDEEChoiceUI = function() {
     function getMl() {
       try { return Math.max(0, Math.min(6000, parseInt(localStorage.getItem(dayKey()) || "0", 10) || 0)); } catch (e) { return 0; }
     }
-    function fmtL(ml) { return (ml / 1000).toFixed(1) + " L"; }
+    function fmtNumL(ml) { const n = ml / 1000; return (ml % 100 === 0) ? n.toFixed(1) : n.toFixed(2); }
+    function fmtL(ml) { return fmtNumL(ml) + " L"; }
     function renderWater() {
       const wNow = getMl();
       const goal = getGoal();
@@ -18774,9 +18775,9 @@ window.syncTDEEChoiceUI = function() {
       const count = Math.max(4, Math.min(7, Math.round(goal / perBottle)));
 
       const sub = document.getElementById("mhGoalSub");
-      if (sub) sub.textContent = `Goal ${(goal / 1000).toFixed(1)} L · ${count} × 500 ml`;
+      if (sub) sub.textContent = `Goal ${fmtNumL(goal)} L · ${count} × 500 ml`;
       const big = document.getElementById("mhBig");
-      if (big) big.textContent = `${(wNow / 1000).toFixed(1)} / ${(goal / 1000).toFixed(1)} L`;
+      if (big) big.textContent = `${fmtNumL(wNow)} / ${fmtNumL(goal)} L`;
       const rem = document.getElementById("mhRem");
       if (rem) rem.textContent = left > 0 ? `${fmtL(left)} left` : "Daily goal reached!";
       const today = document.getElementById("mhToday");
@@ -18790,7 +18791,7 @@ window.syncTDEEChoiceUI = function() {
       const mlEl = document.getElementById("mhMlTxt");
       if (mlEl) mlEl.textContent = `${wNow} / ${goal} ml`;
       const tileTxt = document.getElementById("waterTileText");
-      if (tileTxt) tileTxt.textContent = `${(wNow / 1000).toFixed(1)} / ${(goal / 1000).toFixed(1)} L`;
+      if (tileTxt) tileTxt.textContent = `${fmtNumL(wNow)} / ${fmtNumL(goal)} L`;
       const tileBar = document.getElementById("waterTileBar");
       if (tileBar) tileBar.style.width = pct + "%";
 
