@@ -5283,6 +5283,68 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
 .cpw-plan-name{font-size:15px;font-weight:700;color:rgba(255,255,255,.86)}
 .cpw-plan-price{font-size:23px;font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.1}
 .cpw-save-badge{display:inline-block;background:#F5B82E;color:#111;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+
+/* ── v2.5.1: Fito-style Hydration Card in #exercises + Bigger Voice Replay Pill ── */
+.mogly-hydro-card{
+  width:100%;
+  padding:16px;
+  margin-top:8px;
+  border-radius:22px;
+  background:#111215;
+  border:1px solid rgba(255,255,255,0.09);
+  box-shadow:none;
+  color:#F2F7FF;
+  text-align:left;
+  position:relative;
+  z-index:8;
+}
+.mh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mh-title{font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#fff}
+.mh-sub{font-size:12px;color:rgba(210,228,255,0.58);margin-top:2px;font-weight:500}
+.mh-goal-btn{border:none;background:transparent;color:#48C9FF;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 0;white-space:nowrap}
+.mh-inner{background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.07);border-radius:18px;padding:14px;margin-bottom:12px}
+.mh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mh-big{font-size:22px;font-weight:800;letter-spacing:-0.02em;color:#fff;font-variant-numeric:tabular-nums}
+.mh-rem{font-size:12px;color:rgba(210,228,255,0.58);margin-top:2px}
+.mh-ctrls{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.mh-minus{
+  width:34px;height:34px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);
+  color:#EAF4FF;font-size:18px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.mh-plus{
+  height:34px;padding:0 14px;border-radius:999px;border:none;
+  background:linear-gradient(135deg,#007AFF,#00B8FF);
+  color:#fff;font-size:13px;font-weight:750;cursor:pointer;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,122,255,0.38);
+}
+.mh-minus:active,.mh-plus:active,.mh-bottle-btn:active{transform:scale(0.93)}
+.mh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:12px}
+.mh-glbl{font-size:11.5px;color:rgba(210,228,255,0.55)}
+.mh-gval{font-size:15.5px;font-weight:800;color:#fff;margin-top:1px;font-variant-numeric:tabular-nums}
+.mh-bar{height:10px;border-radius:999px;background:rgba(0,150,255,0.16);overflow:hidden;margin-bottom:6px}
+.mh-bar > div{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#007AFF,#38E8FF);transition:width .25s ease}
+.mh-meta{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(210,228,255,0.58);font-weight:600}
+.mh-bottles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px 2px 4px}
+.mh-bottle-btn{border:none;background:transparent;cursor:pointer;display:flex;justify-content:center;padding:3px;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+.mh-bottle-svg{width:36px;height:60px}
+.mh-foot{font-size:11.5px;color:rgba(210,228,255,0.50);margin-top:6px}
+
+.mv-replay-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  margin-top:16px;padding:13px 26px;min-height:46px;border-radius:999px;
+  background:rgba(255,255,255,0.11);
+  border:1.5px solid rgba(110,205,255,0.42);
+  color:#FFFFFF;font-size:15.5px;font-weight:700;letter-spacing:-0.01em;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 6px 20px rgba(0,122,255,0.22);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease,background .15s ease;
+}
+.mv-replay-btn:active{transform:scale(0.95);background:rgba(0,140,255,0.28)}
+.mv-replay-btn[hidden]{display:none !important}
+
 .cpw-save-badge:empty{display:none}
 .cpw-plan-bill{font-size:12.5px;color:rgba(255,255,255,.54);margin-top:auto}
 #gate .mogly-pw-cta{width:100%!important;max-width:none!important;height:54px!important;border-radius:16px!important;background:linear-gradient(135deg,#0066FF,#0A84FF,#14B8FF)!important;font-size:16px!important;font-weight:800!important;margin:0!important;box-shadow:none!important}
@@ -6254,19 +6316,6 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
   </div>
   <div class="daily-big-cards">
 
-    <div class="daily-big-card" onclick="openWater()">
-      <div class="dbc-img-wrap">
-        <img src="assets/daily-water.png" alt="Water Tracker">
-        <div class="dbc-overlay">
-          <div class="dbc-label">
-            <span class="dbc-title">Water Tracker</span>
-            <span class="dbc-sub" id="waterTileText">0 / 8 glasses</span>
-          </div>
-          <div class="dbc-progress"><div id="waterTileBar" style="width:0%"></div></div>
-        </div>
-      </div>
-    </div>
-
     <div class="daily-big-card" onclick="openExercises()">
       <div class="dbc-img-wrap">
         <img src="assets/daily-exercise.png" alt="Exercise Program">
@@ -6678,30 +6727,8 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
     </button>
     <span class="stb-title">Water Tracker</span>
   </div>
-
-  <div class="water-hero" id="waterHero">
-    <div class="wh-ring" id="waterRing"><div class="wh-inner"><b id="waterCount">0</b><small id="waterCountSub">of 8 glasses</small></div></div>
-    <h2 id="waterMsg">Let's start your day</h2>
-    <p id="waterStreakMsg">0 day streak — drink your first glass to begin</p>
-  </div>
-
-  <div class="water-controls">
-    <button class="btn ghost compact" onclick="addWater(-1)" style="max-width:60px">
-      <svg class="btn-ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
-    </button>
-    <button class="btn compact" onclick="addWater(1)" style="max-width:200px">
-      <svg class="btn-ico" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
-      <span>Log a glass</span>
-    </button>
-  </div>
-
-  <div class="sec-hdr"><h3>Today</h3></div>
-  <div class="water-grid" id="waterGrid"></div>
-
-  <div class="sec-hdr"><h3>This week</h3></div>
+  <div class="sec-hdr" style="margin-top:16px"><h3>This week</h3></div>
   <div class="water-week" id="waterWeek"></div>
-
-
 </section>
 
 <!-- =============================== ROUTINE =============================== -->
@@ -6746,6 +6773,42 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
   </div>
 
   <div id="exercisesList"></div>
+
+  <!-- Fito-style Hydration Card right below Exercises in the middle tab -->
+  <div class="mogly-hydro-card" id="moglyWaterCard" aria-label="Daily hydration tracker" style="margin:16px 0 110px">
+    <div class="mh-head">
+      <div>
+        <div class="mh-title">Hydration</div>
+        <div class="mh-sub" id="mhGoalSub">Goal 3.0 L · 6 × 500 ml</div>
+      </div>
+      <button type="button" class="mh-goal-btn" onclick="moglyWaterCycleGoal()">Change goal</button>
+    </div>
+    <div class="mh-inner">
+      <div class="mh-top">
+        <div>
+          <div class="mh-big" id="mhBig">0.0 / 3.0 L</div>
+          <div class="mh-rem" id="mhRem">3.0 L left</div>
+        </div>
+        <div class="mh-ctrls">
+          <button type="button" class="mh-minus" onclick="moglyWaterAdd(-250)" aria-label="Remove 250 ml">−</button>
+          <button type="button" class="mh-plus" onclick="moglyWaterAdd(250)">+ 250 ml</button>
+        </div>
+      </div>
+      <div class="mh-grid">
+        <div><div class="mh-glbl">Today</div><div class="mh-gval" id="mhToday">0.0 L</div></div>
+        <div><div class="mh-glbl">Remaining</div><div class="mh-gval" id="mhLeft">3.0 L</div></div>
+        <div><div class="mh-glbl">Bottle size</div><div class="mh-gval">500 ml</div></div>
+        <div><div class="mh-glbl">Step</div><div class="mh-gval">250 ml</div></div>
+      </div>
+      <div class="mh-bar"><div id="mhBarFill"></div></div>
+      <div class="mh-meta">
+        <span id="mhPctTxt">0% of daily goal</span>
+        <span id="mhMlTxt">0 / 3000 ml</span>
+      </div>
+    </div>
+    <div class="mh-bottles" id="mhBottlesRow"></div>
+    <div class="mh-foot">Tap any bottle to add 250 ml or adjust your debloat intake.</div>
+  </div>
 </section>
 
 <!-- =============================== EXERCISE DETAIL =============================== -->
@@ -6765,7 +6828,7 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
   </div>
 
   <div class="timer-card-v4 timer-circle" id="timerCircle">
-    <div class="tc-ring" id="timerRing"><div class="tc-inner"><b id="timerTxt">0:30</b><small id="timerSub">Hold the move</small></div></div>
+    <div class="tc-ring" id="timerRing"><div class="tc-inner"><b id="timerTxt">0:30</b><small id="timerSub" style="display:none!important"></small></div></div>
     <div class="timer-actions-v4">
       <button class="btn" id="timerStartBtn" onclick="toggleTimer()"><svg class="btn-ico" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg><span>Start timer</span></button>
       <button class="timer-reset-v4" onclick="resetTimer()" aria-label="Reset timer"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v6h6"/></svg></button>
@@ -6888,6 +6951,10 @@ html:has(#gate.active) #moglyBottomBar,html:has(#gate.active) .bottom{display:no
       <div class="mv-answer" id="mvAnswer"></div>
     </div>
     <button type="button" class="mv-action" id="mvAction" onclick="moglyVoiceAction()" hidden></button>
+    <button type="button" class="mv-replay-btn" id="mvReplayBtn" onclick="moglyVoiceReplay()" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>Listen again</span>
+    </button>
   </div>
 
   <div class="mv-chips" id="mvChips">
@@ -14415,74 +14482,74 @@ window.toggleRoutineStep = function(stepId){
   refreshDailyTiles();
 };
 
-// ---------- Face exercises (4 Authentic Video Routines) ----------
+// ---------- Face exercises (4 Science-Backed 3D Video Routines) ----------
 const FACE_EXERCISES = [
   {
     id: "cheek_lift",
-    area: "CHEEKBONES",
+    area: "NECK & DRAINAGE",
     step: 1,
-    name: "Cheekbone Depuff & Lift",
+    name: "Neck & Collarbone Lymph Drain",
     seconds: 30,
     video: "assets/exercises/ex1.mp4",
     poster: "assets/exercises/ex1_poster.jpg",
-    cue: "Upward cheek sweeps",
-    desc: "Upward palm glides along cheekbones toward temples to flush excess fluid and lift midface contour.",
+    cue: "Downward lymph sweep",
+    desc: "Feather-light downward glides along the sides of the neck to open lymph pathways and flush morning facial bloat.",
     steps: [
-      "Place palms flat along cheeks next to the nose.",
-      "Glide smoothly upward and outward toward temples.",
-      "Apply light, consistent upward pressure.",
-      "Repeat continuous sweeps."
+      "Place fingertips lightly just below your ears.",
+      "Glide smoothly downward along the sides of your neck toward your collarbones.",
+      "Keep pressure very light so surface lymph vessels stay open.",
+      "Repeat slow, steady downward sweeps."
     ]
   },
   {
     id: "masseter_release",
-    area: "MASSETER",
+    area: "JAWLINE & PROFILE",
     step: 2,
-    name: "Masseter & Jaw Release",
-    seconds: 30,
+    name: "McKenzie Chin Tucks & Mewing",
+    seconds: 45,
     video: "assets/exercises/ex2.mp4",
     poster: "assets/exercises/ex2_poster.jpg",
-    cue: "Knuckle masseter circles",
-    desc: "Targeted circular knuckle release on the masseter jaw angle to slim lower face tension.",
+    cue: "Horizontal chin retraction",
+    desc: "Isometric neck retraction paired with full tongue posture to tighten the submental area and sharpen your side profile.",
     steps: [
-      "Form loose fists and place knuckles on jaw angle.",
-      "Apply firm, slow circular pressure on masseter muscles.",
-      "Breathe deeply and let your jaw unclench.",
-      "Do continuous circular passes."
+      "Press the entire tongue flat against the roof of your mouth.",
+      "Glide your head straight backward horizontally without tilting up or down.",
+      "Feel deep tension under the chin and back of the neck.",
+      "Hold 3 seconds, relax slightly, and repeat."
     ]
   },
   {
     id: "thumbpulling",
-    area: "MAXILLA & PALATE",
+    area: "HUNTER EYES",
     step: 3,
-    name: "Thumbpulling & Palatal Expansion",
+    name: "Lower-Eyelid Squint Holds",
     seconds: 30,
     video: "assets/exercises/ex3.mp4",
     poster: "assets/exercises/ex3_poster.jpg",
-    cue: "Palatal thumb upward pressure",
-    desc: "Targeted thumb pressure against the upper palate sutures to promote forward facial projection and dental arch expansion.",
+    cue: "Lower-lid isometric lift",
+    desc: "Targeted orbicularis oculi activation to tone the lower eyelid while fingertips anchor the outer corners against creases.",
     steps: [
-      "Wash hands thoroughly before starting.",
-      "Place thumbs flat against the hard palate behind front teeth.",
-      "Apply steady upward and slight outward pressure with thumbs.",
-      "Hold for 5-10 seconds, breathe through nose, release and repeat."
+      "Lightly anchor the outer corners of both eyes with your fingertips.",
+      "Keep your upper eyelids relaxed and gently lift only your lower eyelids.",
+      "Hold the subtle lower-lid tension for 3 seconds.",
+      "Release smoothly and repeat without frowning."
     ]
   },
   {
     id: "chin_glide",
-    area: "CHIN & JAWLINE",
+    area: "NECK & FRAME",
     step: 4,
-    name: "Chin & Mandible Contour Glide",
-    seconds: 30,
+    name: "Neck Curls & SCM Strength",
+    seconds: 45,
     video: "assets/exercises/ex4.mp4",
     poster: "assets/exercises/ex4_poster.jpg",
-    cue: "Chin & jawline gliding strokes",
-    desc: "Smooth fingertip glides across the chin and lower mandibular border to sharpen chin definition and tighten submental skin.",
+    cue: "Controlled neck flexion",
+    desc: "Controlled forward neck flexion to build balanced SCM neck strength that frames a wider, sharper jawline.",
     steps: [
-      "Place knuckles or index fingers under the center of the chin.",
-      "Glide firmly outward along the lower jawline toward the ears.",
-      "Maintain consistent smooth contact along the bone.",
-      "Repeat fluid continuous passes."
+      "Lie flat on your back with your head comfortably off the edge of a bed or bench.",
+      "Slowly curl your chin forward and down toward your chest.",
+      "Pause 1 second at the top of the flex, engaging the front and side neck muscles.",
+      "Lower slowly with full control and repeat."
     ]
   }
 ];
@@ -18535,6 +18602,11 @@ window.syncTDEEChoiceUI = function() {
     if (!q || q.blocked || mvPlayback || q.turn !== mvTurn) return;
     if (!q.items.length) {
       if (q.done) {
+        if (q.played && q.played.length) {
+          window._mvLastPlayedAudio = q.played.slice();
+          const rb = mvEl("mvReplayBtn");
+          if (rb) rb.hidden = false;
+        }
         mvQueue = null;
         mvKaraokeClear();
         mvSetState("idle");
@@ -18632,6 +18704,118 @@ window.syncTDEEChoiceUI = function() {
     mvPlayNext();
     return true;
   }
+
+  window.moglyVoiceReplay = function() {
+    const saved = window._mvLastPlayedAudio;
+    if (!saved || !saved.length) return;
+    const rb = mvEl("mvReplayBtn");
+    if (rb) rb.hidden = true;
+    mvUnlockSpeech();
+    mvTurn += 1;
+    mvReleaseCurrent();
+    mvQueue = {
+      turn: mvTurn,
+      items: saved.slice(),
+      played: [],
+      done: true,
+      blocked: false,
+      onEnd: () => { const b = mvEl("mvReplayBtn"); if (b) b.hidden = false; }
+    };
+    mvSetState("speaking");
+    mvPlayNext();
+  };
+
+  (function initMoglyWaterTracker() {
+    const GOALS = [2000, 2500, 3000, 3500];
+    function dayKey() {
+      const d = new Date();
+      return "mogly_water_" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function getGoal() {
+      try {
+        const g = parseInt(localStorage.getItem("mogly_water_goal") || "3000", 10);
+        return (g >= 1500 && g <= 5000) ? g : 3000;
+      } catch (e) { return 3000; }
+    }
+    function getMl() {
+      try { return Math.max(0, Math.min(6000, parseInt(localStorage.getItem(dayKey()) || "0", 10) || 0)); } catch (e) { return 0; }
+    }
+    function fmtL(ml) { return (ml / 1000).toFixed(1) + " L"; }
+    function renderWater() {
+      const wNow = getMl();
+      const goal = getGoal();
+      const left = Math.max(0, goal - wNow);
+      const pct = Math.min(100, Math.round((wNow / goal) * 100));
+      const perBottle = 500;
+      const count = Math.max(4, Math.min(7, Math.round(goal / perBottle)));
+
+      const sub = document.getElementById("mhGoalSub");
+      if (sub) sub.textContent = `Goal ${(goal / 1000).toFixed(1)} L · ${count} × 500 ml`;
+      const big = document.getElementById("mhBig");
+      if (big) big.textContent = `${(wNow / 1000).toFixed(1)} / ${(goal / 1000).toFixed(1)} L`;
+      const rem = document.getElementById("mhRem");
+      if (rem) rem.textContent = left > 0 ? `${fmtL(left)} left` : "Daily goal reached!";
+      const today = document.getElementById("mhToday");
+      if (today) today.textContent = fmtL(wNow);
+      const lft = document.getElementById("mhLeft");
+      if (lft) lft.textContent = fmtL(left);
+      const bar = document.getElementById("mhBarFill");
+      if (bar) bar.style.width = pct + "%";
+      const pctEl = document.getElementById("mhPctTxt");
+      if (pctEl) pctEl.textContent = `${pct}% of daily goal`;
+      const mlEl = document.getElementById("mhMlTxt");
+      if (mlEl) mlEl.textContent = `${wNow} / ${goal} ml`;
+      const tileTxt = document.getElementById("waterTileText");
+      if (tileTxt) tileTxt.textContent = `${(wNow / 1000).toFixed(1)} / ${(goal / 1000).toFixed(1)} L`;
+      const tileBar = document.getElementById("waterTileBar");
+      if (tileBar) tileBar.style.width = pct + "%";
+
+      const row = document.getElementById("mhBottlesRow");
+      if (row) {
+        row.style.gridTemplateColumns = `repeat(${count}, 1fr)`;
+        let html = "";
+        for (let i = 0; i < count; i++) {
+          const filled = Math.max(0, Math.min(1, (wNow - i * perBottle) / perBottle));
+          const fillH = Math.round(filled * 46);
+          const fillY = 60 - fillH;
+          const nextMl = filled >= 0.99 ? i * perBottle : (filled >= 0.45 ? (i + 1) * perBottle : i * perBottle + 250);
+          html += `<button type="button" class="mh-bottle-btn" onclick="moglyWaterSet(${nextMl})" aria-label="Water bottle ${i + 1}">
+            <svg class="mh-bottle-svg" viewBox="0 0 40 66">
+              <defs><clipPath id="mbc_${i}"><rect x="6" y="14" width="28" height="46" rx="8"/></clipPath></defs>
+              <rect x="14" y="4" width="12" height="8" rx="3" fill="${filled >= 0.05 ? '#0095FF' : 'rgba(255,255,255,0.18)'}"/>
+              <rect x="6" y="14" width="28" height="46" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(120,200,255,0.26)" stroke-width="1.5"/>
+              <rect x="6" y="${fillY}" width="28" height="${fillH}" fill="#0095FF" clip-path="url(#mbc_${i})"/>
+              <line x1="16" y1="36" x2="24" y2="36" stroke="${filled > 0.45 ? '#fff' : 'rgba(200,225,255,0.45)'}" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>`;
+        }
+        row.innerHTML = html;
+      }
+    }
+    function haptic() {
+      try { if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics) window.Capacitor.Plugins.Haptics.impact({ style: "LIGHT" }); } catch (e) {}
+    }
+    window.moglyWaterSet = function(ml) {
+      const next = Math.max(0, Math.min(6000, ml));
+      try { localStorage.setItem(dayKey(), String(next)); } catch (e) {}
+      renderWater();
+      haptic();
+    };
+    window.moglyWaterAdd = function(delta) {
+      window.moglyWaterSet(getMl() + delta);
+    };
+    window.moglyWaterCycleGoal = function() {
+      const cur = getGoal();
+      const idx = GOALS.indexOf(cur);
+      const nxt = GOALS[(idx + 1) % GOALS.length];
+      try { localStorage.setItem("mogly_water_goal", String(nxt)); } catch (e) {}
+      renderWater();
+      haptic();
+    };
+    window.moglyWaterRender = renderWater;
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderWater);
+    else renderWater();
+  })();
 
   // ----- on-device voice: none. The iOS speechSynthesis robot is banned from the app;
   // without real audio the answer stays on screen as text.
