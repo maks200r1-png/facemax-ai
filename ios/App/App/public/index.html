@@ -18812,6 +18812,8 @@ window.syncTDEEChoiceUI = function() {
       renderWater();
       haptic();
     };
+    window.moglyWaterGetMl = getMl;
+    window.moglyWaterGetGoal = getGoal;
     window.moglyWaterRender = renderWater;
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderWater);
     else renderWater();
@@ -18881,6 +18883,8 @@ window.syncTDEEChoiceUI = function() {
       goal: _fmLoadQuizAnswers().goal, minutes: Number(_fmLoadQuizAnswers().commitment || 5),
       score: f.score, metrics: f.scores, summary: f.summary, archetype: f.archetype,
       weak_points: f.weakPoints, strengths: f.strengths, fastest_upgrade: f.fastestUpgrade,
+      water_ml: (typeof window.moglyWaterGetMl === "function") ? window.moglyWaterGetMl() : undefined,
+      water_goal_ml: (typeof window.moglyWaterGetGoal === "function") ? window.moglyWaterGetGoal() : undefined,
     };
     // Face shape label (oval, square...) and photo observations drive the voice mentor.
     try {

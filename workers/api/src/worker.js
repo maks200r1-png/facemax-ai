@@ -2375,6 +2375,12 @@ function voiceContextBlock(ctx) {
   if (typeof ctx.face_shape === "string" && ctx.face_shape.trim()) lines.push("Face shape: " + voiceClip(ctx.face_shape, 30));
   const jDay = Number(ctx.journey_day ?? ctx.program_day ?? ctx.day);
   if (Number.isFinite(jDay) && jDay > 0) lines.push(`Journey day: Day ${jDay} of 30-day looksmax program`);
+  if (ctx.water_ml !== undefined && ctx.water_ml !== null && Number.isFinite(Number(ctx.water_ml)) && Number(ctx.water_goal_ml) > 0) {
+    const wMl = Math.max(0, Math.round(Number(ctx.water_ml)));
+    const wGoal = Math.max(1000, Math.round(Number(ctx.water_goal_ml)));
+    const wLeft = Math.max(0, wGoal - wMl);
+    lines.push(`Logged debloat hydration today: ${(wMl / 1000).toFixed(2)} L / ${(wGoal / 1000).toFixed(1)} L (${wLeft} ml remaining)`);
+  }
   if (ctx.metrics && typeof ctx.metrics === "object") {
     const metrics = ctx.metrics;
     const key = [];
@@ -2888,7 +2894,7 @@ ${noScan ? `No scan yet, strict (this overrides the task's length and tag):
 - State plainly that before giving personalized looksmax advice, you need their baseline face scan.
 - Invite them to take a quick scan so the app can analyze their jawline, cheekbones, and symmetry.
 - End with exactly the tag [[go:scan]] and no other tag. Off-topic questions are still deflected as above, then pivot to the scan.
-` : `App surface, strict: the app ONLY has Face Scan (Home), the 4 daily Facial Exercises (Exercises), Voice Coach (Mogly), and Profile. There is NO food scanner, NO calorie/water tracker UI, and NO meal-plan tab — NEVER tell the user to scan a meal, open a food scanner, or check a meal plan in the app.
+` : `App surface, strict: the app ONLY has Face Scan (Home), the 4 daily Facial Exercises${(ctx && ctx.water_ml !== undefined && ctx.water_ml !== null && Number(ctx.water_goal_ml) > 0) ? " and the Hydration water tracker (Exercises tab)" : " (Exercises)"}, Voice Coach (Mogly), and Profile. There is NO food scanner, NO calorie counter${(ctx && ctx.water_ml !== undefined && ctx.water_ml !== null && Number(ctx.water_goal_ml) > 0) ? "" : ", NO water tracker UI"}, and NO meal-plan tab — NEVER tell the user to scan a meal, open a food scanner, or check a meal plan in the app.${(ctx && ctx.water_ml !== undefined && ctx.water_ml !== null && Number(ctx.water_goal_ml) > 0) ? " If relevant to debloating or hydration, you may naturally reference their logged water intake from User data below." : ""}
 Optional navigation: if opening a screen would clearly help, end with exactly one tag: [[go:exercises]] or [[go:daily]]. Otherwise no tag.
 `}
 User data:
