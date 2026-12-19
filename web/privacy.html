@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
-<title>Privacy Policy — Mogly: AI Looksmax Coach</title>
+<title>Privacy Policy - Mogly: AI Looksmax Coach</title>
 <link rel="icon" href="/assets/app_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,7 @@ body{display:flex;justify-content:center;padding:env(safe-area-inset-top,0) 0 en
 h1{font-size:28px;font-weight:800;letter-spacing:-0.03em;margin:0 0 6px;color:var(--p)}
 .updated{font-size:13px;color:var(--muted);margin:0 0 36px}
 h2{font-size:18px;font-weight:700;letter-spacing:-0.02em;margin:36px 0 10px;color:var(--text)}
+h3{font-size:15px;font-weight:700;margin:20px 0 6px;color:#ffffff}
 p,li{font-size:15px;color:rgba(255,255,255,.82);margin:0 0 14px}
 ul{padding-left:22px;margin:0 0 14px}
 li{margin-bottom:8px}
@@ -42,66 +43,84 @@ a:hover{text-decoration:underline}
 </div>
 
 <h1>Privacy Policy</h1>
+<p class="updated">Last Updated: December 19, 2026</p>
 
-<p class="updated">Last Updated: December 2026</p>
-<p>This Privacy Policy explains how Mogly ("we," "our," or "us") handles data within the Mogly mobile application (the "App"). We are committed to protecting your privacy and ensuring a secure user experience.</p>
+<p>This Privacy Policy explains how Mogly ("we," "our," or "us") collects, uses, shares, retains, and deletes data, including face data, within the Mogly mobile application (the "App"). We are committed to protecting your privacy and ensuring a secure user experience.</p>
 
-<h2>1. Photo Data and Storage</h2>
-<p>The App is designed with privacy at its core.</p>
+<h2>1. Face Data Collection, Use, Sharing, Retention, and Deletion</h2>
+<p>The App includes optional facial analysis features that process face data only after you provide explicit in-app consent.</p>
+
+<h3>1.1 Collection, Intended Uses, and Disclosures of Face Data</h3>
 <ul>
-  <li><strong>AI analysis.</strong> After your consent, the app sends a resized JPEG (up to 768 pixels on the long side) to our server for analysis by Google Gemini via OpenRouter. The same applies to thumbnails used to personalize a plan.</li>
-  <li><strong>Storage.</strong> Our server discards the photo after processing. Your device may keep a thumbnail with your preview and scan history.</li>
+  <li><strong>What face data we collect:</strong> When you initiate a face scan, the App captures or imports a facial photograph and generates a resized JPEG image (up to 768 pixels on the long side), together with derived non-biometric visual appearance metrics (such as estimated facial symmetry, jawline contour, skin clarity, and proportion estimates). We do not collect TrueDepth / ARKit biometric face meshes or create biometric identity templates.</li>
+  <li><strong>All intended uses:</strong> Face data is used <strong>exclusively</strong> to generate your personalized appearance analysis report, skincare and grooming recommendations, and personalized Mogly AI coaching plan. Face data is never used for facial recognition, identity verification, authentication, targeted advertising, cross-app tracking, or training AI models.</li>
+  <li><strong>Disclosures:</strong> Your face data is disclosed only to you inside the App and transmitted securely over HTTPS to our backend server and our third-party AI inference provider (Google Gemini via OpenRouter / Google Vertex AI) solely to compute your requested analysis.</li>
 </ul>
 
-<h2>2. Information We Process</h2>
-<p>To provide you with personalized style and grooming recommendations, we process the following data:</p>
+<h3>1.2 Face Data Sharing and Retention Policies</h3>
 <ul>
-  <li><strong>Results.</strong> AI estimates visible traits from a photo and generates a report. These are subjective estimates.</li>
-  <li><strong>Personalization.</strong> Your preferences, report, and exercise history can inform recommendations. Our backend stores your latest report and coach memory under your app user ID.</li>
-  <li><strong>Preview.</strong> We use account and device identifiers to limit free use. The server keeps the preview report and generated voice clip for replay and unlocking. Deleting your account removes this content. Hashed quota markers remain to prevent repeated free use.</li>
+  <li><strong>Third-party sharing:</strong> We never sell, rent, or trade your face data. Face data is shared only with our AI inference provider, <strong>Google Gemini</strong> (accessed via <strong>OpenRouter</strong>, routed preferentially to Google Vertex AI infrastructure in the European Union), strictly for real-time generation of your scan report and personalized plan.</li>
+  <li><strong>Server retention of face photos:</strong> Resized facial photographs sent to our backend are processed strictly in real-time memory and are <strong>permanently discarded immediately</strong> after the AI response is returned. We do not store or retain raw facial photographs on our servers.</li>
+  <li><strong>Retention of derived reports and local thumbnails:</strong> Derived text/numeric scan reports and coaching context are stored under an anonymous app user ID on our backend only while your account remains active so you can view your results. Local scan preview thumbnails may be stored solely on your device to display your Scan History until you delete them or uninstall the App.</li>
+</ul>
+
+<h3>1.3 Third-Party Equal Protection of Face Data</h3>
+<p>We confirm that <strong>any third party with whom Mogly shares face data (specifically OpenRouter and Google Gemini / Google Vertex AI) provides the same or equal protection of face data as stated in this Privacy Policy</strong>. Our third-party AI providers process face data strictly on a transient, zero-data-retention basis solely to return the requested analysis, apply industry-standard encryption in transit, and are prohibited from storing, selling, disclosing, or using your face data to train AI models.</p>
+
+<h3>1.4 Face Data Deletion and Revoking Consent</h3>
+<ul>
+  <li><strong>Explicit consent before scanning:</strong> Before any facial photograph leaves your device, the App displays a clear in-app consent screen naming the third-party AI service (Google Gemini via OpenRouter), describing what is sent, and requiring you to actively check a box and tap "Agree &amp; continue". If you decline, no face data is collected or transmitted.</li>
+  <li><strong>How to revoke consent:</strong> You may revoke your consent for the collection or use of face data at any time by: (1) revoking Camera and Photos permissions in iOS <strong>Settings &rarr; Mogly</strong>, (2) deleting your account in the App's <strong>Profile</strong> tab (which clears your consent state and stops all processing), or (3) emailing <a href="mailto:privacy@facemaxaiapp.com">privacy@facemaxaiapp.com</a>. Once consent is revoked, no further face data is collected, processed, or shared.</li>
+  <li><strong>How to delete your face data:</strong> You can permanently delete all face data, local thumbnails, scan history, and server-side reports at any time directly inside the App via <strong>Profile &rarr; Delete Account</strong> (or by clearing Scan History in the App), which immediately removes local data and permanently purges server-side records. Uninstalling the App also permanently deletes all locally stored thumbnails. You may also request deletion by emailing <a href="mailto:privacy@facemaxaiapp.com">privacy@facemaxaiapp.com</a>, and all associated data will be permanently deleted within 30 days (typically within 48 hours).</li>
+</ul>
+
+<h2>2. Other Information We Process</h2>
+<p>To provide personalized style and grooming recommendations, we also process:</p>
+<ul>
+  <li><strong>Results and personalization:</strong> Subjective visual appearance estimates, your preferences, latest report, exercise progress, and coach memory stored under your anonymous app user ID.</li>
+  <li><strong>Free preview protection:</strong> We use anonymous account and device identifiers to prevent abuse of free previews. The server keeps the preview report and generated voice clip for replay and unlocking. Deleting your account removes this content; only non-personal hashed quota markers remain to prevent repeated free use.</li>
 </ul>
 
 <h2>3. Voice and Audio Data</h2>
-<p>The App includes an interactive AI voice mentor feature (Mogly).</p>
+<p>The App includes an interactive AI voice coach feature (Mogly).</p>
 <ul>
   <li><strong>Microphone Usage:</strong> Microphone access is strictly optional and is used only while you actively speak to your AI coach.</li>
   <li><strong>Real-Time Processing:</strong> Voice audio is streamed to our secure backend and processed in real time for speech-to-text transcription and voice response synthesis (via OpenAI).</li>
-  <li><strong>Audio storage.</strong> Our server does not save microphone recordings. We cache generated speech for replay on the server and reusable exercise phrases on your device.</li>
+  <li><strong>Audio Storage:</strong> Our server does not save microphone recordings. We cache generated coach speech for replay on the server and reusable exercise phrases on your device. Voice data is never used to train AI models.</li>
 </ul>
 
 <h2>4. Third-Party Service Providers</h2>
 <p>We use trusted third-party AI service providers to power analysis and voice features:</p>
 <ul>
-  <li><strong>Google Gemini via OpenRouter.</strong> We prefer Vertex AI in the EU. Other Google endpoints may process requests outside the EU.</li>
-  <li><strong>OpenAI via OpenRouter.</strong> Used for voice coaching, transcription and speech synthesis. If you request a preview, we send a short script based on two traits from your scan.</li>
+  <li><strong>Google Gemini via OpenRouter:</strong> Accessed via OpenRouter (openrouter.ai) and routed preferentially to Google Vertex AI infrastructure in the European Union (EU) for facial analysis reports, skincare/grooming recommendations, and plan generation. Provides equal or greater protection of face data as described in Section 1.3.</li>
+  <li><strong>OpenAI via OpenRouter:</strong> Used for voice coaching, speech-to-text transcription, and speech synthesis. Audio is processed transiently and is never retained or used for model training.</li>
 </ul>
-<p>Before your first photo is sent for analysis, the App displays an in-app consent screen that names the third-party AI service (Google Gemini, via OpenRouter), describes what is sent, and requires you to actively check a box and tap "Agree & continue" before any photo leaves your device. You may decline, in which case the photo will not be sent and the scan will not proceed.</p>
 
 <h2>5. Analytics and In-App Purchases</h2>
 <ul>
-  <li><strong>Usage analytics.</strong> We keep feature and checkout event names grouped by date for 90 days. Entries contain no account IDs, scores, photos, audio or conversation content.</li>
+  <li><strong>Usage analytics:</strong> We keep anonymous feature and checkout event names grouped by date for 90 days. Entries contain no account IDs, scores, face photos, audio, or conversation content.</li>
   <li><strong>In-App Purchases:</strong> If you purchase a Premium subscription, your payment is processed securely by Apple (App Store). We do not have access to your credit card information. We only receive a secure, anonymous token to verify your subscription status.</li>
 </ul>
 
 <h2>6. Subscriptions and Auto-Renewal</h2>
 <p>Mogly offers auto-renewable subscription plans (weekly, monthly, and yearly) that provide access to Premium features.</p>
 <ul>
-  <li><strong>Billing.</strong> Apple charges the price shown at confirmation or after an eligible free trial, and at each renewal.</li>
-  <li><strong>Auto-renewal.</strong> Subscriptions renew automatically until canceled in App Store settings.</li>
-  <li><strong>Cancellation:</strong> You can cancel your subscription at any time in your iPhone Settings → Apple ID → Subscriptions.</li>
+  <li><strong>Billing:</strong> Apple charges the price shown at confirmation or after an eligible free trial, and at each renewal.</li>
+  <li><strong>Auto-renewal:</strong> Subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period.</li>
+  <li><strong>Cancellation:</strong> You can cancel your subscription at any time in your iPhone Settings &rarr; Apple ID &rarr; Subscriptions.</li>
   <li><strong>No Refunds:</strong> Unused portions of a free trial period, if offered, are forfeited when a subscription is purchased. Refund requests must be submitted to Apple directly.</li>
 </ul>
 
 <h2>7. Children's Privacy</h2>
-<p>Our App is intended for users aged 18 and older. We do not knowingly collect personal information from anyone under the age of 18. If we become aware that a user is under 18, we will promptly delete their data.</p>
+<p>Our App is intended for users aged 18 and older. We do not knowingly collect personal information or face data from anyone under the age of 18. If we become aware that a user is under 18, we will promptly delete their data.</p>
 
 <h2>8. GDPR (Europe) and CCPA (USA) Compliance</h2>
 <p>We take your privacy rights seriously. Here is what we store and your rights regarding that data:</p>
 <ul>
-  <li><strong>What we store.</strong> Account and subscription details, reports, coach context and previews are described above. Local history may include thumbnails.</li>
-  <li><strong>Right to deletion:</strong> You can delete all your data at any time via the <strong>Delete Account</strong> option in the Profile tab, or by emailing us at <a href="mailto:privacy@facemaxaiapp.com">privacy@facemaxaiapp.com</a>. All data is permanently removed within 30 days.</li>
+  <li><strong>What we store:</strong> Anonymous account and subscription details, derived numeric/text reports, coach context, and previews as described above. Local device history may include preview thumbnails. We do not store raw face photos on our servers.</li>
+  <li><strong>Right to deletion:</strong> You can delete all your data (including all face data) at any time via <strong>Delete Account</strong> in the Profile tab, or by emailing <a href="mailto:privacy@facemaxaiapp.com">privacy@facemaxaiapp.com</a>. All data is permanently removed within 30 days.</li>
   <li><strong>Right to access:</strong> You may request a copy of your stored data by contacting us at the email above.</li>
-  <li><strong>No selling of data:</strong> We do not sell your data to third parties.</li>
+  <li><strong>No selling of data:</strong> We do not sell your personal data or face data to third parties.</li>
 </ul>
 
 <h2>9. Changes to This Policy</h2>
@@ -109,7 +128,7 @@ a:hover{text-decoration:underline}
 
 <hr class="divider">
 
-<p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:privacy@facemaxaiapp.com">privacy@facemaxaiapp.com</a></p>
+<p>If you have any questions about this Privacy Policy or wish to revoke consent or delete your face data, please contact us at: <a href="mailto:privacy@facemaxaiapp.com">privacy@facemaxaiapp.com</a></p>
 
 </div>
 </body>
